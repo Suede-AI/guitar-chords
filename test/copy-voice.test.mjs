@@ -76,7 +76,7 @@ const ABSOLUTES = /\b(every|nothing|never)\b/i;
 
 // Scoped to the page copy, not to public/llms.txt. That file used to claim
 // "fingering diagrams for every chord across all keys and voicings"; it now states
-// the library's real counts (39 shapes, 12 scales), so it carries no absolute, but
+// the library's real counts (61 shapes, 12 scales), so it carries no absolute, but
 // it is still a hand-written index rather than page copy and stays out of scope.
 test("page copy uses no unbounded absolute", async () => {
   for (const [file, contents] of await pageCopy()) {

@@ -10,7 +10,8 @@ export type ChordCategory =
   | "minor-seventh"
   | "sus"
   | "power"
-  | "barre";
+  | "barre"
+  | "diminished";
 
 export interface Fingering {
   /** Six entries, low-E → high-E. */
@@ -76,6 +77,36 @@ export const FINGERINGS: Record<string, Fingering> = {
   "F#m": { frets: [2, 4, 4, 2, 2, 2], category: "barre" },
   "C#m": { frets: ["x", 4, 6, 6, 5, 4], category: "barre" },
   Gm:   { frets: [3, 5, 5, 3, 3, 3], category: "barre" },
+
+  // ── Barre chords for the flat and sharp keys ────────────────────────────
+  // Added with the /keys pages so each diatonic chord of the 24 major and
+  // minor keys has a diagram page. E-shape and A-shape barres.
+  Bb:   { frets: ["x", 1, 3, 3, 3, 1], category: "barre" },
+  Eb:   { frets: ["x", 6, 8, 8, 8, 6], category: "barre" },
+  Ab:   { frets: [4, 6, 6, 5, 4, 4], category: "barre" },
+  Db:   { frets: ["x", 4, 6, 6, 6, 4], category: "barre" },
+  "F#": { frets: [2, 4, 4, 3, 2, 2], category: "barre" },
+  Cm:   { frets: ["x", 3, 5, 5, 4, 3], category: "barre" },
+  Fm:   { frets: [1, 3, 3, 1, 1, 1], category: "barre" },
+  Bbm:  { frets: ["x", 1, 3, 3, 2, 1], category: "barre" },
+  "D#m": { frets: ["x", 6, 8, 8, 7, 6], category: "barre" },
+  "G#m": { frets: [4, 6, 6, 4, 4, 4], category: "barre" },
+
+  // ── Diminished triads (the vii° of each major key) ──────────────────────
+  // Four-string shapes: root on the 5th string (A to C#), on the 4th string
+  // (D to F) or on the 6th string (F# to G#).
+  Cdim:   { frets: ["x", 3, 4, 5, 4, "x"], category: "diminished" },
+  "C#dim": { frets: ["x", 4, 5, 6, 5, "x"], category: "diminished" },
+  Ddim:   { frets: ["x", "x", 0, 1, 3, 1], category: "diminished" },
+  "D#dim": { frets: ["x", "x", 1, 2, 4, 2], category: "diminished" },
+  Edim:   { frets: ["x", "x", 2, 3, 5, 3], category: "diminished" },
+  Fdim:   { frets: ["x", "x", 3, 4, 6, 4], category: "diminished" },
+  "F#dim": { frets: [2, 3, 4, 2, "x", "x"], category: "diminished" },
+  Gdim:   { frets: [3, 4, 5, 3, "x", "x"], category: "diminished" },
+  "G#dim": { frets: [4, 5, 6, 4, "x", "x"], category: "diminished" },
+  Adim:   { frets: ["x", 0, 1, 2, 1, "x"], category: "diminished" },
+  "A#dim": { frets: ["x", 1, 2, 3, 2, "x"], category: "diminished" },
+  Bdim:   { frets: ["x", 2, 3, 4, 3, "x"], category: "diminished" },
 };
 
 export const CATEGORY_LABELS: Record<ChordCategory, string> = {
@@ -87,6 +118,7 @@ export const CATEGORY_LABELS: Record<ChordCategory, string> = {
   sus: "Sus",
   power: "Power",
   barre: "Barre",
+  diminished: "Dim",
 };
 
 export const CATEGORY_ORDER: ChordCategory[] = [
@@ -98,4 +130,5 @@ export const CATEGORY_ORDER: ChordCategory[] = [
   "sus",
   "power",
   "barre",
+  "diminished",
 ];

@@ -10,6 +10,20 @@ import {
   scaleSteps,
 } from "@/lib/music/scale-pages";
 import { METRONOME_GUIDE, TUNER_GUIDE, type ToolGuide } from "@/lib/tool-guides";
+import { EASIER_VOICINGS, fretString } from "@/lib/chords/easier";
+import { chordFaq } from "@/lib/chords/copy";
+import {
+  ALL_KEYS,
+  bestKeyFor,
+  capoOptions,
+  keysContainingChord,
+  progressionsFor,
+  relativeKey,
+  signatureText,
+  type MusicKey,
+} from "@/lib/music/keys";
+import { writingTips } from "@/lib/music/key-copy";
+import { EASY_SONGS, EASY_SONGS_PATH, songsByChordSet, songsUsingChord } from "@/lib/songs/easy-songs";
 import { SITE_ORIGIN } from "@/lib/seo";
 import { NOTES, NOTES_PATH, noteMarkdown } from "@/lib/notes";
 
@@ -54,7 +68,60 @@ function chordSection(name: string): string {
       `- In the key of ${related.key.name}: ${related.inKey.map((r) => `${r.name} (${r.label.split(" in ")[0]})`).join(", ")}`,
     );
   }
+  const easier = EASIER_VOICINGS[name] ?? [];
+  if (easier.length > 0) {
+    lines.push(
+      `- Easier versions: ${easier
+        .map((v) => `${v.label} ${fretString(v.frets)}${v.kind === "substitute" ? ` (substitute: ${v.substitute})` : ""}`)
+        .join("; ")}`,
+    );
+  }
+  const keys = keysContainingChord(name);
+  if (keys.length > 0) {
+    lines.push(`- Keys that use it: ${keys.map((k) => `${k.numeral} in ${k.key.name}`).join(", ")}`);
+  }
+  const songs = songsUsingChord(name);
+  if (songs.length > 0) {
+    lines.push(`- Easy songs that use it: ${songs.map((s) => `${s.title} (${s.artist})`).join(", ")}`);
+  }
+  const faq = chordFaq(name);
+  lines.push("", ...faq.map((item) => `**${item.question}** ${item.answer}`));
   return lines.join("\n");
+}
+
+function keySection(key: MusicKey): string {
+  const rel = relativeKey(key);
+  return [
+    `### Chords in the key of ${key.name}`,
+    "",
+    `URL: ${SITE_ORIGIN}${key.path}`,
+    "",
+    `- Key signature: ${signatureText(key)}`,
+    `- Scale: ${key.scale.join(" ")}`,
+    `- Relative ${rel.mode}: ${rel.name}`,
+    `- Chords: ${key.chords.map((c) => `${c.numeral} ${c.name}${c.libraryName && c.libraryName !== c.name ? ` (same shape as ${c.libraryName})` : ""}`).join(", ")}`,
+    `- Progressions: ${progressionsFor(key)
+      .map((p) => `${p.def.label} = ${p.chords.map((c) => c.name).join(" ")}`)
+      .join("; ")}`,
+    `- Capo options: ${capoOptions(key)
+      .map((o) => `${o.capo === 0 ? "no capo" : `capo ${o.capo}`}, ${o.shapeKey.name} shapes (${o.pairs.map((p) => p.shape).join(" ")})`)
+      .join("; ")}`,
+    "",
+    ...writingTips(key).map((tip) => `- ${tip.heading}: ${tip.text}`),
+  ].join("\n");
+}
+
+function songsSection(): string {
+  return songsByChordSet()
+    .map((group) => {
+      const { key, outside } = bestKeyFor(group.chords);
+      const keyText = outside.length === 0 ? key.name : outside.length === 1 ? `${key.name} plus ${outside[0]}` : "several keys";
+      const songs = group.songs
+        .map((s) => `  - ${s.title}, ${s.artist}${s.capo ? `, capo ${s.capo}` : ""}`)
+        .join("\n");
+      return `- ${group.chords.join(" ")} (key: ${keyText})\n${songs}`;
+    })
+    .join("\n");
 }
 
 /** Same wording as the scale page's table: an open-string root also sits at fret 12. */
@@ -123,13 +190,15 @@ This file carries the full text of the site's reference pages. The shorter index
 
 ## Pages
 
-- [Guitar chords home](${SITE_ORIGIN}/): the four tools and what the site is.
+- [Guitar chords home](${SITE_ORIGIN}/): the tools and what the site is.
 - [Guitar chord chart](${SITE_ORIGIN}/chords): ${CHORD_NAMES.length} chord shapes with SVG fingering diagrams, filterable by category and searchable by name.
 - [Guitar scales chart](${SITE_ORIGIN}/scales): interactive scale trainer that highlights any of ${SCALE_ORDER.length} scales in any of the 12 keys across the whole neck.
 - [Online guitar tuner](${SITE_ORIGIN}/tuner): chromatic tuner using the microphone and a YIN pitch detector. Audio is analyzed in the browser and is not uploaded.
 - [Online metronome](${SITE_ORIGIN}/metronome): 30–280 BPM, tap tempo, 2, 3, 4 or 6 beats per bar, with a higher click on the downbeat.
+- [Chords in all 12 keys](${SITE_ORIGIN}/keys): the diatonic chords of the 12 major and 12 minor keys with roman numerals and a chord progression generator, plus one page per key.
+- [Easy guitar songs](${SITE_ORIGIN}${EASY_SONGS_PATH}): ${EASY_SONGS.length} well-known songs grouped by the exact chord set they need, with capo notes. Title, artist and chords only.
 - [Notes](${SITE_ORIGIN}${NOTES_PATH}): articles by Jason Colapietro on open mic chords, scales for improvising, guitar practice in Palm Beach County and how this site is built.
-- One page per chord at ${SITE_ORIGIN}/chords/{slug} and one page per scale at ${SITE_ORIGIN}/scales/{slug}, listed below.
+- One page per chord at ${SITE_ORIGIN}/chords/{slug}, one page per key at ${SITE_ORIGIN}/keys/{slug} and one page per scale at ${SITE_ORIGIN}/scales/{slug}, listed below.
 
 ## Chord library
 
@@ -137,9 +206,21 @@ ${CHORD_NAMES.length} shapes in standard tuning, grouped as the chord chart grou
 
 ${chordsByCategory}
 
-Each chord page gives the fingering chart, the note on each string, the chord tones with their intervals, and related chords (relative major or minor, the same root, and the chords of its home key).
+Each chord page gives the fingering chart, the note on each string, the chord tones with their intervals, easier versions for the harder shapes, the keys that use the chord with its roman numeral in each, easy songs that use it, a FAQ, and related chords (relative major or minor, the same root, and the chords of its home key).
 
 ${CHORD_NAMES.map(chordSection).join("\n\n")}
+
+## Chords by key
+
+Each key page gives the key signature, the seven diatonic chords with roman numerals, notes and function, common progressions spelled out, capo options with open shapes, and a songwriting map. Index: ${SITE_ORIGIN}/keys
+
+${ALL_KEYS.map(keySection).join("\n\n")}
+
+## Easy guitar songs by chord set
+
+${EASY_SONGS.length} songs grouped by the exact chords they need, in the standard open-position arrangement. Title, artist, chords and capo only. Page: ${SITE_ORIGIN}${EASY_SONGS_PATH}
+
+${songsSection()}
 
 ## Scales and modes
 

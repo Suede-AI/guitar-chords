@@ -249,6 +249,12 @@ function SiteHeader() {
           <Link href="/scales" className="link" style={{ textDecoration: "none" }}>
             Scales
           </Link>
+          <Link href="/keys" className="link" style={{ textDecoration: "none" }}>
+            Keys
+          </Link>
+          <Link href="/easy-songs" className="link" style={{ textDecoration: "none" }}>
+            Songs
+          </Link>
           <Link href="/tuner" className="link" style={{ textDecoration: "none" }}>
             Tuner
           </Link>
@@ -305,6 +311,12 @@ function SiteFooter() {
             </Link>
             <Link href="/scales" className="link" style={{ textDecoration: "none" }}>
               Scale Trainer
+            </Link>
+            <Link href="/keys" className="link" style={{ textDecoration: "none" }}>
+              Chords by Key
+            </Link>
+            <Link href="/easy-songs" className="link" style={{ textDecoration: "none" }}>
+              Easy Guitar Songs
             </Link>
             <Link href="/tuner" className="link" style={{ textDecoration: "none" }}>
               Guitar Tuner

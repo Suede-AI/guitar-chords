@@ -13,6 +13,9 @@ const repoRoot = new URL("../", import.meta.url);
 
 const seo = await importTs("lib/seo.ts");
 const chords = await importTs("lib/chords/pages.ts");
+const chordCopy = await importTs("lib/chords/copy.ts");
+const keys = await importTs("lib/music/keys.ts");
+const keyCopy = await importTs("lib/music/key-copy.ts");
 const { SCALES, SCALE_ORDER } = await importTs("lib/music/scales.ts");
 
 test("pageTitle keeps the brand only when the title fits", () => {
@@ -26,11 +29,7 @@ test("pageTitle keeps the brand only when the title fits", () => {
 
 test("chord and scale titles are unique, name-first and within 60 characters", () => {
   const titles = [
-    ...chords.CHORD_NAMES.map((name) => {
-      const display = chords.chordPageData(name).displayName;
-      const chordName = seo.titleCase(display);
-      return [display, seo.pageTitle(`${chordName} Guitar Chord: How to Play ${chordName}`)];
-    }),
+    ...chords.CHORD_NAMES.map((name) => [chords.chordPageData(name).displayName, chordCopy.chordTitle(name)]),
     ...SCALE_ORDER.map((id) => [
       SCALES[id].name,
       seo.pageTitle(`${seo.titleCase(SCALES[id].name)} Scale on Guitar: Notes, Formula & Positions`),
@@ -43,13 +42,41 @@ test("chord and scale titles are unique, name-first and within 60 characters", (
   assert.equal(new Set(titles.map(([, t]) => t)).size, titles.length, "titles must be unique");
 });
 
-test("the page templates use the shared title helper as an absolute title", async () => {
-  for (const file of ["app/chords/[chord]/page.tsx", "app/scales/[scale]/page.tsx"]) {
+test("chord and key pages ship 50 to 60 character titles and 150 to 160 character descriptions", () => {
+  const pages = [
+    ...chords.CHORD_NAMES.map((name) => [name, chordCopy.chordTitle(name), chordCopy.chordDescription(name)]),
+    ...keys.ALL_KEYS.map((key) => [key.name, keyCopy.keyTitle(key), keyCopy.keyDescription(key)]),
+  ];
+  for (const [name, title, description] of pages) {
+    assert.ok(title.length >= 50 && title.length <= 60, `${name}: "${title}" is ${title.length} characters`);
+    assert.ok(
+      description.length >= 150 && description.length <= 160,
+      `${name}: description is ${description.length} characters: ${description}`,
+    );
+  }
+  const keyTitles = keys.ALL_KEYS.map((key) => keyCopy.keyTitle(key));
+  assert.equal(new Set(keyTitles).size, keyTitles.length, "key titles must be unique");
+  assert.equal(chordCopy.chordTitle("Bm"), "B Minor Guitar Chord (Bm): Easy Shapes, Notes & Keys");
+});
+
+test("the hub pages ship 50 to 60 character titles and 150 to 160 character descriptions", async () => {
+  for (const file of ["app/keys/page.tsx", "app/easy-songs/page.tsx"]) {
     const source = await readFile(new URL(file, repoRoot), "utf8");
-    assert.match(source, /pageTitle\(/, file);
+    const title = source.match(/const TITLE = fitTitle\(\["([^"]+)"\]\);/)[1];
+    const description = source.match(/const DESCRIPTION =\s*"([^"]+)";/)[1];
+    const shipped = seo.fitTitle([title]);
+    assert.ok(shipped.length >= 50 && shipped.length <= 60, `${file}: ${shipped.length}`);
+    assert.ok(description.length >= 150 && description.length <= 160, `${file}: description is ${description.length}`);
+  }
+});
+
+test("the page templates use the shared title helper as an absolute title", async () => {
+  for (const file of ["app/chords/[chord]/page.tsx", "app/keys/[key]/page.tsx", "app/scales/[scale]/page.tsx"]) {
+    const source = await readFile(new URL(file, repoRoot), "utf8");
+    assert.match(source, /(pageTitle|chordTitle|keyTitle)\(/, file);
     assert.match(source, /title: \{ absolute: title \}/, file);
   }
-  for (const file of ["app/page.tsx", "app/chords/page.tsx", "app/scales/page.tsx", "app/tuner/page.tsx", "app/metronome/page.tsx"]) {
+  for (const file of ["app/page.tsx", "app/chords/page.tsx", "app/scales/page.tsx", "app/tuner/page.tsx", "app/metronome/page.tsx", "app/keys/page.tsx", "app/easy-songs/page.tsx"]) {
     const source = await readFile(new URL(file, repoRoot), "utf8");
     assert.match(source, /title: \{ absolute: TITLE \}/, file);
     assert.match(source, /webPageJsonLd\(/, file);

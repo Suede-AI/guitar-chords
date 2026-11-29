@@ -18,7 +18,8 @@ export type ChordQuality =
   | "minor-seventh"
   | "sus2"
   | "sus4"
-  | "power";
+  | "power"
+  | "diminished";
 
 interface QualityDef {
   suffix: string;
@@ -36,6 +37,7 @@ export const QUALITIES: Record<ChordQuality, QualityDef> = {
   sus2: { suffix: "sus2", longName: "suspended second", intervals: [0, 2, 7], degrees: [1, 2, 5] },
   sus4: { suffix: "sus4", longName: "suspended fourth", intervals: [0, 5, 7], degrees: [1, 4, 5] },
   power: { suffix: "5", longName: "power chord", intervals: [0, 7], degrees: [1, 5] },
+  diminished: { suffix: "dim", longName: "diminished", intervals: [0, 3, 6], degrees: [1, 3, 5] },
 };
 
 const SUFFIX_TO_QUALITY: Record<string, ChordQuality> = Object.fromEntries(
@@ -48,6 +50,7 @@ const INTERVAL_NAMES: Record<number, string> = {
   3: "Minor 3rd",
   4: "Major 3rd",
   5: "Perfect 4th",
+  6: "Diminished 5th",
   7: "Perfect 5th",
   10: "Minor 7th",
   11: "Major 7th",
@@ -59,6 +62,7 @@ const INTERVAL_SHORT: Record<number, string> = {
   3: "b3",
   4: "3",
   5: "4",
+  6: "b5",
   7: "5",
   10: "b7",
   11: "7",
@@ -81,7 +85,7 @@ export interface ParsedChord {
 }
 
 export function parseChordName(name: string): ParsedChord {
-  const match = /^([A-G][#b]?)(maj7|m7|m|7|sus2|sus4|5)?$/.exec(name);
+  const match = /^([A-G][#b]?)(maj7|m7|dim|m|7|sus2|sus4|5)?$/.exec(name);
   if (!match) throw new Error(`Unrecognised chord name: ${name}`);
   const root = match[1];
   const quality = SUFFIX_TO_QUALITY[match[2] ?? ""];
@@ -97,12 +101,16 @@ function rootSlug(root: string): string {
   return letter;
 }
 
-/** URL slug for a chord name: C is "c-major", Am is "a-minor", G7 is "g7", F#m is "f-sharp-minor". */
+/**
+ * URL slug for a chord name: C is "c-major", Am is "a-minor", G7 is "g7",
+ * F#m is "f-sharp-minor", Bdim is "b-diminished".
+ */
 export function chordSlug(name: string): string {
   const { root, quality } = parseChordName(name);
   const base = rootSlug(root);
   if (quality === "major") return `${base}-major`;
   if (quality === "minor") return `${base}-minor`;
+  if (quality === "diminished") return `${base}-diminished`;
   const sep = root.length > 1 ? "-" : "";
   return `${base}${sep}${QUALITIES[quality].suffix}`;
 }
@@ -111,11 +119,12 @@ export function chordPath(name: string): string {
   return `/chords/${chordSlug(name)}`;
 }
 
-/** "C major", "A minor", or the symbol itself for 7ths, sus and power chords. */
+/** "C major", "A minor", "B diminished", or the symbol itself for 7ths, sus and power chords. */
 export function chordDisplayName(name: string): string {
   const { root, quality } = parseChordName(name);
   if (quality === "major") return `${root} major`;
   if (quality === "minor") return `${root} minor`;
+  if (quality === "diminished") return `${root} diminished`;
   return name;
 }
 
@@ -252,6 +261,7 @@ const KEY_QUALITIES: ReadonlySet<ChordQuality> = new Set([
   "dominant-seventh",
   "major-seventh",
   "minor-seventh",
+  "diminished",
 ]);
 
 /**
@@ -288,6 +298,7 @@ function romanNumeral(name: string, key: HomeKey): string | null {
   const degree = SCALES[key.scaleId].intervals.indexOf((rootPc - key.rootPc + 12) % 12);
   if (degree < 0) return null;
   const numeral = ROMAN[degree];
+  if (quality === "diminished") return `${numeral.toLowerCase()}°`;
   const isMinor = quality === "minor" || quality === "minor-seventh";
   return `${isMinor ? numeral.toLowerCase() : numeral}${ROMAN_SUFFIX[quality] ?? ""}`;
 }

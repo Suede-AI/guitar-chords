@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Tuner } from "./Tuner";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { breadcrumbJsonLd, trailFor } from "@/lib/breadcrumbs";
@@ -84,7 +85,7 @@ export default function TunerPage() {
               <p key={block.text}>{block.text}</p>
             ),
           )}
-          <p>Continue with the <a href="/chords" className="underline">guitar chord library</a> or the <a href="/metronome" className="underline">Suede AI online metronome</a> for your next practice exercise.</p>
+          <p>Continue with the <Link href="/chords" className="underline">guitar chord library</Link> or the <Link href="/metronome" className="underline">Suede AI online metronome</Link> for your next practice exercise.</p>
         </div>
       </section>
     </>

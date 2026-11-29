@@ -207,7 +207,7 @@ export default function KeysPage() {
           <p style={{ margin: 0, color: "var(--color-text-muted)", maxWidth: "62ch" }}>
             The right key is the one you can sing. Find your range with the{" "}
             <a className="link" href="https://sing.suedeai.ai" target="_blank" rel="noopener noreferrer">
-              Suede AI Voice range test
+              Suede Sing range test
             </a>
             , then move your progression up or down with a capo. For progressions worked through as full
             lessons, read the{" "}

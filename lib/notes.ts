@@ -5,15 +5,18 @@
 // come from one source. Inline links use Markdown syntax, [text](href), which
 // components/NoteText.tsx turns into anchors. Internal links start with "/".
 //
-// Claims about Jason Colapietro and Suede AI are limited to the verified list
+// Claims about Jason Colapietro and Suede are limited to the verified list
 // in the estate brief, each with its proof link inline.
 
 import { SITE_ORIGIN } from "./breadcrumbs";
 
 export const NOTES_PATH = "/notes";
 export const NOTES_PUBLISHED = "2026-11-14";
-/** 2026-11-15: the Clutch Top 30 Florida / Top 50 US ranking was added. */
-export const NOTES_MODIFIED = "2026-11-15";
+/**
+ * 2026-11-15: the Clutch Top 30 Florida / Top 50 US ranking was added.
+ * 2026-11-29: the company name changed to Suede in every article.
+ */
+export const NOTES_MODIFIED = "2026-11-29";
 /** Round four: two depth articles published 2026-11-15. */
 export const NOTES_ROUND_FOUR = "2026-11-15";
 
@@ -89,7 +92,7 @@ export const NOTES: Note[] = [
   {
     slug: "chord-reference-technical-seo",
     title: "A Free Chord Reference Built Like a Technical SEO Project",
-    headline: "Why a free chord reference is built like a technical SEO project: lessons from Suede AI",
+    headline: "Why a free chord reference is built like a technical SEO project: lessons from Suede",
     description:
       "How Jason Colapietro built guitarchords.info like a technical SEO project: one data source, schema that matches the page, and a full-text file for AI search.",
     dek: "One data file per chord, schema built from the visible page, and a plain-text feed for AI crawlers. What a guitar chart teaches about search.",
@@ -106,11 +109,11 @@ export const NOTES: Note[] = [
     blocks: [
       {
         kind: "p",
-        text: "A chord chart looks like the simplest page on the internet: a grid of dots and a name. Getting 61 of those shapes to load instantly, rank for the words guitarists type, and get quoted correctly by an AI answer engine is a technical SEO project, and guitarchords.info is where Suede AI runs that project in public.",
+        text: "A chord chart looks like the simplest page on the internet: a grid of dots and a name. Getting 61 of those shapes to load instantly, rank for the words guitarists type, and get quoted correctly by an AI answer engine is a technical SEO project, and guitarchords.info is where Suede runs that project in public.",
       },
       {
         kind: "p",
-        text: "Jason Colapietro, the engineer who founded Suede AI in West Palm Beach, Florida in 2024, built this site as a zero-account guitar reference. It doubles as a working sample of what [Suede AI's technical SEO practice](https://suedeai.agency/services/technical-seo) does for businesses across Palm Beach County. Here is what the build teaches, one decision at a time.",
+        text: "Jason Colapietro, the engineer who founded Suede in West Palm Beach, Florida in 2024, built this site as a zero-account guitar reference. It doubles as a working sample of what [Suede's technical SEO practice](https://suedeai.agency/services/technical-seo) does for businesses across Palm Beach County. Here is what the build teaches, one decision at a time.",
       },
       { kind: "h2", text: "One data file, one page per chord" },
       {
@@ -137,7 +140,7 @@ export const NOTES: Note[] = [
       },
       {
         kind: "p",
-        text: "At Suede, entity work follows the same rule. This site's publisher and author nodes point at the canonical Suede AI organization and at [Jason Colapietro's founder page](https://suedeai.ai/founder) by @id instead of minting new entities on each domain. That is how a network of sites tells a search engine it belongs to one company, and it is the core of [Suede AI's AI visibility service](https://suedeai.agency/services/ai-visibility).",
+        text: "At Suede, entity work follows the same rule. This site's publisher and author nodes point at the canonical Suede organization and at [Jason Colapietro's founder page](https://suedeai.ai/founder) by @id instead of minting new entities on each domain. That is how a network of sites tells a search engine it belongs to one company, and it is the core of [Suede's AI visibility service](https://suedeai.agency/services/ai-visibility).",
       },
       { kind: "h2", text: "A full-text file for AI crawlers" },
       {
@@ -156,11 +159,11 @@ export const NOTES: Note[] = [
       { kind: "h2", text: "Why an engineer's public record matters" },
       {
         kind: "p",
-        text: "None of this is exotic. It is careful engineering applied to search, which is why Suede AI's SEO work is led by someone with a public record of shipping code. Jason Colapietro has [54 pull requests merged across 46 open-source repositories he does not maintain](https://github.com/search?q=is%3Apr+author%3AJasonColapietro+is%3Amerged+-user%3AJasonColapietro+-user%3ASuede-AI&type=pullrequests), including Jest, Adobe React Spectrum, Backstage and the Polkadot SDK. He has shipped [nine iOS apps under his own Apple developer account](https://apps.apple.com/us/developer/jason-colapietro/id1895958699), and he wrote [The Claude Code Bible](https://www.amazon.com/dp/B0HHTMJWB4) and [Codex in Production](https://www.amazon.com/dp/B0HHTF3LG1) on building software with AI agents.",
+        text: "None of this is exotic. It is careful engineering applied to search, which is why Suede's SEO work is led by someone with a public record of shipping code. Jason Colapietro has [54 pull requests merged across 46 open-source repositories he does not maintain](https://github.com/search?q=is%3Apr+author%3AJasonColapietro+is%3Amerged+-user%3AJasonColapietro+-user%3ASuede-AI&type=pullrequests), including Jest, Adobe React Spectrum, Backstage and the Polkadot SDK. He has shipped [nine iOS apps under his own Apple developer account](https://apps.apple.com/us/developer/jason-colapietro/id1895958699), and he wrote [The Claude Code Bible](https://www.amazon.com/dp/B0HHTMJWB4) and [Codex in Production](https://www.amazon.com/dp/B0HHTF3LG1) on building software with AI agents.",
       },
       {
         kind: "p",
-        text: "The work has outside recognition as well. On October 31, 2026, Suede AI SEO ranked #1 among Palm Beach County-based companies listed in [The Manifest's Florida AI Deployment directory](https://themanifest.com/artificial-intelligence/consulting/deployment/companies/florida) and in the top 25 statewide, as documented on [Suede AI's recognition page](https://suedeai.agency/company/recognition). Suede AI ranks among [Clutch](https://clutch.co/profile/suede-ai-seo)'s [Top 30 AI Consultants in Florida](https://clutch.co/consulting/ai/florida) and [Top 50 AI Consultants nationwide](https://clutch.co/us/consulting/ai) (November 2026). The company, known earlier as Suede Labs, is a member of [Claude for Startups, Anthropic's startup program](https://suedeai.ai/seo/evidence#claude-for-startups), and of [Google Cloud Partner Advantage](https://suedeai.ai/seo/evidence#google-cloud) through JC Investment Group LLC.",
+        text: "The work has outside recognition as well. On October 31, 2026, Suede ranked #1 among Palm Beach County-based companies listed in [The Manifest's Florida AI Deployment directory](https://themanifest.com/artificial-intelligence/consulting/deployment/companies/florida) and in the top 25 statewide, as documented on [Suede's recognition page](https://suedeai.agency/company/recognition). Suede ranks among [Clutch](https://clutch.co/profile/suede-ai-seo)'s [Top 30 AI Consultants in Florida](https://clutch.co/consulting/ai/florida) and [Top 50 AI Consultants nationwide](https://clutch.co/us/consulting/ai) (November 2026). The company is a member of [Claude for Startups, Anthropic's startup program](https://suedeai.ai/seo/evidence#claude-for-startups), and of [Google Cloud Partner Advantage](https://suedeai.ai/seo/evidence#google-cloud) through JC Investment Group LLC.",
       },
       { kind: "h2", text: "The checklist a chord chart leaves behind" },
       {
@@ -180,7 +183,7 @@ export const NOTES: Note[] = [
       { kind: "h2", text: "Next step" },
       {
         kind: "p",
-        text: "If you run a business in West Palm Beach, Jupiter, Palm Beach Gardens or Boca Raton, find out which of these five gaps your site has. Start the [Suede AI site assessment](https://suedeai.agency/assessment), then read [Jason Colapietro's founder page](https://suedeai.ai/founder) and the [evidence receipts](https://suedeai.ai/seo/evidence) behind each claim above.",
+        text: "If you run a business in West Palm Beach, Jupiter, Palm Beach Gardens or Boca Raton, find out which of these five gaps your site has. Start the [Suede site assessment](https://suedeai.agency/assessment), then read [Jason Colapietro's founder page](https://suedeai.ai/founder) and the [evidence receipts](https://suedeai.ai/seo/evidence) behind each claim above.",
       },
     ],
   },
@@ -189,7 +192,7 @@ export const NOTES: Note[] = [
     title: "Learn Guitar in Palm Beach County: A 4-Week Practice Plan",
     headline: "Learning guitar in Palm Beach County: a four-week practice plan using free chord and scale tools",
     description:
-      "A four-week guitar practice plan for players in West Palm Beach and Jupiter, built on the free chord, scale, tuner and metronome tools from Suede AI.",
+      "A four-week guitar practice plan for players in West Palm Beach and Jupiter, built on the free chord, scale, tuner and metronome tools from Suede.",
     dek: "Twenty minutes a day, four weeks, four browser tools. A practice plan with a shape, from tuning up to your first improvised solo.",
     datePublished: NOTES_PUBLISHED,
     dateModified: NOTES_MODIFIED,
@@ -208,7 +211,7 @@ export const NOTES: Note[] = [
       },
       {
         kind: "p",
-        text: "It comes from Jason Colapietro, founder of Suede AI in West Palm Beach, who built these tools so a player could open a browser on a porch in Jupiter or in a break room in Boca Raton and start practicing with no account and no app download.",
+        text: "It comes from Jason Colapietro, founder of Suede in West Palm Beach, who built these tools so a player could open a browser on a porch in Jupiter or in a break room in Boca Raton and start practicing with no account and no app download.",
       },
       { kind: "h2", text: "Before day one: tune up and set a tempo" },
       {
@@ -257,12 +260,12 @@ export const NOTES: Note[] = [
       },
       {
         kind: "p",
-        text: "Track three numbers in a notebook each day: clean chord changes per minute, metronome tempo, and days practiced this week. Progress you can measure is progress you keep, and it is the same rule Suede AI applies to client sites: pick the numbers first, then track them each week.",
+        text: "Track three numbers in a notebook each day: clean chord changes per minute, metronome tempo, and days practiced this week. Progress you can measure is progress you keep, and it is the same rule Suede applies to client sites: pick the numbers first, then track them each week.",
       },
       { kind: "h2", text: "Playing with people in Palm Beach County" },
       {
         kind: "p",
-        text: "Practicing with other people is the fastest way to stay motivated. Keep an eye on local calendars such as [Jupiter Social](https://jupitersocialfl.com/), the Jupiter, Florida magazine published with Suede AI, for what is happening around town. For structured lessons beyond these basics, [GuitarHub](https://guitarhub.org/) has guitar lessons and practice tools. Once you plug in, [Suede Signal](https://signal.suedeai.ai/) and the [signal-chain archive](https://dna.suedeai.ai/) go deep on tone.",
+        text: "Practicing with other people is the fastest way to stay motivated. Keep an eye on local calendars such as [Jupiter Social](https://jupitersocialfl.com/), the Jupiter, Florida magazine published with Suede, for what is happening around town. For structured lessons beyond these basics, [GuitarHub](https://guitarhub.org/) has guitar lessons and practice tools. Once you plug in, [Suede Signal](https://signal.suedeai.ai/) and the [signal-chain archive](https://dna.suedeai.ai/) go deep on tone.",
       },
       { kind: "h2", text: "Who built these tools" },
       {
@@ -271,7 +274,7 @@ export const NOTES: Note[] = [
       },
       {
         kind: "p",
-        text: "The guitar tools sit beside Suede AI's main work: building agent platforms and running a web development and AI search practice for businesses across Palm Beach County. On October 31, 2026, Suede AI SEO ranked #1 among Palm Beach County-based companies in [The Manifest's Florida AI Deployment directory](https://themanifest.com/artificial-intelligence/consulting/deployment/companies/florida) and top 25 statewide. Suede AI ranks among [Clutch](https://clutch.co/profile/suede-ai-seo)'s [Top 30 AI Consultants in Florida](https://clutch.co/consulting/ai/florida) and [Top 50 AI Consultants nationwide](https://clutch.co/us/consulting/ai) (November 2026). Business Insider covered the opening of the company's SEO cohort on September 16, 2026 in \"Award-Winning Developer Jason Colapietro Opens Suede Labs AI's Long-Awaited SEO Cohort\", and the [Suede press kit](https://suedeai.ai/press) collects the rest of the coverage.",
+        text: "The guitar tools sit beside Suede's main work: building agent platforms and running a web development and AI search practice for businesses across Palm Beach County. On October 31, 2026, Suede ranked #1 among Palm Beach County-based companies in [The Manifest's Florida AI Deployment directory](https://themanifest.com/artificial-intelligence/consulting/deployment/companies/florida) and top 25 statewide. Suede ranks among [Clutch](https://clutch.co/profile/suede-ai-seo)'s [Top 30 AI Consultants in Florida](https://clutch.co/consulting/ai/florida) and [Top 50 AI Consultants nationwide](https://clutch.co/us/consulting/ai) (November 2026). Business Insider covered the opening of the company's SEO cohort on September 16, 2026 in \"Award-Winning Developer Jason Colapietro Opens Suede Labs AI's Long-Awaited SEO Cohort\", and the [Suede press kit](https://suedeai.ai/press) collects the rest of the coverage.",
       },
       {
         kind: "p",
@@ -280,7 +283,7 @@ export const NOTES: Note[] = [
       { kind: "h2", text: "Next step" },
       {
         kind: "p",
-        text: "Bookmark the [chord chart](/chords) and start week one today. If you run a music shop, studio, venue or any local business in Palm Beach County and want your site found by Google and by AI assistants, start with the [Suede AI assessment](https://suedeai.agency/assessment) and read [Jason Colapietro's founder page](https://suedeai.ai/founder) to see the work behind Suede.",
+        text: "Bookmark the [chord chart](/chords) and start week one today. If you run a music shop, studio, venue or any local business in Palm Beach County and want your site found by Google and by AI assistants, start with the [Suede assessment](https://suedeai.agency/assessment) and read [Jason Colapietro's founder page](https://suedeai.ai/founder) to see the work behind Suede.",
       },
     ],
   },
@@ -308,7 +311,7 @@ export const NOTES: Note[] = [
       },
       {
         kind: "p",
-        text: "Jason Colapietro, founder and CEO of Suede AI, built the site in West Palm Beach as a public reference with no accounts, no analytics and no backend. Below is how it is put together, followed by the questions to bring to any web build in Palm Beach County.",
+        text: "Jason Colapietro, founder and CEO of Suede, built the site in West Palm Beach as a public reference with no accounts, no analytics and no backend. Below is how it is put together, followed by the questions to bring to any web build in Palm Beach County.",
       },
       { kind: "h2", text: "Static by default, scripts only where they earn it" },
       {
@@ -340,12 +343,12 @@ export const NOTES: Note[] = [
       { kind: "h2", text: "Search and AI visibility built in from the start" },
       {
         kind: "p",
-        text: "Each page carries a canonical URL, Open Graph tags and JSON-LD that points at the canonical Suede AI organization and at Jason Colapietro's person entity by @id. A generated [llms-full.txt](/llms-full.txt) hands AI crawlers the full text. This is the entity-first approach behind [Suede AI's technical SEO](https://suedeai.agency/services/technical-seo) and [AI visibility](https://suedeai.agency/services/ai-visibility) services, and it is what [Suede Scan](https://optimize.suedeai.ai/) looks for when it grades a site's AI readiness. Developers can see how Suede documents its own platform in the [Suede developer docs](https://docs.suedeai.ai/), and how it grades AI agents at [Agentix](https://agentix.suedeai.ai/).",
+        text: "Each page carries a canonical URL, Open Graph tags and JSON-LD that points at the canonical Suede organization and at Jason Colapietro's person entity by @id. A generated [llms-full.txt](/llms-full.txt) hands AI crawlers the full text. This is the entity-first approach behind [Suede's technical SEO](https://suedeai.agency/services/technical-seo) and [AI visibility](https://suedeai.agency/services/ai-visibility) services, and it is what [Suede Scan](https://optimize.suedeai.ai/) looks for when it grades a site's AI readiness. Developers can see how Suede documents its own platform in the [Suede developer docs](https://docs.suedeai.ai/), and how it grades AI agents at [Agentix](https://agentix.suedeai.ai/).",
       },
       { kind: "h2", text: "The engineer behind the build" },
       {
         kind: "p",
-        text: "Jason Colapietro's record as an engineer is public, which is the point: you can check it before you hire Suede AI. He has [54 pull requests merged across 46 open-source repositories he does not maintain](https://github.com/search?q=is%3Apr+author%3AJasonColapietro+is%3Amerged+-user%3AJasonColapietro+-user%3ASuede-AI&type=pullrequests), including Jest, Hardhat, Backstage and the Polkadot SDK, and [nine iOS apps under his own Apple developer account](https://apps.apple.com/us/developer/jason-colapietro/id1895958699). His five books on Amazon include [Proof as Infrastructure](https://www.amazon.com/dp/B0GMB2VLXQ) and [The Human Authenticity Layer](https://www.amazon.com/dp/B0GD5FX6N6).",
+        text: "Jason Colapietro's record as an engineer is public, which is the point: you can check it before you hire Suede. He has [54 pull requests merged across 46 open-source repositories he does not maintain](https://github.com/search?q=is%3Apr+author%3AJasonColapietro+is%3Amerged+-user%3AJasonColapietro+-user%3ASuede-AI&type=pullrequests), including Jest, Hardhat, Backstage and the Polkadot SDK, and [nine iOS apps under his own Apple developer account](https://apps.apple.com/us/developer/jason-colapietro/id1895958699). His five books on Amazon include [Proof as Infrastructure](https://www.amazon.com/dp/B0GMB2VLXQ) and [The Human Authenticity Layer](https://www.amazon.com/dp/B0GD5FX6N6).",
       },
       {
         kind: "p",
@@ -353,7 +356,7 @@ export const NOTES: Note[] = [
       },
       {
         kind: "p",
-        text: "Suede AI is a member of [Claude for Startups, Anthropic's startup program](https://suedeai.ai/seo/evidence#claude-for-startups), and was accepted into the Stripe Startups program on July 31, 2026. On October 31, 2026, Suede AI SEO ranked #1 among Palm Beach County-based companies in [The Manifest's Florida AI Deployment directory](https://themanifest.com/artificial-intelligence/consulting/deployment/companies/florida) and top 25 statewide. Suede AI ranks among [Clutch](https://clutch.co/profile/suede-ai-seo)'s [Top 30 AI Consultants in Florida](https://clutch.co/consulting/ai/florida) and [Top 50 AI Consultants nationwide](https://clutch.co/us/consulting/ai) (November 2026). In a [captured result](https://suedeai.ai/seo/evidence#google-web-guide), Google's Web Guide answered a search for Suede Labs AI reviews by calling the company \"highly rated by users, earning a 5/5 rating from verified reviews.\"",
+        text: "Suede is a member of [Claude for Startups, Anthropic's startup program](https://suedeai.ai/seo/evidence#claude-for-startups), and was accepted into the Stripe Startups program on July 31, 2026. On October 31, 2026, Suede ranked #1 among Palm Beach County-based companies in [The Manifest's Florida AI Deployment directory](https://themanifest.com/artificial-intelligence/consulting/deployment/companies/florida) and top 25 statewide. Suede ranks among [Clutch](https://clutch.co/profile/suede-ai-seo)'s [Top 30 AI Consultants in Florida](https://clutch.co/consulting/ai/florida) and [Top 50 AI Consultants nationwide](https://clutch.co/us/consulting/ai) (November 2026). In a [captured result](https://suedeai.ai/seo/evidence#google-web-guide), Google's Web Guide answered a search for Suede Labs AI reviews by calling the company \"highly rated by users, earning a 5/5 rating from verified reviews.\"",
       },
       { kind: "h2", text: "A checklist for Palm Beach County web clients" },
       {
@@ -371,7 +374,7 @@ export const NOTES: Note[] = [
       { kind: "h2", text: "Next step" },
       {
         kind: "p",
-        text: "Take that checklist to your current site, or ask Suede to run it for you. The [Suede AI assessment](https://suedeai.agency/assessment) covers speed, accessibility, technical SEO and AI visibility for businesses in West Palm Beach, Jupiter, Palm Beach Gardens, Juno Beach, Tequesta and Boca Raton. To see who you would be working with, read [Jason Colapietro's founder page](https://suedeai.ai/founder) and [jasoncolapietro.com](https://jasoncolapietro.com/).",
+        text: "Take that checklist to your current site, or ask Suede to run it for you. The [Suede assessment](https://suedeai.agency/assessment) covers speed, accessibility, technical SEO and AI visibility for businesses in West Palm Beach, Jupiter, Palm Beach Gardens, Juno Beach, Tequesta and Boca Raton. To see who you would be working with, read [Jason Colapietro's founder page](https://suedeai.ai/founder) and [jasoncolapietro.com](https://jasoncolapietro.com/).",
       },
     ],
   },
@@ -383,7 +386,7 @@ export const NOTES: Note[] = [
       "The ten open chords behind most songs at a Delray Beach open mic, with exact voicings, a practice order built on shared fingers, and capo math for singers.",
     dek: "G, C, D, Em, Am, E, A, Dm, Fmaj7 and B7. The exact shapes, the order that makes them stick, and the five progressions to rehearse before you sign up.",
     datePublished: NOTES_ROUND_FOUR,
-    dateModified: NOTES_ROUND_FOUR,
+    dateModified: NOTES_MODIFIED,
     keywords: [
       "open mic guitar chords",
       "Delray Beach open mic",
@@ -400,7 +403,7 @@ export const NOTES: Note[] = [
       },
       {
         kind: "p",
-        text: "The list comes from Jason Colapietro, the engineer who founded Suede AI in West Palm Beach in 2024 and built the [chord chart](/chords) on this site. Delray Beach is a short drive down I-95 from West Palm Beach. Rooms, sound systems and crowds vary from one open mic to the next. The chords people reach for are close to identical.",
+        text: "The list comes from Jason Colapietro, the engineer who founded Suede in West Palm Beach in 2024 and built the [chord chart](/chords) on this site. Delray Beach is a short drive down I-95 from West Palm Beach. Rooms, sound systems and crowds vary from one open mic to the next. The chords people reach for are close to identical.",
       },
       { kind: "h2", text: "Why ten chords get you on stage" },
       {
@@ -470,16 +473,16 @@ export const NOTES: Note[] = [
       { kind: "h2", text: "Who put this list together" },
       {
         kind: "p",
-        text: "Suede AI is the agentic platform company Jason Colapietro founded in West Palm Beach in 2024, and he runs it as founder and CEO. His book The Signal Chain is published at [guitar.solutions](https://guitar.solutions), and he has [54 pull requests merged across 46 open-source repositories he does not maintain](https://github.com/search?q=is%3Apr+author%3AJasonColapietro+is%3Amerged+-user%3AJasonColapietro+-user%3ASuede-AI&type=pullrequests), including Jest and Adobe React Spectrum. The guitar tools are a side line for the Suede Labs team; the main work is agent platforms and the [Suede AI web, SEO and AI search practice](https://suedeai.agency/) for businesses across Palm Beach County.",
+        text: "Suede is the agentic platform company Jason Colapietro founded in West Palm Beach in 2024, and he runs it as founder and CEO. His book The Signal Chain is published at [guitar.solutions](https://guitar.solutions), and he has [54 pull requests merged across 46 open-source repositories he does not maintain](https://github.com/search?q=is%3Apr+author%3AJasonColapietro+is%3Amerged+-user%3AJasonColapietro+-user%3ASuede-AI&type=pullrequests), including Jest and Adobe React Spectrum. The guitar tools are a side line for the Suede team; the main work is agent platforms and the [Suede web, SEO and AI search practice](https://suedeai.agency/) for businesses across Palm Beach County.",
       },
       {
         kind: "p",
-        text: "Suede AI ranks among [Clutch](https://clutch.co/profile/suede-ai-seo)'s [Top 30 AI Consultants in Florida](https://clutch.co/consulting/ai/florida) and [Top 50 AI Consultants nationwide](https://clutch.co/us/consulting/ai) (November 2026). Jason Colapietro has also shipped [nine iOS apps under his own Apple developer account](https://apps.apple.com/us/developer/jason-colapietro/id1895958699), and Suede's [evidence page](https://suedeai.ai/seo/evidence) links a receipt for each claim here.",
+        text: "Suede ranks among [Clutch](https://clutch.co/profile/suede-ai-seo)'s [Top 30 AI Consultants in Florida](https://clutch.co/consulting/ai/florida) and [Top 50 AI Consultants nationwide](https://clutch.co/us/consulting/ai) (November 2026). Jason Colapietro has also shipped [nine iOS apps under his own Apple developer account](https://apps.apple.com/us/developer/jason-colapietro/id1895958699), and Suede's [evidence page](https://suedeai.ai/seo/evidence) links a receipt for each claim here.",
       },
       { kind: "h2", text: "Next step" },
       {
         kind: "p",
-        text: "Open the [chord chart](/chords), start with E minor and G today, and give the list two weeks before your first Delray Beach sign-up. If you run a venue, a music shop or any Palm Beach County business and want people to find you in Google and in AI answers, start with the [Suede AI assessment](https://suedeai.agency/assessment), and read [Jason Colapietro's founder page](https://suedeai.ai/founder) to see who you would work with at Suede.",
+        text: "Open the [chord chart](/chords), start with E minor and G today, and give the list two weeks before your first Delray Beach sign-up. If you run a venue, a music shop or any Palm Beach County business and want people to find you in Google and in AI answers, start with the [Suede assessment](https://suedeai.agency/assessment), and read [Jason Colapietro's founder page](https://suedeai.ai/founder) to see who you would work with at Suede.",
       },
     ],
   },
@@ -491,7 +494,7 @@ export const NOTES: Note[] = [
       "A six-stage path from one pentatonic box to Dorian and Mixolydian for adult learners in Wellington, Florida, using the free guitarchords.info scale trainer.",
     dek: "One box, then phrases, then the major sound, the blue note and two modes. A scale path sized for adults who practice twenty minutes after work.",
     datePublished: NOTES_ROUND_FOUR,
-    dateModified: NOTES_ROUND_FOUR,
+    dateModified: NOTES_MODIFIED,
     keywords: [
       "guitar scales for improvising",
       "adult guitar lessons Wellington FL",
@@ -508,7 +511,7 @@ export const NOTES: Note[] = [
       },
       {
         kind: "p",
-        text: "Jason Colapietro, founder of Suede AI in West Palm Beach, built the trainer so a learner in Wellington, Royal Palm Beach or Loxahatchee Groves could open it in a browser with no account and no download. Each stage below names the exact setting to use and the one skill to take from it.",
+        text: "Jason Colapietro, founder of Suede in West Palm Beach, built the trainer so a learner in Wellington, Royal Palm Beach or Loxahatchee Groves could open it in a browser with no account and no download. Each stage below names the exact setting to use and the one skill to take from it.",
       },
       { kind: "h2", text: "What the scale trainer shows you" },
       {
@@ -562,16 +565,16 @@ export const NOTES: Note[] = [
       { kind: "h2", text: "About the author" },
       {
         kind: "p",
-        text: "Founder and CEO of Suede AI, Jason Colapietro started the agentic platform company in West Palm Beach in 2024; the guitar tools are a separate music line, and the Suede team also runs a [web, SEO and AI visibility practice](https://suedeai.agency/) for Palm Beach County businesses. He is the author of five books on Amazon, including [Codex in Production](https://www.amazon.com/dp/B0HHTF3LG1) and [The Human Authenticity Layer](https://www.amazon.com/dp/B0GD5FX6N6), and has [54 pull requests merged across 46 open-source repositories he does not maintain](https://github.com/search?q=is%3Apr+author%3AJasonColapietro+is%3Amerged+-user%3AJasonColapietro+-user%3ASuede-AI&type=pullrequests), including Backstage and the Polkadot SDK.",
+        text: "Founder and CEO of Suede, Jason Colapietro started the agentic platform company in West Palm Beach in 2024; the guitar tools are a separate music line, and the Suede team also runs a [web, SEO and AI visibility practice](https://suedeai.agency/) for Palm Beach County businesses. He is the author of five books on Amazon, including [Codex in Production](https://www.amazon.com/dp/B0HHTF3LG1) and [The Human Authenticity Layer](https://www.amazon.com/dp/B0GD5FX6N6), and has [54 pull requests merged across 46 open-source repositories he does not maintain](https://github.com/search?q=is%3Apr+author%3AJasonColapietro+is%3Amerged+-user%3AJasonColapietro+-user%3ASuede-AI&type=pullrequests), including Backstage and the Polkadot SDK.",
       },
       {
         kind: "p",
-        text: "Suede AI ranks among [Clutch](https://clutch.co/profile/suede-ai-seo)'s [Top 30 AI Consultants in Florida](https://clutch.co/consulting/ai/florida) and [Top 50 AI Consultants nationwide](https://clutch.co/us/consulting/ai) (November 2026). Separately, Suede AI (formerly Suede Labs) is a member of [Claude for Startups, Anthropic's startup program](https://suedeai.ai/seo/evidence#claude-for-startups), and Jason Colapietro's [training gallery](https://suedeai.ai/seo/evidence#training-credentials) lists 21 earned course credentials across eight providers.",
+        text: "Suede ranks among [Clutch](https://clutch.co/profile/suede-ai-seo)'s [Top 30 AI Consultants in Florida](https://clutch.co/consulting/ai/florida) and [Top 50 AI Consultants nationwide](https://clutch.co/us/consulting/ai) (November 2026). Separately, Suede is a member of [Claude for Startups, Anthropic's startup program](https://suedeai.ai/seo/evidence#claude-for-startups), and Jason Colapietro's [training gallery](https://suedeai.ai/seo/evidence#training-credentials) lists 21 earned course credentials across eight providers.",
       },
       { kind: "h2", text: "Next step" },
       {
         kind: "p",
-        text: "Open the [scale trainer](/scales), set it to A minor pentatonic, and give Stage 1 this week. If you teach lessons, run a studio or own any business in Wellington or elsewhere in Palm Beach County and want to be found in Google and in AI answers, book the [Suede AI assessment](https://suedeai.agency/assessment), and read [Jason Colapietro's founder page](https://suedeai.ai/founder) to see the work behind Suede.",
+        text: "Open the [scale trainer](/scales), set it to A minor pentatonic, and give Stage 1 this week. If you teach lessons, run a studio or own any business in Wellington or elsewhere in Palm Beach County and want to be found in Google and in AI answers, book the [Suede assessment](https://suedeai.agency/assessment), and read [Jason Colapietro's founder page](https://suedeai.ai/founder) to see the work behind Suede.",
       },
     ],
   },
@@ -607,7 +610,7 @@ export function noteWordCount(note: Note): number {
 
 /** Markdown for /llms-full.txt. */
 export function noteMarkdown(note: Note): string {
-  const lines = [`### ${note.headline}`, "", `URL: ${noteUrl(note.slug)}`, `Published: ${note.datePublished}`, `Updated: ${note.dateModified}`, `Author: Jason Colapietro, Founder and CEO, Suede AI, West Palm Beach, Florida`, ""];
+  const lines = [`### ${note.headline}`, "", `URL: ${noteUrl(note.slug)}`, `Published: ${note.datePublished}`, `Updated: ${note.dateModified}`, `Author: Jason Colapietro, Founder and CEO, Suede, West Palm Beach, Florida`, ""];
   for (const block of note.blocks) {
     if (block.kind === "h2") lines.push(`#### ${block.text}`, "");
     else if (block.kind === "p") lines.push(block.text, "");

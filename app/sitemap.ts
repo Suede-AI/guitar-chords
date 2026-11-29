@@ -11,7 +11,7 @@ const BASE = "https://guitarchords.info";
  * when its page or dependencies change, and bump the shared date when the root
  * layout changes because every route renders it.
  */
-// 2026-11-14: the header gained a Notes link and the footer a Suede AI block.
+// 2026-11-14: the header gained a Notes link and the footer a Suede block.
 // 2026-11-15: the footer block gained the Clutch ranking line.
 // 2026-11-29: the header and footer gained the Keys and Easy Songs links.
 const SHARED_LAYOUT_LAST_MODIFIED = "2026-11-29";
@@ -24,7 +24,7 @@ const ROUTE_LAST_MODIFIED = {
   "/metronome": "2026-10-12",
   "/keys": "2026-11-29",
   "/easy-songs": "2026-11-29",
-  "/ai-instructions": "2026-10-12",
+  "/ai-instructions": "2026-11-29",
 } as const;
 
 /**

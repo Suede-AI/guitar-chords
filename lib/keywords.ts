@@ -5,7 +5,7 @@
 // does. Brand terms are appended by keywordsFor() with a case-insensitive
 // dedupe. The guard in test/keywords.test.mjs fails when a page skips this map.
 
-export const BRAND_KEYWORDS: readonly string[] = ["guitarchords.info", "Suede AI"];
+export const BRAND_KEYWORDS: readonly string[] = ["guitarchords.info", "Suede"];
 
 export const ROUTE_KEYWORDS = {
   "/": [

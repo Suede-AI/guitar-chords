@@ -325,7 +325,7 @@ export default async function KeyPage({ params }: { params: Promise<Params> }) {
             </Link>{" "}
             ({key.scale.join(" ")}). Check the key suits your voice with the{" "}
             <a className="link" href="https://sing.suedeai.ai" target="_blank" rel="noopener noreferrer">
-              Suede AI Voice range test
+              Suede Sing range test
             </a>
             .
           </p>

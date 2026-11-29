@@ -67,7 +67,7 @@ test("round-four articles meet the depth bar and link out to sibling articles", 
     assert.ok(note, slug);
     const words = notes.noteWordCount(note);
     assert.ok(words >= 900 && words <= 1300, `${slug} has ${words} words`);
-    assert.equal(note.dateModified, "2026-11-15", slug);
+    assert.equal(note.dateModified, "2026-11-29", slug);
     const text = bodyText(note);
     assert.ok(text.includes(town), `${slug} names ${town}`);
     assert.ok(note.headline.includes(town), `${slug} headline names ${town}`);
@@ -125,14 +125,14 @@ test("articles stay inside the verified claim list", () => {
     const text = bodyText(note);
     assert.ok(
       text.includes(
-        "Suede AI ranks among Clutch's Top 30 AI Consultants in Florida and Top 50 AI Consultants nationwide (November 2026).",
+        "Suede ranks among Clutch's Top 30 AI Consultants in Florida and Top 50 AI Consultants nationwide (November 2026).",
       ),
       `${note.slug}: needs the Clutch ranking sentence verbatim`,
     );
     assert.match(raw, /https:\/\/clutch\.co\/profile\/suede-ai-seo/, note.slug);
     assert.match(raw, /https:\/\/clutch\.co\/consulting\/ai\/florida/, note.slug);
     assert.match(raw, /https:\/\/clutch\.co\/us\/consulting\/ai/, note.slug);
-    assert.equal(note.dateModified, "2026-11-15", note.slug);
+    assert.equal(note.dateModified, "2026-11-29", note.slug);
   }
 });
 

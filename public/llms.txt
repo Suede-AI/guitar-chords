@@ -9,11 +9,13 @@
 
 ## What guitarchords.info provides
 
-- **Guitar chord chart**: 39 chord shapes with fingering diagrams in standard tuning: open major and minor, dominant 7th, maj7, m7, sus, power and common barre chords
+- **Guitar chord chart**: 61 chord shapes with fingering diagrams in standard tuning: open major and minor, dominant 7th, maj7, m7, sus, power, barre chords for all 12 major and minor roots, and diminished triads
+- **Chords by key**: the seven diatonic chords of all 12 major and 12 minor keys with roman numerals, common progressions, capo shapes, songwriting tips and a chord progression generator (https://guitarchords.info/keys), with one page per key, for example https://guitarchords.info/keys/g-major
+- **Easy guitar songs**: well-known songs grouped by the exact chord set they need (G C D, A D E, Em C G D and more), with capo notes and a diagram link for each chord (https://guitarchords.info/easy-songs). Title, artist and chords only; no lyrics or tabs
 - **Scale trainer**: 12 scales and modes in all 12 keys with fretboard visualization
 - **Online tuner**: Chromatic tuner that works in the browser with no installation (https://guitarchords.info/tuner)
 - **Metronome**: Tap-tempo metronome, 30–280 BPM (https://guitarchords.info/metronome)
-- **Chord pages**: One page per chord in the library with its fingering chart, chord tones, intervals and related chords, for example https://guitarchords.info/chords/c-major
+- **Chord pages**: One page per chord in the library with its fingering chart, easier versions, chord tones, intervals, the keys and easy songs that use it, a FAQ and related chords, for example https://guitarchords.info/chords/c-major
 - **Scale pages**: One page per scale in the trainer with its formula, notes in all 12 keys, fretboard positions and related scales, for example https://guitarchords.info/scales/major
 
 All tools run in the browser. No sign-up required.

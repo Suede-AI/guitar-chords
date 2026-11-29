@@ -1,13 +1,15 @@
 import Link from "next/link";
 
-// Shared footer block for the chord and scale reference pages: the four tools
-// on this site, plus the two guitar sites the home page already points to.
+// Shared footer block for the reference pages: the tools and reference
+// sections on this site, plus the two guitar sites the home page already points to.
 const STRUMLY_URL = "https://strumly.suedeai.ai";
 const GUITARHUB_URL = "https://guitarhub.org";
 
 const TOOLS = [
   { href: "/chords", label: "Guitar chord chart", note: "the full chord library" },
   { href: "/scales", label: "Scale trainer", note: "any root, any scale, the whole neck" },
+  { href: "/keys", label: "Chords by key", note: "diatonic chords, progressions and capo shapes" },
+  { href: "/easy-songs", label: "Easy guitar songs", note: "songs grouped by the chords they need" },
   { href: "/tuner", label: "Chromatic tuner", note: "tune up in the browser" },
   { href: "/metronome", label: "Metronome", note: "practice the change in time" },
 ] as const;

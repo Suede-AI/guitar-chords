@@ -17,25 +17,27 @@ test("sitemap dates include route and shared-layout changes", async () => {
 
   const coreRoutes = Object.fromEntries(
     Object.entries(datesByUrl).filter(
-      ([url]) => !/\/(chords|scales|notes)\/[^/]+$/.test(url),
+      ([url]) => !/\/(chords|scales|notes|keys)\/[^/]+$/.test(url),
     ),
   );
   assert.deepEqual(coreRoutes, {
-    "https://guitarchords.info/": "2026-11-15",
-    "https://guitarchords.info/chords": "2026-11-15",
-    "https://guitarchords.info/scales": "2026-11-15",
-    "https://guitarchords.info/tuner": "2026-11-15",
-    "https://guitarchords.info/metronome": "2026-11-15",
-    "https://guitarchords.info/notes": "2026-11-15",
+    "https://guitarchords.info/": "2026-11-29",
+    "https://guitarchords.info/chords": "2026-11-29",
+    "https://guitarchords.info/scales": "2026-11-29",
+    "https://guitarchords.info/tuner": "2026-11-29",
+    "https://guitarchords.info/metronome": "2026-11-29",
+    "https://guitarchords.info/keys": "2026-11-29",
+    "https://guitarchords.info/easy-songs": "2026-11-29",
+    "https://guitarchords.info/notes": "2026-11-29",
     "https://guitarchords.info/ai-instructions": "2026-10-12",
   });
 
   const referencePages = Object.entries(datesByUrl).filter(([url]) =>
-    /\/(chords|scales)\/[^/]+$/.test(url),
+    /\/(chords|scales|keys)\/[^/]+$/.test(url),
   );
-  assert.ok(referencePages.length > 0, "chord and scale pages are in the sitemap");
+  assert.ok(referencePages.length > 0, "chord, key and scale pages are in the sitemap");
   for (const [url, date] of referencePages) {
-    assert.equal(date, "2026-11-15", url);
+    assert.equal(date, "2026-11-29", url);
   }
 
   const notePages = Object.entries(datesByUrl).filter(([url]) =>
@@ -43,6 +45,6 @@ test("sitemap dates include route and shared-layout changes", async () => {
   );
   assert.equal(notePages.length, 5, "each notes article is in the sitemap");
   for (const [url, date] of notePages) {
-    assert.equal(date, "2026-11-15", url);
+    assert.equal(date, "2026-11-29", url);
   }
 });

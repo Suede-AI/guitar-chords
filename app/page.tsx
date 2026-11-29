@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FINGERINGS } from "@/lib/chords/fingerings";
 import { SCALES } from "@/lib/music/scales";
+import { ALL_KEYS } from "@/lib/music/keys";
+import { EASY_SONGS } from "@/lib/songs/easy-songs";
 import { SuedeSocialBridge, socialAction } from "@/components/SuedeSocialBridge";
 import { keywordsFor } from "@/lib/keywords";
 import { webPageJsonLd } from "@/lib/seo";
@@ -46,7 +48,7 @@ const TOOLS = [
     code: "01",
     title: "Chord Library",
     sub: `${Object.keys(FINGERINGS).length} fingerings · standard tuning`,
-    body: "Open shapes, dominant and major sevenths, sus variants, power chords, and the common barre voicings. Filterable. Searchable.",
+    body: "Open shapes, dominant and major sevenths, sus variants, power chords, barre chords in the flat and sharp keys, and diminished triads. Filterable. Searchable.",
     accent: "red" as const,
   },
   {
@@ -71,6 +73,22 @@ const TOOLS = [
     title: "Metronome",
     sub: "Sample-accurate · tap tempo",
     body: "Lookahead scheduler running on the audio thread. Drag the BPM, tap the tempo, or pick a time signature. Downbeat rings higher.",
+    accent: "red" as const,
+  },
+  {
+    href: "/keys",
+    code: "05",
+    title: "Chords by Key",
+    sub: `${ALL_KEYS.length} keys · progression generator`,
+    body: "The seven chords of each major and minor key with roman numerals, the common progressions spelled out, capo shapes and a songwriting map.",
+    accent: "cyan" as const,
+  },
+  {
+    href: "/easy-songs",
+    code: "06",
+    title: "Easy Songs by Chord",
+    sub: `${EASY_SONGS.length} songs · chord-first lookup`,
+    body: "Well-known songs grouped by the exact chords they need. Know G C D and Em? See which songs you can play tonight, with capo notes.",
     accent: "red" as const,
   },
 ];
@@ -152,8 +170,8 @@ export default function HomePage() {
             }}
           >
             A public reference for guitar players. Open data, open theory, open
-            audio. No accounts. No paywall. No analytics. A small site that
-            does four things and doesn&rsquo;t ask anything in return.
+            audio. No accounts. No paywall. No analytics. Four tools, a
+            chord chart for all 24 keys and a song finder, free to use.
           </p>
         </div>
       </section>
@@ -168,7 +186,7 @@ export default function HomePage() {
         style={{ paddingTop: "var(--space-12)" }}
         aria-labelledby="tools-heading"
       >
-        {/* The four ToolTiles below each render an h3, and this section had no h2
+        {/* The ToolTiles below each render an h3, and this section had no h2
             so the outline jumped h1 -> h3 and the four things this site exists
             to do read as sub-items of nothing. A real h2 fixes the outline for
             screen readers and answer engines, and it replaces the aria-label:
@@ -185,7 +203,7 @@ export default function HomePage() {
             letterSpacing: "-0.01em",
           }}
         >
-          The four tools
+          The tools
         </h2>
         <div
           style={{

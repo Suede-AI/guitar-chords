@@ -5,9 +5,11 @@ import { ChordDiagram } from "@/components/ChordDiagram";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { PracticeLinks } from "@/components/PracticeLinks";
 import { breadcrumbJsonLd, crumbUrl, nestedTrailFor } from "@/lib/breadcrumbs";
+import { FINGERINGS } from "@/lib/chords/fingerings";
 import {
   CHORD_SLUGS,
   chordNameForSlug,
+  chordPath,
   chordPageData,
   relatedChords,
   shapeFacts,
@@ -17,8 +19,12 @@ import {
   type ShapeFacts,
 } from "@/lib/chords/pages";
 import { scalePath } from "@/lib/music/scale-pages";
+import { keysContainingChord } from "@/lib/music/keys";
+import { chordDescription, chordFaq, chordTitle } from "@/lib/chords/copy";
+import { EASIER_LEADS, EASIER_VOICINGS, fretString, frettedCount } from "@/lib/chords/easier";
+import { songHref, songsUsingChord, EASY_SONGS_PATH } from "@/lib/songs/easy-songs";
 import { keywordsFor } from "@/lib/keywords";
-import { pageTitle, titleCase, webPageJsonLd } from "@/lib/seo";
+import { faqJsonLd, webPageJsonLd } from "@/lib/seo";
 
 type Params = { chord: string };
 
@@ -31,14 +37,9 @@ export function generateStaticParams(): Params[] {
 
 function pageCopy(name: string) {
   const data = chordPageData(name);
-  const notes = data.tones.map((t) => t.note).join(" ");
-  // Chord name first, then the "how to play" intent people search with. The
-  // brand rides along only when the whole title fits in 60 characters.
-  const chordName = titleCase(data.displayName);
-  const title = pageTitle(`${chordName} Guitar Chord: How to Play ${chordName}`);
-  const aside = data.displayName === data.name ? data.longName : data.name;
-  const description = `${data.displayName} (${aside}) guitar chord in standard tuning: ${data.shape} fingering diagram, chord tones ${notes}, formula ${data.formula}, and related chords.`;
-  return { data, title, description };
+  // Chord name first, then the intent people search with; lib/chords/copy.ts
+  // fits the title to 50 to 60 characters and the description to 150 to 160.
+  return { data, title: chordTitle(name), description: chordDescription(name) };
 }
 
 export async function generateMetadata({
@@ -105,6 +106,8 @@ const H2_STYLE = {
   margin: 0,
   letterSpacing: "-0.01em",
 } as const;
+
+const FINGERINGS_HAS = (name: string) => Boolean(FINGERINGS[name]);
 
 const COUNT_WORDS = ["no", "one", "two", "three", "four", "five", "six"] as const;
 const countWord = (n: number) => COUNT_WORDS[n] ?? String(n);
@@ -173,6 +176,12 @@ export default async function ChordPage({ params }: { params: Promise<Params> })
   const omitted = data.tones.filter((t) => !t.inShape);
   const facts = shapeFacts(data.fingering);
   const changes = smoothestChanges(name);
+  const easier = EASIER_VOICINGS[name] ?? [];
+  const easierLead = EASIER_LEADS[name];
+  const inKeys = keysContainingChord(name);
+  const songs = songsUsingChord(name);
+  const faq = chordFaq(name);
+  const faqLd = faqJsonLd(data.path, faq);
 
   return (
     <>
@@ -183,6 +192,10 @@ export default async function ChordPage({ params }: { params: Promise<Params> })
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       <Breadcrumb trail={trail} widthClassName="max-w-6xl" />
       <article
@@ -264,6 +277,63 @@ export default async function ChordPage({ params }: { params: Promise<Params> })
           </div>
         </section>
 
+        <section aria-labelledby="easier-heading" style={{ display: "grid", gap: "var(--space-4)" }}>
+          <h2 id="easier-heading" style={H2_STYLE}>
+            {easier.length > 0 ? `Easier ways to play ${data.name}` : `Is ${data.name} hard to play?`}
+          </h2>
+          {easierLead ? (
+            <p style={{ margin: 0, color: "var(--color-text-muted)", maxWidth: "62ch" }}>{easierLead}</p>
+          ) : null}
+          {easier.length > 0 ? (
+            <ul
+              style={{
+                listStyle: "none",
+                padding: 0,
+                margin: 0,
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
+                gap: "var(--space-6)",
+              }}
+            >
+              {easier.map((v) => (
+                <li key={v.label} style={{ display: "grid", gap: "var(--space-2)", alignContent: "start" }}>
+                  <div style={{ maxWidth: "180px" }}>
+                    <ChordDiagram
+                      chord={v.substitute ?? data.name}
+                      fingering={{ frets: v.frets, category: data.fingering.category }}
+                      label={`${v.label}, ${fretString(v.frets)}`}
+                    />
+                  </div>
+                  <h3 style={{ margin: 0, fontSize: "var(--text-base)", color: "var(--color-text)" }}>
+                    {v.label} <span style={{ fontFamily: "var(--font-mono)", color: "var(--color-text-muted)" }}>{fretString(v.frets)}</span>
+                  </h3>
+                  <p style={{ margin: 0, fontSize: "var(--text-sm)", color: "var(--color-text-muted)" }}>
+                    {v.kind === "substitute" && v.substitute ? (
+                      <>
+                        A substitute: this is{" "}
+                        {FINGERINGS_HAS(v.substitute) ? (
+                          <Link href={chordPath(v.substitute)} className="link">{v.substitute}</Link>
+                        ) : (
+                          v.substitute
+                        )}
+                        , not {data.name}. {v.how}
+                      </>
+                    ) : (
+                      v.how
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p style={{ margin: 0, color: "var(--color-text-muted)", maxWidth: "62ch" }}>
+              {frettedCount(data.fingering.frets) <= 4
+                ? `No barre needed. ${shapeSentence(data.name, facts)} Press just behind each fret, keep fingertips arched off the neighbouring strings, and strum only the strings the diagram marks.`
+                : `${shapeSentence(data.name, facts)} Build it one string at a time, then strum.`}
+            </p>
+          )}
+        </section>
+
         <section aria-labelledby="notes-heading" style={{ display: "grid", gap: "var(--space-3)" }}>
           <h2 id="notes-heading" style={H2_STYLE}>
             Notes and intervals
@@ -298,6 +368,62 @@ export default async function ChordPage({ params }: { params: Promise<Params> })
               ))}
             </tbody>
           </table>
+        </section>
+
+        <section aria-labelledby="keys-heading" style={{ display: "grid", gap: "var(--space-3)" }}>
+          <h2 id="keys-heading" style={H2_STYLE}>
+            Keys and songs that use {data.name}
+          </h2>
+          {inKeys.length > 0 ? (
+            <>
+              <p style={{ margin: 0, color: "var(--color-text-muted)", maxWidth: "62ch" }}>
+                {data.name} is a diatonic chord in {inKeys.length} of the 24 major and minor keys. Its roman
+                numeral tells you its job in each one. Open a key for its full chord chart, progressions and
+                capo options.
+              </p>
+              <ul
+                style={{
+                  listStyle: "none",
+                  padding: 0,
+                  margin: 0,
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
+                  gap: "var(--space-2) var(--space-4)",
+                  fontSize: "var(--text-sm)",
+                  color: "var(--color-text-muted)",
+                }}
+              >
+                {inKeys.map((k) => (
+                  <li key={k.key.slug}>
+                    <span style={{ fontFamily: "var(--font-mono)", color: "var(--color-text)" }}>{k.numeral}</span>
+                    {" in "}
+                    <Link href={k.key.path} className="link">
+                      {k.key.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+          {songs.length > 0 ? (
+            <p style={{ margin: 0, fontSize: "var(--text-sm)", color: "var(--color-text-muted)", maxWidth: "70ch" }}>
+              Songs on the{" "}
+              <Link href={EASY_SONGS_PATH} className="link">
+                easy songs list
+              </Link>{" "}
+              that use {data.name}:{" "}
+              {songs.map((song, i) => (
+                <span key={song.title}>
+                  {i > 0 ? ", " : ""}
+                  <Link href={songHref(song)} className="link">
+                    {song.title}
+                  </Link>
+                  {` (${song.artist}${song.capo ? `, capo ${song.capo}` : ""})`}
+                </span>
+              ))}
+              .
+            </p>
+          ) : null}
         </section>
 
         <section aria-labelledby="changes-heading" style={{ display: "grid", gap: "var(--space-3)" }}>
@@ -368,6 +494,20 @@ export default async function ChordPage({ params }: { params: Promise<Params> })
               </p>
             </div>
           ) : null}
+        </section>
+
+        <section aria-labelledby="faq-heading" style={{ display: "grid", gap: "var(--space-3)" }}>
+          <h2 id="faq-heading" style={H2_STYLE}>
+            {data.name} chord FAQ
+          </h2>
+          <dl style={{ margin: 0, display: "grid", gap: "var(--space-4)", maxWidth: "70ch" }}>
+            {faq.map((item) => (
+              <div key={item.question} style={{ display: "grid", gap: "var(--space-1)" }}>
+                <dt style={{ color: "var(--color-text)", fontWeight: 600 }}>{item.question}</dt>
+                <dd style={{ margin: 0, color: "var(--color-text-muted)", fontSize: "var(--text-sm)" }}>{item.answer}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <PracticeLinks />

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { CHORD_SLUGS } from "@/lib/chords/pages";
 import { SCALE_SLUGS } from "@/lib/music/scale-pages";
+import { KEY_SLUGS } from "@/lib/music/keys";
 import { NOTES, NOTES_MODIFIED, NOTES_PATH } from "@/lib/notes";
 
 const BASE = "https://guitarchords.info";
@@ -12,7 +13,8 @@ const BASE = "https://guitarchords.info";
  */
 // 2026-11-14: the header gained a Notes link and the footer a Suede AI block.
 // 2026-11-15: the footer block gained the Clutch ranking line.
-const SHARED_LAYOUT_LAST_MODIFIED = "2026-11-15";
+// 2026-11-29: the header and footer gained the Keys and Easy Songs links.
+const SHARED_LAYOUT_LAST_MODIFIED = "2026-11-29";
 
 const ROUTE_LAST_MODIFIED = {
   "/": "2026-10-18",
@@ -20,6 +22,8 @@ const ROUTE_LAST_MODIFIED = {
   "/scales": "2026-10-12",
   "/tuner": "2026-10-12",
   "/metronome": "2026-10-12",
+  "/keys": "2026-11-29",
+  "/easy-songs": "2026-11-29",
   "/ai-instructions": "2026-10-12",
 } as const;
 
@@ -30,8 +34,15 @@ const ROUTE_LAST_MODIFIED = {
  */
 const REFERENCE_PAGES_LAST_MODIFIED = "2026-10-12";
 
-/** The chord template gained its chord-change section on 2026-10-18. */
-const CHORD_PAGES_LAST_MODIFIED = "2026-10-18";
+/**
+ * The chord template gained its chord-change section on 2026-10-18, and its
+ * easier-versions, keys, songs and FAQ sections (plus 22 new chords) on
+ * 2026-11-29.
+ */
+const CHORD_PAGES_LAST_MODIFIED = "2026-11-29";
+
+/** The per-key pages under /keys, generated from lib/music/keys.ts. */
+const KEY_PAGES_LAST_MODIFIED = "2026-11-29";
 
 type Route = keyof typeof ROUTE_LAST_MODIFIED;
 
@@ -54,6 +65,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/scales`, lastModified: lastModified("/scales"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/tuner`, lastModified: lastModified("/tuner"), changeFrequency: "yearly", priority: 0.7 },
     { url: `${BASE}/metronome`, lastModified: lastModified("/metronome"), changeFrequency: "yearly", priority: 0.7 },
+    { url: `${BASE}/keys`, lastModified: lastModified("/keys"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/easy-songs`, lastModified: lastModified("/easy-songs"), changeFrequency: "monthly", priority: 0.8 },
     // The static source and citation guide (public/ai-instructions.html,
     // served at /ai-instructions by the vercel.json rewrite).
     { url: `${BASE}/ai-instructions`, lastModified: new Date(ROUTE_LAST_MODIFIED["/ai-instructions"]), changeFrequency: "yearly", priority: 0.3 },
@@ -68,6 +81,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...CHORD_SLUGS.map((slug) => ({
       url: `${BASE}/chords/${slug}`,
       lastModified: laterOf(CHORD_PAGES_LAST_MODIFIED),
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
+    ...KEY_SLUGS.map((slug) => ({
+      url: `${BASE}/keys/${slug}`,
+      lastModified: laterOf(KEY_PAGES_LAST_MODIFIED),
       changeFrequency: "yearly" as const,
       priority: 0.6,
     })),

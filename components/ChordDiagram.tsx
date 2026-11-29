@@ -3,8 +3,20 @@ import { FINGERINGS, type Fingering } from "@/lib/chords/fingerings";
 const REGISTRY_CYAN = "#22d3ee";
 const RIGHTS_RED = "#9f101a";
 
-export function ChordDiagram({ chord }: { chord: string }) {
-  const fingering = FINGERINGS[chord] as Fingering | undefined;
+/**
+ * SVG diagram for a library chord, or for an alternative voicing when
+ * `fingering` is passed (the easier versions on the chord pages).
+ */
+export function ChordDiagram({
+  chord,
+  fingering: voicing,
+  label,
+}: {
+  chord: string;
+  fingering?: Fingering;
+  label?: string;
+}) {
+  const fingering = voicing ?? (FINGERINGS[chord] as Fingering | undefined);
   return (
     <figure
       className="terminal-card"
@@ -28,7 +40,7 @@ export function ChordDiagram({ chord }: { chord: string }) {
         {chord}
       </figcaption>
       {fingering ? (
-        <FingeringGrid fingering={fingering} chord={chord} />
+        <FingeringGrid fingering={fingering} chord={label ?? chord} />
       ) : (
         <span style={{ fontSize: "0.75rem", color: "var(--color-text-dim)" }}>
           No diagram
@@ -47,7 +59,10 @@ function FingeringGrid({ fingering, chord }: { fingering: Fingering; chord: stri
   const maxFret = numericFrets.length > 0 ? Math.max(...numericFrets) : 0;
   const fretsAboveStart = Math.max(4, maxFret - (minFret > 1 ? minFret - 1 : 0));
   const fretCount = Math.max(4, fretsAboveStart);
-  const startFret = minFret > 1 ? minFret : 1;
+  // A shape that rings open strings and stays within the first four frets is
+  // drawn from the nut, so the open strings and fretted notes read together.
+  const ringsOpen = fingering.frets.some((f) => f === 0 || f === null);
+  const startFret = minFret > 1 && !(ringsOpen && maxFret <= 4) ? minFret : 1;
 
   const W = 96;
   const H = 110;

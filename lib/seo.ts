@@ -65,3 +65,48 @@ export function webPageJsonLd({
     image: `${SITE_ORIGIN}/opengraph-image`,
   };
 }
+
+/** Search-result description bounds the estate audits hold pages to. */
+export const DESCRIPTION_MIN = 150;
+export const DESCRIPTION_MAX = 160;
+export const TITLE_MIN = 50;
+
+/**
+ * Pick the first candidate title (branded by pageTitle when it fits) that
+ * lands within TITLE_MIN to TITLE_MAX characters; failing that, the longest
+ * one that fits TITLE_MAX.
+ */
+export function fitTitle(candidates: readonly string[]): string {
+  const titles = candidates.map(pageTitle);
+  const inRange = titles.find((t) => t.length >= TITLE_MIN && t.length <= TITLE_MAX);
+  if (inRange) return inRange;
+  const fitting = titles.filter((t) => t.length <= TITLE_MAX).sort((a, b) => b.length - a.length);
+  return fitting[0] ?? titles[titles.length - 1];
+}
+
+/**
+ * Pick the first candidate description within DESCRIPTION_MIN to
+ * DESCRIPTION_MAX characters; failing that, the longest one under the max.
+ */
+export function fitDescription(candidates: readonly string[]): string {
+  const inRange = candidates.find((d) => d.length >= DESCRIPTION_MIN && d.length <= DESCRIPTION_MAX);
+  if (inRange) return inRange;
+  const fitting = candidates.filter((d) => d.length <= DESCRIPTION_MAX).sort((a, b) => b.length - a.length);
+  return fitting[0] ?? candidates[0];
+}
+
+export type FaqItem = { question: string; answer: string };
+
+/** FAQPage node built from the same question and answer text the page renders. */
+export function faqJsonLd(path: string, items: readonly FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${crumbUrl(path)}#faq`,
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}

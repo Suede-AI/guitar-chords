@@ -106,7 +106,7 @@ export const NOTES: Note[] = [
     blocks: [
       {
         kind: "p",
-        text: "A chord chart looks like the simplest page on the internet: a grid of dots and a name. Getting 39 of those shapes to load instantly, rank for the words guitarists type, and get quoted correctly by an AI answer engine is a technical SEO project, and guitarchords.info is where Suede AI runs that project in public.",
+        text: "A chord chart looks like the simplest page on the internet: a grid of dots and a name. Getting 61 of those shapes to load instantly, rank for the words guitarists type, and get quoted correctly by an AI answer engine is a technical SEO project, and guitarchords.info is where Suede AI runs that project in public.",
       },
       {
         kind: "p",
@@ -115,7 +115,7 @@ export const NOTES: Note[] = [
       { kind: "h2", text: "One data file, one page per chord" },
       {
         kind: "p",
-        text: "Each shape on the [guitar chord chart](/chords) lives in a single data file. The page for [C major](/chords/c-major) is generated from that entry at build time, along with its chord tones, its formula and the related chords in its key. Nobody hand-writes 39 pages, so nobody can let one of them drift. The same file feeds the sitemap, which means a new chord gets a URL, a canonical tag and a sitemap entry in one commit.",
+        text: "Each shape on the [guitar chord chart](/chords) lives in a single data file. The page for [C major](/chords/c-major) is generated from that entry at build time, along with its chord tones, its formula and the related chords in its key. Nobody hand-writes 61 pages, so nobody can let one of them drift. The same file feeds the sitemap, which means a new chord gets a URL, a canonical tag and a sitemap entry in one commit.",
       },
       {
         kind: "p",

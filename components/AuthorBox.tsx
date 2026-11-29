@@ -14,19 +14,19 @@ export function AuthorBox() {
         </a>
       </p>
       <p style={{ margin: 0, color: "var(--color-text-muted)", fontSize: "var(--text-sm)" }}>
-        Founder and CEO, Suede AI, West Palm Beach, Florida. Engineer, guitarist and
+        Founder and CEO, Suede, West Palm Beach, Florida. Engineer, guitarist and
         author of five books on Amazon. More at{" "}
         <a className="link" href="https://jasoncolapietro.com/" target="_blank" rel="noopener noreferrer">
           jasoncolapietro.com
         </a>{" "}
         and the{" "}
         <a className="link" href="https://suedeai.ai/seo/evidence" target="_blank" rel="noopener noreferrer">
-          Suede AI evidence page
+          Suede evidence page
         </a>
         .
       </p>
       <p style={{ margin: 0, color: "var(--color-text-muted)", fontSize: "var(--text-sm)" }}>
-        Suede AI ranks among{" "}
+        Suede ranks among{" "}
         <a className="link" href="https://clutch.co/profile/suede-ai-seo" target="_blank" rel="noopener noreferrer">
           Clutch
         </a>

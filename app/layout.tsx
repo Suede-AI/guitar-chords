@@ -13,12 +13,12 @@ export const metadata: Metadata = {
     template: "%s | guitarchords.info",
   },
   description:
-    "Free guitar chord chart with fingering diagrams, scale trainer, chromatic tuner, and metronome. No sign-up, no tracking. A Suede AI reference site.",
+    "Free guitar chord chart with fingering diagrams, scale trainer, chromatic tuner, and metronome. No sign-up, no tracking. A Suede reference site.",
   keywords: keywordsFor("/"),
   applicationName: "guitarchords.info",
   authors: [{ name: "Jason Colapietro", url: "https://suedeai.ai/founder" }],
   creator: "Jason Colapietro",
-  publisher: "Suede AI",
+  publisher: "Suede",
   alternates: { canonical: "https://guitarchords.info" },
   verification: { google: GOOGLE_SITE_VERIFICATION_TOKENS },
   openGraph: {
@@ -66,7 +66,7 @@ const SOCIAL_URL =
 const SIGNAL_CHAIN_URL = "https://guitar.solutions";
 
 // This site publishes no policy of its own. The tuner asks for a microphone,
-// so the footer points at the Suede AI pages that already cover the
+// so the footer points at the Suede pages that already cover the
 // estate's apps and websites, plus the published address, on every route.
 const PRIVACY_URL = "https://suedeai.ai/privacy";
 const TERMS_URL = "https://suedeai.ai/terms";
@@ -98,8 +98,8 @@ const WEBSITE_JSON_LD = {
 
       "@type": "Organization",
       "@id": SUEDE_ORG_ID,
-      name: "Suede AI",
-      alternateName: ["Suede Labs AI","Suede Labs","Suede"],
+      name: "Suede",
+      alternateName: ["Suede Labs AI", "Suede AI", "Suede Labs"],
       url: SUEDE_URL,
       foundingDate: "2024",
       founder: { "@id": JASON_PERSON_ID },
@@ -371,7 +371,7 @@ function SiteFooter() {
               rel="noopener noreferrer"
               style={{ textDecoration: "none" }}
             >
-              Suede AI
+              Suede
             </a>
             {" project by "}
             <a
@@ -399,7 +399,7 @@ function SiteFooter() {
 
         <hr className="hr-rule" />
 
-        {/* Row 3: who built the site, with links to the main Suede AI pages. */}
+        {/* Row 3: who built the site, with links to the main Suede pages. */}
         <SuedeNetworkFooter />
 
         <hr className="hr-rule" />
@@ -451,7 +451,7 @@ function SiteFooter() {
             </a>
           </nav>
           <span>
-            Policies and contact are published by Suede AI, which covers
+            Policies and contact are published by Suede, which covers
             this site. Reach the team at{" "}
             <a
               className="link"

@@ -9,7 +9,7 @@ import { METRONOME_GUIDE } from "@/lib/tool-guides";
 
 const TITLE = pageTitle("Free Online Metronome: Tap Tempo, BPM, Time Signatures");
 const DESCRIPTION =
-  "Free online metronome by Suede AI: set 30–280 BPM, tap a tempo and choose beats per bar. Includes a practical guitar rhythm exercise. No sign-up.";
+  "Free online metronome by Suede: set 30–280 BPM, tap a tempo and choose beats per bar. Includes a practical guitar rhythm exercise. No sign-up.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -85,7 +85,7 @@ export default function MetronomePage() {
               <p key={block.text}>{block.text}</p>
             ),
           )}
-          <p>Find shapes in the <Link href="/chords" className="underline">chord library</Link>, check pitches with the <Link href="/tuner" className="underline">Suede AI guitar tuner</Link>, or explore the <Link href="/scales" className="underline">scale trainer</Link>.</p>
+          <p>Find shapes in the <Link href="/chords" className="underline">chord library</Link>, check pitches with the <Link href="/tuner" className="underline">Suede guitar tuner</Link>, or explore the <Link href="/scales" className="underline">scale trainer</Link>.</p>
         </div>
       </section>
     </>

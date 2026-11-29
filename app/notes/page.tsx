@@ -6,9 +6,9 @@ import { keywordsFor } from "@/lib/keywords";
 import { NOTES, NOTES_PATH, notePath, noteUrl } from "@/lib/notes";
 import { JASON_PERSON_ID, SITE_ORIGIN, SUEDE_ORG_ID, webPageJsonLd } from "@/lib/seo";
 
-const TITLE = "Guitar Notes from Suede AI, West Palm Beach, Florida";
+const TITLE = "Guitar Notes from Suede, West Palm Beach, Florida";
 const DESCRIPTION =
-  "Jason Colapietro and Suede AI on open mic chords, scales for improvising, guitar practice in Palm Beach County, and building fast, accessible sites.";
+  "Jason Colapietro and Suede on open mic chords, scales for improvising, guitar practice in Palm Beach County, and building fast, accessible sites.";
 const NOTES_URL = `${SITE_ORIGIN}${NOTES_PATH}`;
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: NOTES_URL,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "guitarchords.info notes by Suede AI" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "guitarchords.info notes by Suede" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -68,7 +68,7 @@ export default function NotesIndexPage() {
       >
         <header style={{ display: "grid", gap: "var(--space-3)" }}>
           <span className="eyebrow eyebrow--red">
-            <span aria-hidden>◆</span>&nbsp;&nbsp;Notes · Suede AI
+            <span aria-hidden>◆</span>&nbsp;&nbsp;Notes · Suede
           </span>
           <h1
             style={{
@@ -83,7 +83,7 @@ export default function NotesIndexPage() {
           <p style={{ color: "var(--color-text-muted)", margin: 0, maxWidth: "62ch" }}>
             Written by Jason Colapietro, founder of{" "}
             <a className="link" href="https://suedeai.agency/" target="_blank" rel="noopener noreferrer">
-              Suede AI in West Palm Beach, Florida
+              Suede in West Palm Beach, Florida
             </a>
             . Practical notes for guitarists from Delray Beach to Wellington and
             Jupiter, and for Palm Beach County businesses that want a site built

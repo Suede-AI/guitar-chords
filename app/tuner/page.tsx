@@ -9,7 +9,7 @@ import { TUNER_GUIDE } from "@/lib/tool-guides";
 
 const TITLE = pageTitle("Free Online Guitar Tuner: Chromatic, No Download");
 const DESCRIPTION =
-  "Free online guitar tuner by Suede AI. Tune one string at a time, read sharp or flat cents, and follow the standard tuning guide. No download or sign-up.";
+  "Free online guitar tuner by Suede. Tune one string at a time, read sharp or flat cents, and follow the standard tuning guide. No download or sign-up.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -85,7 +85,7 @@ export default function TunerPage() {
               <p key={block.text}>{block.text}</p>
             ),
           )}
-          <p>Continue with the <Link href="/chords" className="underline">guitar chord library</Link> or the <Link href="/metronome" className="underline">Suede AI online metronome</Link> for your next practice exercise.</p>
+          <p>Continue with the <Link href="/chords" className="underline">guitar chord library</Link> or the <Link href="/metronome" className="underline">Suede online metronome</Link> for your next practice exercise.</p>
         </div>
       </section>
     </>

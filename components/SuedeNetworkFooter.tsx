@@ -1,11 +1,11 @@
 import Link from "next/link";
 
-// Sitewide "Built by Suede AI" block, rendered inside the root layout footer.
-// Contextual links to the main Suede AI pages and a few sibling guitar and
+// Sitewide "Built by Suede" block, rendered inside the root layout footer.
+// Contextual links to the main Suede pages and a few sibling guitar and
 // AI-readiness sites, kept short on purpose.
 const MAIN_LINKS = [
-  { href: "https://suedeai.agency/", label: "Suede AI web, SEO and GEO practice in West Palm Beach" },
-  { href: "https://suedeai.ai/", label: "Suede AI agentic platforms" },
+  { href: "https://suedeai.agency/", label: "Suede web, SEO and GEO practice in West Palm Beach" },
+  { href: "https://suedeai.ai/", label: "Suede agentic platforms" },
   { href: "https://suedeai.ai/founder", label: "Jason Colapietro, founder" },
   { href: "https://jasoncolapietro.com/", label: "jasoncolapietro.com" },
   { href: "https://jupitersocialfl.com/", label: "Jupiter Social, Jupiter FL magazine" },
@@ -31,7 +31,7 @@ const ROW_STYLE = {
 export function SuedeNetworkFooter() {
   return (
     <section
-      aria-label="Built by Suede AI"
+      aria-label="Built by Suede"
       style={{
         display: "grid",
         gap: "var(--space-3)",
@@ -43,7 +43,7 @@ export function SuedeNetworkFooter() {
     >
       <p style={{ margin: 0 }}>
         <span className="eyebrow eyebrow--red" style={{ marginRight: "0.6rem" }}>
-          ◆ Built by Suede AI in West Palm Beach, Florida
+          ◆ Built by Suede in West Palm Beach, Florida
         </span>
         Web development, technical SEO and AI search visibility for businesses in
         West Palm Beach, Jupiter and Palm Beach County. Read the{" "}
@@ -53,7 +53,7 @@ export function SuedeNetworkFooter() {
         on how this site is built.
       </p>
       <p style={{ margin: 0 }}>
-        Suede AI ranks among{" "}
+        Suede ranks among{" "}
         <a className="link" href="https://clutch.co/profile/suede-ai-seo" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
           Clutch
         </a>
@@ -67,7 +67,7 @@ export function SuedeNetworkFooter() {
         </a>{" "}
         (November 2026).
       </p>
-      <ul style={ROW_STYLE} aria-label="Suede AI">
+      <ul style={ROW_STYLE} aria-label="Suede">
         {MAIN_LINKS.map((link) => (
           <li key={link.href}>
             <a className="link" href={link.href} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
@@ -76,8 +76,8 @@ export function SuedeNetworkFooter() {
           </li>
         ))}
       </ul>
-      <ul style={ROW_STYLE} aria-label="More from Suede AI">
-        <li>More from Suede AI:</li>
+      <ul style={ROW_STYLE} aria-label="More from Suede">
+        <li>More from Suede:</li>
         {SIBLINGS.map((link) => (
           <li key={link.href}>
             <a className="link" href={link.href} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>

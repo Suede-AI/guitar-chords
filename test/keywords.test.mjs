@@ -56,14 +56,14 @@ test("root layout carries the home keywords as the default", async () => {
 
 test("keyword lists are well formed and use the current brand", async () => {
   const { map, brand } = await keywordMap();
-  assert.deepEqual(brand, ["guitarchords.info", "Suede AI"]);
+  assert.deepEqual(brand, ["guitarchords.info", "Suede"]);
   for (const [route, list] of Object.entries(map)) {
     assert.ok(list.length >= 5, `${route}: too few keywords`);
     const lowered = list.map((t) => t.toLowerCase());
     assert.equal(new Set(lowered).size, list.length, `${route}: duplicate keywords`);
     for (const term of list) {
       assert.ok(!term.includes(","), `${route}: "${term}" contains a comma`);
-      assert.ok(!/suede labs/i.test(term), `${route}: brand term should be "Suede AI"`);
+      assert.ok(!/suede (labs|ai)\b/i.test(term), `${route}: brand term should be "Suede"`);
     }
   }
 });

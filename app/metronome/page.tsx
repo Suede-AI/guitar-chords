@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Metronome } from "./Metronome";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { breadcrumbJsonLd, trailFor } from "@/lib/breadcrumbs";
@@ -84,7 +85,7 @@ export default function MetronomePage() {
               <p key={block.text}>{block.text}</p>
             ),
           )}
-          <p>Find shapes in the <a href="/chords" className="underline">chord library</a>, check pitches with the <a href="/tuner" className="underline">Suede AI guitar tuner</a>, or explore the <a href="/scales" className="underline">scale trainer</a>.</p>
+          <p>Find shapes in the <Link href="/chords" className="underline">chord library</Link>, check pitches with the <Link href="/tuner" className="underline">Suede AI guitar tuner</Link>, or explore the <Link href="/scales" className="underline">scale trainer</Link>.</p>
         </div>
       </section>
     </>

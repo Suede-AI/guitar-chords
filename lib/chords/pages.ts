@@ -410,15 +410,16 @@ export interface ChordChange {
 /**
  * The library chords that are quickest to reach from `name`: the most fretted
  * notes left in place first, then the fewest new notes to fret, then the most
- * shared chord tones, then library order. Only changes that keep at least one
+ * shared chord tones, then library order (the sort is stable and the list is
+ * built in library order). Only changes that keep at least one
  * fretted note in place qualify.
  */
 export function smoothestChanges(name: string, limit = 4): ChordChange[] {
   const from = FINGERINGS[name];
   if (!from) throw new Error(`No fingering for ${name}`);
   const fromPcs = soundingPitchClasses(from);
-  const changes: (ChordChange & { order: number })[] = [];
-  CHORD_NAMES.forEach((other, order) => {
+  const changes: ChordChange[] = [];
+  CHORD_NAMES.forEach((other) => {
     if (other === name) return;
     const to = FINGERINGS[other];
     const held: HeldNote[] = [];
@@ -431,14 +432,13 @@ export function smoothestChanges(name: string, limit = 4): ChordChange[] {
     if (held.length === 0) return;
     let commonTones = 0;
     for (const pc of soundingPitchClasses(to)) if (fromPcs.has(pc)) commonTones += 1;
-    changes.push({ name: other, path: chordPath(other), held, added: toFretted - held.length, commonTones, order });
+    changes.push({ name: other, path: chordPath(other), held, added: toFretted - held.length, commonTones });
   });
   changes.sort(
     (a, b) =>
       b.held.length - a.held.length ||
       a.added - b.added ||
-      b.commonTones - a.commonTones ||
-      a.order - b.order,
+      b.commonTones - a.commonTones,
   );
-  return changes.slice(0, limit).map(({ order: _order, ...c }) => c);
+  return changes.slice(0, limit);
 }

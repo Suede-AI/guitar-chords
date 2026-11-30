@@ -2,7 +2,7 @@
 
 ### 🎸 [Open the live tools → **guitarchords.info**](https://guitarchords.info)
 
-> **A free tool by [Suede AI](https://suedeai.ai) · Built by [Jason Colapietro](https://suedeai.ai/founder)**
+> **A free tool by [Suede](https://suedeai.ai) · Built by [Jason Colapietro](https://suedeai.ai/founder)**
 
 A zero-auth public reference site for guitar players — chord library, scale
 trainer, in-browser tuner, and metronome. No accounts, no analytics, no
@@ -82,7 +82,7 @@ generic dark Tailwind template.
 
 Core music primitives (chord fingerings, scale intervals, YIN pitch
 detector, Web Audio worklet, metronome scheduler) are ported from
-[Strumly](https://strumly.com), Suede Labs&rsquo; onchain music oracle.
+[Strumly](https://strumly.com), Suede&rsquo;s onchain music oracle.
 The UI shells are rewritten in the IP Terminal language and the auth /
 paid-tier scaffolding has been removed.
 
@@ -94,7 +94,7 @@ TBD by the owner.
 
 ## About the Creator
 
-Built by **Jason Colapietro** — founder and CEO of [Suede AI](https://suedeai.ai), published author, and guitarist. Suede AI publishes this reference site and related music tools.
+Built by **Jason Colapietro** — founder and CEO of [Suede](https://suedeai.ai), published author, and guitarist. Suede publishes this reference site and related music tools.
 
 ### Books
 

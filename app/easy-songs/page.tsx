@@ -250,6 +250,17 @@ export default function EasySongsPage() {
             A at fret 2, open D, then open G. Keep the A-string note under your finger when you change shapes.
             Try the same string order on the G and Em changes in your chosen song.
           </p>
+          <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "var(--text-lg)" }}>
+            Easy guitar tabs to learn on two strings
+          </h3>
+          <p style={MUTED}>
+            Start with <a className="link" href="https://guitarnotation.com/tabs/hot-cross-buns">GuitarNotation’s beginner arrangement of “Hot Cross Buns”</a>.
+            Its melody uses open high E and frets 3 and 1 on the B string. Open the{" "}
+            <a className="link" href="https://guitarnotation.com/tabs/hot-cross-buns.txt">free six-line tab</a>
+            {" "}and follow the first three numbers as you pick. Once you can read a single melody, try the{" "}
+            <a className="link" href="https://strumly.suedeai.ai/book/lessons/lesson-smells-like-teen-spirit#lesson-the-drills">original power-chord drills in Strumly’s song workshop</a>.
+            Numbers stacked above one another sound together.
+          </p>
         </section>
 
         <section aria-labelledby="capo-heading" style={{ display: "grid", gap: "var(--space-3)" }}>

@@ -9,6 +9,7 @@ const TOOLS = [
   { href: "/chords", label: "Guitar chord chart", note: "the full chord library" },
   { href: "/scales", label: "Scale trainer", note: "any root, any scale, the whole neck" },
   { href: "/keys", label: "Chords by key", note: "diatonic chords, progressions and capo shapes" },
+  { href: "/capo", label: "Capo calculator", note: "convert between chord shapes and sounding chords" },
   { href: "/easy-songs", label: "Easy guitar songs", note: "songs grouped by the chords they need" },
   { href: "/tuner", label: "Chromatic tuner", note: "tune up in the browser" },
   { href: "/metronome", label: "Metronome", note: "practice the change in time" },

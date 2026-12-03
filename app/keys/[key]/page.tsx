@@ -263,6 +263,8 @@ export default async function KeyPage({ params }: { params: Promise<Params> }) {
           <p style={MUTED}>
             A capo raises open chord shapes so they sound in a new key. These are the open-position keys
             that land on {key.name} with the capo no higher than fret 7.
+            {" "}Use the <Link href="/capo#calculator" className="link">capo calculator</Link> to
+            check a chord from your own progression.
           </p>
           <div style={{ overflowX: "auto" }}>
             <table style={TABLE_STYLE}>

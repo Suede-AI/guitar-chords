@@ -137,6 +137,7 @@ const WEBSITE_JSON_LD = {
       publisher: { "@id": SUEDE_ORG_ID },
       featureList: [
         "Chord library with fingering diagrams",
+        "Capo calculator for chord shapes and sounding chords",
         "Scale trainer across the full fretboard",
         "Chromatic tuner (Web Audio, YIN detector)",
         "Metronome with tap tempo",
@@ -252,6 +253,9 @@ function SiteHeader() {
           <Link href="/keys" className="link" style={{ textDecoration: "none" }}>
             Keys
           </Link>
+          <Link href="/capo" className="link" style={{ textDecoration: "none" }}>
+            Capo
+          </Link>
           <Link href="/easy-songs" className="link" style={{ textDecoration: "none" }}>
             Songs
           </Link>
@@ -314,6 +318,9 @@ function SiteFooter() {
             </Link>
             <Link href="/keys" className="link" style={{ textDecoration: "none" }}>
               Chords by Key
+            </Link>
+            <Link href="/capo" className="link" style={{ textDecoration: "none" }}>
+              Capo Calculator
             </Link>
             <Link href="/easy-songs" className="link" style={{ textDecoration: "none" }}>
               Easy Guitar Songs

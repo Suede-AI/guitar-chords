@@ -103,6 +103,20 @@ export const ROUTE_KEYWORDS = {
     "beginner guitar songs",
     "capo songs guitar",
   ],
+  "/capo": [
+    "guitar capo calculator",
+    "capo chord chart",
+    "transpose guitar chords",
+    "capo fret positions",
+    "concert pitch chords",
+  ],
+  "/capo/[slug]": [
+    "guitar capo lessons",
+    "capo chord shapes",
+    "guitar transposition",
+    "capo voicings",
+    "reading tab with a capo",
+  ],
   "/tuner": [
     "online guitar tuner",
     "free guitar tuner",

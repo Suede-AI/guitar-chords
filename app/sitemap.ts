@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { CAPO_GUIDES, CAPO_PATH, capoGuidePath } from "@/lib/capo-guides";
 import { CHORD_SLUGS } from "@/lib/chords/pages";
 import { SCALE_SLUGS } from "@/lib/music/scale-pages";
 import { KEY_SLUGS } from "@/lib/music/keys";
@@ -14,16 +15,18 @@ const BASE = "https://guitarchords.info";
 // 2026-11-14: the header gained a Notes link and the footer a Suede block.
 // 2026-11-15: the footer block gained the Clutch ranking line.
 // 2026-11-29: the header and footer gained the Keys and Easy Songs links.
-const SHARED_LAYOUT_LAST_MODIFIED = "2026-11-29";
+// 2026-12-02: the shared navigation gained the capo calculator.
+const SHARED_LAYOUT_LAST_MODIFIED = "2026-12-02";
 
 const ROUTE_LAST_MODIFIED = {
-  "/": "2026-10-18",
+  "/": "2026-12-02",
   "/chords": "2026-10-12",
   "/scales": "2026-10-12",
   "/tuner": "2026-10-12",
   "/metronome": "2026-10-12",
-  "/keys": "2026-11-29",
-  "/easy-songs": "2026-11-29",
+  "/keys": "2026-12-02",
+  "/easy-songs": "2026-12-02",
+  [CAPO_PATH]: "2026-12-02",
   "/ai-instructions": "2026-11-29",
 } as const;
 
@@ -42,7 +45,9 @@ const REFERENCE_PAGES_LAST_MODIFIED = "2026-10-12";
 const CHORD_PAGES_LAST_MODIFIED = "2026-11-29";
 
 /** The per-key pages under /keys, generated from lib/music/keys.ts. */
-const KEY_PAGES_LAST_MODIFIED = "2026-11-29";
+const KEY_PAGES_LAST_MODIFIED = "2026-12-02";
+
+const CAPO_GUIDES_LAST_MODIFIED = "2026-12-02";
 
 type Route = keyof typeof ROUTE_LAST_MODIFIED;
 
@@ -67,6 +72,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/metronome`, lastModified: lastModified("/metronome"), changeFrequency: "yearly", priority: 0.7 },
     { url: `${BASE}/keys`, lastModified: lastModified("/keys"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/easy-songs`, lastModified: lastModified("/easy-songs"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}${CAPO_PATH}`, lastModified: lastModified(CAPO_PATH), changeFrequency: "monthly", priority: 0.8 },
+    ...CAPO_GUIDES.map((guide) => ({
+      url: `${BASE}${capoGuidePath(guide.slug)}`,
+      lastModified: laterOf(CAPO_GUIDES_LAST_MODIFIED),
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
     // The static source and citation guide (public/ai-instructions.html,
     // served at /ai-instructions by the vercel.json rewrite).
     { url: `${BASE}/ai-instructions`, lastModified: new Date(ROUTE_LAST_MODIFIED["/ai-instructions"]), changeFrequency: "yearly", priority: 0.3 },

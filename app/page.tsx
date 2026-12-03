@@ -13,7 +13,7 @@ import { webPageJsonLd } from "@/lib/seo";
 
 const TITLE = "Guitar Chords: Free Chord Finder, Chart, Scales & Tuner";
 const DESCRIPTION =
-  "Free guitar chord chart with fingering diagrams, scale trainer, chromatic tuner, and metronome. No sign-up, no tracking.";
+  "Find guitar chord diagrams, transpose chords with a capo, explore scales, tune your guitar or keep time with a metronome. Free to use without an account.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -52,8 +52,16 @@ const TOOLS = [
     accent: "red" as const,
   },
   {
-    href: "/scales",
+    href: "/capo",
     code: "02",
+    title: "Capo Calculator",
+    sub: "Chord shapes and concert pitch",
+    body: "Play a D shape with a capo at fret 2 and you hear E. Enter a progression to find its sounding chords or work back to the shapes you need.",
+    accent: "cyan" as const,
+  },
+  {
+    href: "/scales",
+    code: "03",
     title: "Scale Trainer",
     sub: `${Object.keys(SCALES).length} scales · full fretboard`,
     body: "Pick a root, pick a mode. The entire neck lights up: root in cyan, scale tones outlined. Modes from Ionian to Locrian, plus blues and pentatonics.",
@@ -61,7 +69,7 @@ const TOOLS = [
   },
   {
     href: "/tuner",
-    code: "03",
+    code: "04",
     title: "Chromatic Tuner",
     sub: "Web Audio · YIN detector",
     body: "In-browser. Audio stays on your device. Sub-cent precision via parabolic interpolation on the YIN cumulative-mean-normalized difference.",
@@ -69,7 +77,7 @@ const TOOLS = [
   },
   {
     href: "/metronome",
-    code: "04",
+    code: "05",
     title: "Metronome",
     sub: "Sample-accurate · tap tempo",
     body: "Lookahead scheduler running on the audio thread. Drag the BPM, tap the tempo, or pick a time signature. Downbeat rings higher.",
@@ -77,7 +85,7 @@ const TOOLS = [
   },
   {
     href: "/keys",
-    code: "05",
+    code: "06",
     title: "Chords by Key",
     sub: `${ALL_KEYS.length} keys · progression generator`,
     body: "The seven chords of each major and minor key with roman numerals, the common progressions spelled out, capo shapes and a songwriting map.",
@@ -85,7 +93,7 @@ const TOOLS = [
   },
   {
     href: "/easy-songs",
-    code: "06",
+    code: "07",
     title: "Easy Songs by Chord",
     sub: `${EASY_SONGS.length} songs · chord-first lookup`,
     body: "Well-known songs grouped by the exact chords they need. Know G C D and Em? See which songs you can play tonight, with capo notes.",
@@ -169,9 +177,9 @@ export default function HomePage() {
               marginTop: "var(--space-2)",
             }}
           >
-            A public reference for guitar players. Open data, open theory, open
-            audio. No accounts. No paywall. No analytics. Four tools, a
-            chord chart for all 24 keys and a song finder, free to use.
+            Find a chord shape, work out what it sounds like with a capo, or pick
+            a song you can play with the chords you know. Includes charts for
+            12 major and 12 minor keys. Free to use, with no accounts or analytics.
           </p>
         </div>
       </section>
@@ -187,7 +195,7 @@ export default function HomePage() {
         aria-labelledby="tools-heading"
       >
         {/* The ToolTiles below each render an h3, and this section had no h2
-            so the outline jumped h1 -> h3 and the four things this site exists
+            so the outline jumped h1 -> h3 and the things this site exists
             to do read as sub-items of nothing. A real h2 fixes the outline for
             screen readers and answer engines, and it replaces the aria-label:
             a visible heading referenced by aria-labelledby beats an invisible

@@ -21,8 +21,8 @@ const SHARED_LAYOUT_LAST_MODIFIED = "2026-12-02";
 
 const ROUTE_LAST_MODIFIED = {
   "/": "2026-12-02",
-  "/chords": "2026-10-12",
-  "/scales": "2026-10-12",
+  "/chords": "2026-12-02",
+  "/scales": "2026-12-02",
   "/tuner": "2026-10-12",
   "/metronome": "2026-10-12",
   "/keys": "2026-12-02",

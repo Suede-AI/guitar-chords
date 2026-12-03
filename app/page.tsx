@@ -6,6 +6,7 @@ import { SCALES } from "@/lib/music/scales";
 import { ALL_KEYS } from "@/lib/music/keys";
 import { EASY_SONGS } from "@/lib/songs/easy-songs";
 import { SuedeSocialBridge, socialAction } from "@/components/SuedeSocialBridge";
+import { BeginnerChordChart } from "@/components/BeginnerChordChart";
 import { keywordsFor } from "@/lib/keywords";
 import { webPageJsonLd } from "@/lib/seo";
 
@@ -13,7 +14,7 @@ import { webPageJsonLd } from "@/lib/seo";
 
 const TITLE = "Guitar Chords: Free Chord Finder, Chart, Scales & Tuner";
 const DESCRIPTION =
-  "Find guitar chord diagrams, transpose chords with a capo, explore scales, tune your guitar or keep time with a metronome. Free to use without an account.";
+  "Read guitar chord diagrams, try five open chords with finger placements, and find a shape in the full chart. Includes a capo calculator, tuner and metronome.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -185,12 +186,14 @@ export default function HomePage() {
               marginTop: "var(--space-2)",
             }}
           >
-            Find a chord shape, work out what it sounds like with a capo, or pick
-            a song you can play with the chords you know. Includes charts for
-            12 major and 12 minor keys. Free to use, with no accounts or analytics.
+            Find a fingering in the <Link className="link" href="/chords">guitar chord chart</Link> or
+            start with the five open shapes below. To play along with a song, use the capo
+            calculator or look up the chords in any major or minor key.
           </p>
         </div>
       </section>
+
+      <BeginnerChordChart />
 
       <div className="mx-auto max-w-6xl px-6" style={{ marginTop: "var(--space-12)" }}>
         <hr className="hr-rule" />

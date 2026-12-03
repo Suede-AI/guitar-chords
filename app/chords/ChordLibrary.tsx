@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import {
   FINGERINGS,
   CATEGORY_LABELS,
@@ -13,7 +13,7 @@ import { chordDisplayName, chordPath } from "@/lib/chords/pages";
 import { chordMatchesQuery } from "@/lib/chords/search";
 import { SuedeSocialBridge, socialAction } from "@/components/SuedeSocialBridge";
 
-export function ChordLibrary() {
+export function ChordLibrary({ children }: { children?: ReactNode }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<ChordCategory | "all">("all");
 
@@ -85,6 +85,8 @@ export function ChordLibrary() {
           Open a diagram for its notes, intervals and related chords.
         </p>
       </header>
+
+      {children}
 
       <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-4)" }}>
         <input

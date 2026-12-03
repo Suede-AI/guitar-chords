@@ -99,6 +99,14 @@ const TOOLS = [
     body: "Well-known songs grouped by the exact chords they need. Know G C D and Em? See which songs you can play tonight, with capo notes.",
     accent: "red" as const,
   },
+  {
+    href: "/sing-and-play",
+    code: "08",
+    title: "Sing and Play Guitar",
+    sub: "Vocal range calculator and lessons",
+    body: "Compare a melody’s lowest and highest notes with your singing range. Practice your entrance, keep a note steady through a chord change, or add a harmony.",
+    accent: "cyan" as const,
+  },
 ];
 
 const PAGE_JSON_LD = webPageJsonLd({ path: "/", name: TITLE, description: DESCRIPTION });

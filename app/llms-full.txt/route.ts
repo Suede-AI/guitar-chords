@@ -27,6 +27,7 @@ import { writingTips } from "@/lib/music/key-copy";
 import { EASY_SONGS, EASY_SONGS_PATH, songsByChordSet, songsUsingChord } from "@/lib/songs/easy-songs";
 import { SITE_ORIGIN } from "@/lib/seo";
 import { NOTES, NOTES_PATH, noteMarkdown } from "@/lib/notes";
+import { SING_GUIDES, SING_PATH, singGuidePath } from "@/lib/sing-and-play";
 
 // /llms-full.txt: the full reference text of the site in one Markdown file.
 //
@@ -170,6 +171,12 @@ function guideSection(guide: ToolGuide): string {
     .trimEnd();
 }
 
+function lessonTable(table: { columns: string[]; rows: string[][] }): string {
+  return [table.columns, table.columns.map(() => "---"), ...table.rows]
+    .map((row) => `| ${row.map((cell) => cell.replaceAll("|", "\\|")).join(" | ")} |`)
+    .join("\n");
+}
+
 function capoLesson(guide: (typeof CAPO_GUIDES)[number]): string {
   const { table } = guide;
   return [
@@ -179,15 +186,25 @@ function capoLesson(guide: (typeof CAPO_GUIDES)[number]): string {
     `#### ${guide.setup.heading}`,
     guide.setup.text,
     table.caption,
-    [
-      table.columns,
-      table.columns.map(() => "---"),
-      ...table.rows,
-    ].map((row) => `| ${row.join(" | ")} |`).join("\n"),
+    lessonTable(table),
     `#### ${guide.play.heading}`,
     guide.play.text,
     `**${guide.exercise.question}** ${guide.exercise.answer}`,
     guide.links.map((link) => `- [${link.label}](${SITE_ORIGIN}${link.path})`).join("\n"),
+  ].join("\n\n");
+}
+
+function singingLesson(guide: (typeof SING_GUIDES)[number]): string {
+  return [
+    `### ${guide.title}`,
+    `URL: ${SITE_ORIGIN}${singGuidePath(guide.slug)}`,
+    guide.intro,
+    ...guide.steps.flatMap((step) => [`#### ${step.title}`, step.text]),
+    guide.example.caption,
+    lessonTable(guide.example),
+    guide.example.note,
+    `**${guide.exercise.question}** ${guide.exercise.answer}`,
+    guide.nextLinks.map((link) => `- [${link.label}](${new URL(link.href, SITE_ORIGIN)}): ${link.reason}`).join("\n"),
   ].join("\n\n");
 }
 
@@ -221,6 +238,7 @@ This file carries the full text of the site's reference pages. The shorter index
 - [Chords in all 12 keys](${SITE_ORIGIN}/keys): the diatonic chords of the 12 major and 12 minor keys with roman numerals and a chord progression generator, plus one page per key.
 - [Easy guitar songs](${SITE_ORIGIN}${EASY_SONGS_PATH}): ${EASY_SONGS.length} well-known songs grouped by the exact chord set they need, with capo notes. Title, artist and chords only.
 - [Guitar capo calculator](${SITE_ORIGIN}${CAPO_PATH}): convert between chord shapes and sounding chords at a chosen fret. The accompanying capo lessons are included below.
+- [Sing and play guitar](${SITE_ORIGIN}${SING_PATH}): compare a song's highest and lowest notes with your singing range to find a comfortable key change. The lessons below pair vocal exercises with guitar parts.
 - [Notes](${SITE_ORIGIN}${NOTES_PATH}): articles by Jason Colapietro on open mic chords, scales for improvising, guitar practice in Palm Beach County and how this site is built.
 - One page per chord at ${SITE_ORIGIN}/chords/{slug}, one page per key at ${SITE_ORIGIN}/keys/{slug} and one page per scale at ${SITE_ORIGIN}/scales/{slug}, listed below.
 
@@ -249,6 +267,10 @@ ${songsSection()}
 ## Capo lessons
 
 ${CAPO_GUIDES.map(capoLesson).join("\n\n")}
+
+## Guitar and voice lessons
+
+${SING_GUIDES.map(singingLesson).join("\n\n")}
 
 ## Scales and modes
 

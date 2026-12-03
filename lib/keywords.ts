@@ -117,6 +117,20 @@ export const ROUTE_KEYWORDS = {
     "capo voicings",
     "reading tab with a capo",
   ],
+  "/sing-and-play": [
+    "sing and play guitar",
+    "guitar and voice lessons",
+    "vocal range calculator",
+    "transpose a song for a singer",
+    "find a comfortable singing key",
+  ],
+  "/sing-and-play/[slug]": [
+    "singing with guitar",
+    "starting note for singing",
+    "sing through chord changes",
+    "offbeat vocal entry",
+    "singing harmony over chords",
+  ],
   "/tuner": [
     "online guitar tuner",
     "free guitar tuner",

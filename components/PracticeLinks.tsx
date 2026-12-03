@@ -11,6 +11,7 @@ const TOOLS = [
   { href: "/keys", label: "Chords by key", note: "diatonic chords, progressions and capo shapes" },
   { href: "/capo", label: "Capo calculator", note: "convert between chord shapes and sounding chords" },
   { href: "/easy-songs", label: "Easy guitar songs", note: "songs grouped by the chords they need" },
+  { href: "/sing-and-play", label: "Sing and play guitar", note: "choose a singing key and practice with your guitar" },
   { href: "/tuner", label: "Chromatic tuner", note: "tune up in the browser" },
   { href: "/metronome", label: "Metronome", note: "practice the change in time" },
 ] as const;

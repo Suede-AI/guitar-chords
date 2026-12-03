@@ -19,6 +19,8 @@ const H1_SOURCES = {
   "app/easy-songs/page.tsx": /Easy guitar songs to learn, sorted by chord set/,
   "app/capo/page.tsx": /Guitar capo calculator/,
   "app/capo/[slug]/page.tsx": /\{guide\.title\}/,
+  "app/sing-and-play/page.tsx": /Sing and play guitar/,
+  "app/sing-and-play/[slug]/page.tsx": /\{guide\.title\}/,
   "app/scales/[scale]/page.tsx": /\{def\.name\} scale on guitar/,
   "app/tuner/Tuner.tsx": /Free online\{" "\}[\s\S]*guitar tuner/,
   "app/metronome/Metronome.tsx": /Free online metronome\{" "\}[\s\S]*with tap tempo/,

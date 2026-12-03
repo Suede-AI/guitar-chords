@@ -67,6 +67,7 @@ export const CAPO_GUIDES: CapoGuide[] = [
       answer: "Put the capo at fret 1. C sounds D♭ and Am sounds B♭m. Keep the minor quality as you move the root.",
     },
     links: [
+      { path: "/sing-and-play#range-calculator", label: "Compare the melody with your vocal range" },
       { path: "/keys/d-flat-major", label: "Chords in D♭ major" },
       { path: "/keys/b-flat-major", label: "Chords in B♭ major" },
     ],

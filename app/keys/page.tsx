@@ -205,11 +205,13 @@ export default function KeysPage() {
             Pick a key that fits your voice
           </h2>
           <p style={{ margin: 0, color: "var(--color-text-muted)", maxWidth: "62ch" }}>
-            The right key is the one you can sing. Find your range with the{" "}
+            Note the lowest and highest pitches you can sing comfortably. If you need to measure them, try the{" "}
             <a className="link" href="https://sing.suedeai.ai" target="_blank" rel="noopener noreferrer">
               Suede Sing range test
             </a>
-            , then learn how to{" "}
+            . Use the{" "}
+            <Link className="link" href="/sing-and-play#range-calculator">vocal range calculator</Link>
+            {" "}to see how far a melody can move and still fit your voice. Then learn how to{" "}
             <Link className="link" href="/capo/lower-a-song-for-a-singer">
               lower a song with a capo
             </Link>

@@ -4,6 +4,7 @@ import { CHORD_SLUGS } from "@/lib/chords/pages";
 import { SCALE_SLUGS } from "@/lib/music/scale-pages";
 import { KEY_SLUGS } from "@/lib/music/keys";
 import { NOTES, NOTES_MODIFIED, NOTES_PATH } from "@/lib/notes";
+import { SING_GUIDES, SING_PATH, singGuidePath } from "@/lib/sing-and-play";
 
 const BASE = "https://guitarchords.info";
 
@@ -27,6 +28,7 @@ const ROUTE_LAST_MODIFIED = {
   "/keys": "2026-12-02",
   "/easy-songs": "2026-12-02",
   [CAPO_PATH]: "2026-12-02",
+  [SING_PATH]: "2026-12-02",
   "/ai-instructions": "2026-11-29",
 } as const;
 
@@ -48,6 +50,7 @@ const CHORD_PAGES_LAST_MODIFIED = "2026-11-29";
 const KEY_PAGES_LAST_MODIFIED = "2026-12-02";
 
 const CAPO_GUIDES_LAST_MODIFIED = "2026-12-02";
+const SING_GUIDES_LAST_MODIFIED = "2026-12-02";
 
 type Route = keyof typeof ROUTE_LAST_MODIFIED;
 
@@ -76,6 +79,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...CAPO_GUIDES.map((guide) => ({
       url: `${BASE}${capoGuidePath(guide.slug)}`,
       lastModified: laterOf(CAPO_GUIDES_LAST_MODIFIED),
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
+    { url: `${BASE}${SING_PATH}`, lastModified: lastModified(SING_PATH), changeFrequency: "monthly", priority: 0.8 },
+    ...SING_GUIDES.map((guide) => ({
+      url: `${BASE}${singGuidePath(guide.slug)}`,
+      lastModified: laterOf(SING_GUIDES_LAST_MODIFIED),
       changeFrequency: "yearly" as const,
       priority: 0.6,
     })),

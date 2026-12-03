@@ -17,7 +17,7 @@ test("sitemap dates include route and shared-layout changes", async () => {
 
   const coreRoutes = Object.fromEntries(
     Object.entries(datesByUrl).filter(
-      ([url]) => !/\/(chords|scales|notes|keys|capo)\/[^/]+$/.test(url),
+      ([url]) => !/\/(chords|scales|notes|keys|capo|sing-and-play)\/[^/]+$/.test(url),
     ),
   );
   assert.deepEqual(coreRoutes, {
@@ -29,6 +29,7 @@ test("sitemap dates include route and shared-layout changes", async () => {
     "https://guitarchords.info/keys": "2026-12-02",
     "https://guitarchords.info/easy-songs": "2026-12-02",
     "https://guitarchords.info/capo": "2026-12-02",
+    "https://guitarchords.info/sing-and-play": "2026-12-02",
     "https://guitarchords.info/notes": "2026-12-02",
     "https://guitarchords.info/ai-instructions": "2026-11-29",
   });
@@ -50,10 +51,16 @@ test("sitemap dates include route and shared-layout changes", async () => {
   }
 
   const { CAPO_GUIDES, capoGuidePath } = await importTs("lib/capo-guides.ts");
-  const capoUrls = Object.keys(datesByUrl).filter((url) => url.includes("/capo/"));
-  assert.deepEqual(
-    new Set(capoUrls),
-    new Set(CAPO_GUIDES.map((guide) => `https://guitarchords.info${capoGuidePath(guide.slug)}`)),
-  );
-  for (const url of capoUrls) assert.equal(datesByUrl[url], "2026-12-02", url);
+  const { SING_GUIDES, singGuidePath } = await importTs("lib/sing-and-play.ts");
+  for (const [prefix, guides, guidePath] of [
+    ["/capo/", CAPO_GUIDES, capoGuidePath],
+    ["/sing-and-play/", SING_GUIDES, singGuidePath],
+  ]) {
+    const urls = Object.keys(datesByUrl).filter((url) => url.includes(prefix));
+    assert.deepEqual(
+      new Set(urls),
+      new Set(guides.map((guide) => `https://guitarchords.info${guidePath(guide.slug)}`)),
+    );
+    for (const url of urls) assert.equal(datesByUrl[url], "2026-12-02", url);
+  }
 });

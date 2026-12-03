@@ -294,6 +294,10 @@ export default function EasySongsPage() {
               </Link>{" "}
               and play along with the recording once the changes land in time.
             </li>
+            <li>
+              To add the vocal, <Link href="/sing-and-play/find-your-starting-note" className="link">find your starting note on the guitar</Link>
+              {" "}and sing the first phrase over one strum.
+            </li>
           </ol>
           <p style={{ ...MUTED, fontSize: "var(--text-sm)" }}>
             Want songs ranked from first-week easy to next-step? GuitarHub sorts them by tier in{" "}

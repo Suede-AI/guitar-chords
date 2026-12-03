@@ -80,6 +80,13 @@ export default function ScalesPage() {
         <p style={{ margin: 0, color: "var(--color-text-muted)", fontSize: "var(--text-sm)", maxWidth: "70ch" }}>
           Formula, notes in all 12 keys, fretboard positions and related scales for each scale in the trainer.
         </p>
+        <p className="max-w-prose text-[var(--color-text-muted)]">
+          For a first pass, select A minor pentatonic. On the low E string play frets 5 and 8, then
+          on the A string play frets 5 and 7. Say the notes as you play them: A, C, D, E.
+          Reverse those four notes without moving your hand up the neck. GuitarHub’s guide to{' '}
+          <a className="link" href="https://guitarhub.org/how-to-practice-guitar-scales">practicing guitar scales</a>
+          {' '}shows how to turn the pattern into a phrase.
+        </p>
         <ul
           style={{
             listStyle: "none",

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { ChordLibrary } from "./ChordLibrary";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { ChordChartHelp } from "@/components/BeginnerChordChart";
 import { breadcrumbJsonLd, trailFor } from "@/lib/breadcrumbs";
 import { keywordsFor } from "@/lib/keywords";
 import { pageTitle, webPageJsonLd } from "@/lib/seo";
 
 const TITLE = pageTitle("Guitar Chord Chart & Library: Free Fingering Diagrams");
 const DESCRIPTION =
-  "Free guitar chord chart with SVG fingering diagrams for open chords, barre chords, 7ths, maj7, min7, sus, and power chords. Standard tuning. No sign-up.";
+  "Search the guitar chord chart by symbol or name. Read open and muted strings, fret positions and chord suffixes, then open a diagram for notes and fingerings.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -57,7 +58,7 @@ export default function ChordsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(PAGE_JSON_LD) }}
       />
       <Breadcrumb trail={BREADCRUMB_TRAIL} widthClassName="max-w-6xl" />
-      <ChordLibrary />
+      <ChordLibrary><ChordChartHelp /></ChordLibrary>
     </>
   );
 }

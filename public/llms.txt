@@ -10,10 +10,11 @@
 
 ## What guitarchords.info provides
 
-- **Guitar chord chart**: 61 chord shapes with fingering diagrams in standard tuning: open major and minor, dominant 7th, maj7, m7, sus, power, barre chords for all 12 major and minor roots, and diminished triads
+- [Guitar chords for beginners](https://guitarchords.info/#starter-chart) shows Em, Am, C, G and D with finger placements and an explanation of chord symbols.
+- [Guitar chord chart](https://guitarchords.info/chords) has 61 chord shapes with fingering diagrams in standard tuning: open major and minor, dominant 7th, maj7, m7, sus, power, barre chords for all 12 major and minor roots, and diminished triads
 - **Chords by key**: the seven diatonic chords of all 12 major and 12 minor keys with roman numerals, common progressions, capo shapes, songwriting tips and a chord progression generator (https://guitarchords.info/keys), with one page per key, for example https://guitarchords.info/keys/g-major
 - **Easy guitar songs**: well-known songs grouped by the exact chord set they need (G C D, A D E, Em C G D and more), with capo notes and a diagram link for each chord (https://guitarchords.info/easy-songs). Title, artist and chords only; no lyrics or tabs
-- **Scale trainer**: 12 scales and modes in all 12 keys with fretboard visualization
+- [Scale trainer](https://guitarchords.info/scales) shows 12 scales and modes in all 12 keys on the fretboard.
 - **Capo calculator**: convert between guitar chord shapes and concert pitch at a chosen fret (https://guitarchords.info/capo).
 - **Sing and play guitar**: compare a melody's range with your comfortable singing range to find possible key changes (https://guitarchords.info/sing-and-play).
 - **Online tuner**: Chromatic tuner that works in the browser with no installation (https://guitarchords.info/tuner)

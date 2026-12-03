@@ -17,9 +17,9 @@ import {
 } from "@/lib/songs/easy-songs";
 import { fitTitle, webPageJsonLd } from "@/lib/seo";
 
-const TITLE = fitTitle(["Easy Guitar Songs to Learn: Chord Sets Instead of Tabs"]);
+const TITLE = fitTitle(["Easy Guitar Songs by Chord Set, With Diagrams and Capo Notes"]);
 const DESCRIPTION =
-  "Easy guitar songs grouped by the exact chords they use: G C D, A D E, Em C G D, Am F C G and more. Each chord links to its diagram, with capo notes. No tabs.";
+  "Find easy guitar songs from the chords you know. Compare two-, three- and four-chord sets, check capo frets and try a two-bar picking exercise with Em and G.";
 const URL = crumbUrl(EASY_SONGS_PATH);
 const GUITARHUB_EASY_SONGS = "https://guitarhub.org/easy-guitar-songs-to-learn";
 
@@ -115,7 +115,7 @@ function soundingKey(song: EasySong) {
 
 function KeyNote({ chords }: { chords: readonly string[] }) {
   const { key, outside } = bestKeyFor(chords);
-  if (outside.length > 1) return <>moves through several keys</>;
+  if (outside.length > 1) return <>includes chords outside a single diatonic key</>;
   return (
     <>
       {outside.length === 0 ? "all in " : ""}
@@ -148,10 +148,9 @@ export default function EasySongsPage() {
             Easy guitar songs to learn, sorted by chord set
           </h1>
           <p style={{ ...MUTED, fontSize: "var(--text-base)" }}>
-            Skip the tabs. Strumming songs run on a handful of chords, and many share the same handful. Find the
-            chords you already know and you have a set list: {EASY_SONGS.length} well-known songs, grouped by the
-            exact chords they need, with a capo note where the recording calls for one. Each chord links to its
-            diagram.
+            Pick the shapes you already know and find a song to play with them. These {EASY_SONGS.length} songs
+            are grouped by the chords in their open-position arrangements. Open a diagram to learn a shape,
+            or try the <a className="link" href="#picking-pattern">two-bar picking exercise</a> before you try the song.
           </p>
         </header>
 
@@ -221,7 +220,7 @@ export default function EasySongsPage() {
                 </span>
               </h3>
               <p style={{ margin: 0, fontSize: "var(--text-sm)", color: "var(--color-text-muted)" }}>
-                Chords: <ChordLinks chords={group.chords} />. Key: <KeyNote chords={group.chords} />.
+                Chords: <ChordLinks chords={group.chords} />. Key chart: <KeyNote chords={group.chords} />.
               </p>
               <ul style={LIST}>
                 {group.songs.map((s) => (
@@ -229,12 +228,28 @@ export default function EasySongsPage() {
                     <span style={{ color: "var(--color-text)" }}>{s.title}</span>
                     {`, ${s.artist}`}
                     {s.capo ? ` · capo ${s.capo}` : ""}
-                    {` · in order: ${s.chords.join(" ")}`}
+                    {` · first appearance: ${s.chords.join(" ")}`}
                   </li>
                 ))}
               </ul>
             </div>
           ))}
+        </section>
+
+        <section id="picking-pattern" aria-labelledby="tab-heading" style={{ display: "grid", gap: "var(--space-3)" }}>
+          <h2 id="tab-heading" style={H2_STYLE}>From a chord chart to a two-bar picking pattern</h2>
+          <p style={MUTED}>
+            This original exercise uses <Link href={chordPath("Em")} className="link">Em</Link> and{" "}
+            <Link href={chordPath("G")} className="link">G</Link>. Hold each shape for four beats.
+            A chord chart shows which strings belong to the shape. Guitar tabs also show which
+            string to pick next. Try making that choice yourself, playing one note per beat
+            from the thick low E string toward the open G string.
+          </p>
+          <p style={MUTED}>
+            For Em, pick low E open, A at fret 2, D at fret 2, then open G. For G, play low E at fret 3,
+            A at fret 2, open D, then open G. Keep the A-string note under your finger when you change shapes.
+            Try the same string order on the G and Em changes in your chosen song.
+          </p>
         </section>
 
         <section aria-labelledby="capo-heading" style={{ display: "grid", gap: "var(--space-3)" }}>
@@ -305,8 +320,8 @@ export default function EasySongsPage() {
               easy guitar songs to learn
             </a>
             . For chord-change drills, see the{" "}
-            <a className="link" href="https://strumly.suedeai.ai/guides" target="_blank" rel="noopener noreferrer">
-              Strumly guides
+            <a className="link" href="https://strumly.suedeai.ai/guides/learn-guitar-with-easy-songs" target="_blank" rel="noopener noreferrer">
+              one-song practice plan on Strumly
             </a>
             . Writing your own song with these chords? Start from the{" "}
             <Link href="/keys" className="link">

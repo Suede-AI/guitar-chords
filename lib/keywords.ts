@@ -25,6 +25,8 @@ export const ROUTE_KEYWORDS = {
     "guitar chord finder",
     "guitar chord chart",
     "guitar chords for beginners",
+    "how to read guitar chords",
+    "basic guitar chords chart",
     "open chords guitar",
     "barre chords",
     "power chords",

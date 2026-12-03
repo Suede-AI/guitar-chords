@@ -320,13 +320,28 @@ export default async function KeyPage({ params }: { params: Promise<Params> }) {
               </div>
             ))}
           </div>
+          <div style={{ display: "grid", gap: "var(--space-2)", maxWidth: "68ch" }}>
+            <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "var(--text-lg)" }}>
+              Write two endings for the same line
+            </h3>
+            <p style={MUTED}>
+              Strum {key.chords[4].name} for one bar in 4/4. On beat four, sing {key.scale[1]}, the
+              fifth of that chord. Change to {key.chords[0].name} on the next downbeat and sing{" "}
+              {key.scale[2]}, the third of the new chord. Hold that note for the rest of the bar.
+            </p>
+            <p style={MUTED}>
+              Repeat the two bars. This time land on {key.tonic} instead of {key.scale[2]}.
+              Record both endings at the same tempo. Try the third at the end of a verse line
+              and the tonic on the last word of the chorus, then listen for which ending feels settled.
+            </p>
+          </div>
           <p style={{ ...MUTED, fontSize: "var(--text-sm)" }}>
             Melodies sit on the{" "}
             <Link href={scalePath(key.mode === "major" ? "major" : "minor")} className="link">
               {key.mode === "major" ? "major" : "natural minor"} scale
             </Link>{" "}
             ({key.scale.join(" ")}). Check the key suits your voice with the{" "}
-            <a className="link" href="https://sing.suedeai.ai" target="_blank" rel="noopener noreferrer">
+            <a className="link" href="https://sing.suedeai.ai/range" target="_blank" rel="noopener noreferrer">
               Suede Sing range test
             </a>
             .

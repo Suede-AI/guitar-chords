@@ -174,6 +174,28 @@ export default function KeysPage() {
           <ProgressionPicker keys={pickerKeys()} />
         </section>
 
+        <section aria-labelledby="loop-heading" style={{ display: "grid", gap: "var(--space-3)" }}>
+          <h2 id="loop-heading" style={H2_STYLE}>Turn a four-chord loop into a verse and chorus</h2>
+          <p style={{ margin: 0, color: "var(--color-text-muted)", maxWidth: "68ch" }}>
+            Choose C major and I–V–vi–IV in the generator. At 72 BPM, strum C, G, Am and F for one bar each.
+            Use those same four bars twice. Change the rhythm and the place where the melody lands to give the
+            second pass a chorus of its own.
+          </p>
+          <ol style={{ margin: 0, paddingLeft: "1.25rem", display: "grid", gap: "var(--space-2)", maxWidth: "68ch" }}>
+            <li><strong>Verse, bars 1–4.</strong> Play once on beat one of each bar. Start your vocal on
+              beat two. End the fourth bar on A, a chord tone of F, and leave beat four empty.</li>
+            <li><strong>Chorus, bars 5–8.</strong> Bring the voice and guitar in together on beat one.
+              Strum on all four beats. Sing C as you arrive at the final F chord, then hold that note
+              into the next C chord. It moves from the fifth of F to the root of C.</li>
+          </ol>
+          <p style={{ margin: 0, color: "var(--color-text-muted)", maxWidth: "68ch" }}>
+            Try G major in the generator. The chords become G, D, Em and C. Move the chorus landing note
+            to G to keep its role in the harmony. For a longer form, use{" "}
+            <a className="link" href="https://guitarhub.org/how-to-write-a-song-on-guitar">GuitarHub’s song-drafting lesson</a>{" "}
+            or compare <a className="link" href="https://suede.social/guides/songwriting-tips">song structure templates on Suede Social</a>.
+          </p>
+        </section>
+
         <section aria-labelledby="numerals-heading" style={{ display: "grid", gap: "var(--space-3)" }}>
           <h2 id="numerals-heading" style={H2_STYLE}>
             How roman numerals work
@@ -206,7 +228,7 @@ export default function KeysPage() {
           </h2>
           <p style={{ margin: 0, color: "var(--color-text-muted)", maxWidth: "62ch" }}>
             Note the lowest and highest pitches you can sing comfortably. If you need to measure them, try the{" "}
-            <a className="link" href="https://sing.suedeai.ai" target="_blank" rel="noopener noreferrer">
+            <a className="link" href="https://sing.suedeai.ai/range" target="_blank" rel="noopener noreferrer">
               Suede Sing range test
             </a>
             . Use the{" "}
@@ -217,8 +239,8 @@ export default function KeysPage() {
             </Link>
             . For progressions worked through as full
             lessons, read the{" "}
-            <a className="link" href="https://strumly.suedeai.ai/guides" target="_blank" rel="noopener noreferrer">
-              Strumly guides
+            <a className="link" href="https://strumly.suedeai.ai/guides/chord-progressions-for-songwriting" target="_blank" rel="noopener noreferrer">
+              eight songwriting loops on Strumly
             </a>
             . For songs to learn with these chords, see the{" "}
             <Link href="/easy-songs" className="link">

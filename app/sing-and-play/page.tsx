@@ -48,9 +48,23 @@ export default function SingAndPlayPage() {
           <RangeCalculator />
           <p>Try the proposed key on the chorus. Notice where your voice spends most of the phrase, especially on long notes. If the last line still feels high, try another shift that fits.</p>
           <div className={styles.links}>
-            <a className="link" href="https://sing.suedeai.ai/range">Measure your vocal range with Suede Sing</a>
+            <a className="link" href="https://sing.suedeai.ai/range">Take Suede Sing’s vocal range test</a>
             <Link className="link" href="/capo">Transpose the guitar chords with the capo calculator</Link>
           </div>
+        </section>
+        <section className={styles.section} aria-labelledby="chorus-heading">
+          <h2 id="chorus-heading">Try the new key on one chorus</h2>
+          <p>Suppose the original chorus uses C, F and G, and its melody runs from C4 to G4. If E4 is your highest comfortable note, moving everything down three semitones gives you A, D and E. The melody now runs from A3 to E4. Sing the busiest line while strumming once per bar.</p>
+          <ul className={styles.resources}>
+            <li>
+              <h3>The pitch fits, but the strum drops out</h3>
+              <p>Speak the line over muted strings. Mark the word that falls on the chord change, then sing just that word on the next pass. GuitarHub’s lesson on <a className="link" href="https://guitarhub.org/how-to-play-guitar-and-sing-at-the-same-time">how to play guitar and sing at the same time</a> builds the rest of the pattern back in.</p>
+            </li>
+            <li>
+              <h3>The highest note fits, but the chorus still feels tiring</h3>
+              <p>Count how many beats you spend near E4. A brief high note and a whole line on that note can feel different. If you wrote the song, try letting the line return to C♯4 over the A chord. Suede Sing’s <a className="link" href="https://sing.suedeai.ai/guides/songwriting-tips-for-singers">songwriting tips for singers</a> show how to shape a melody around the notes you can sustain.</p>
+            </li>
+          </ul>
         </section>
       </article>
     </>

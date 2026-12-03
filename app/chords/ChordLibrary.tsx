@@ -10,6 +10,7 @@ import {
 import Link from "next/link";
 import { ChordDiagram } from "@/components/ChordDiagram";
 import { chordDisplayName, chordPath } from "@/lib/chords/pages";
+import { chordMatchesQuery } from "@/lib/chords/search";
 import { SuedeSocialBridge, socialAction } from "@/components/SuedeSocialBridge";
 
 export function ChordLibrary() {
@@ -17,13 +18,10 @@ export function ChordLibrary() {
   const [category, setCategory] = useState<ChordCategory | "all">("all");
 
   const entries = useMemo(() => {
-    const q = query.trim().toLowerCase();
     return Object.entries(FINGERINGS)
-      .filter(([name, f]) => {
-        if (category !== "all" && f.category !== category) return false;
-        if (q && !name.toLowerCase().includes(q)) return false;
-        return true;
-      })
+      .filter(([name, f]) =>
+        (category === "all" || f.category === category) && chordMatchesQuery(name, query)
+      )
       .sort((a, b) => {
         const ai = CATEGORY_ORDER.indexOf(a[1].category);
         const bi = CATEGORY_ORDER.indexOf(b[1].category);
@@ -83,9 +81,8 @@ export function ChordLibrary() {
             maxWidth: "60ch",
           }}
         >
-          The shapes a player actually reaches for. Filter by category, search
-          by name. Diagrams render in SVG, readable at any zoom. Open a chord
-          for its notes, intervals and related chords.
+          Search by symbol or name, such as Am or A minor. A♯ and B♭ find the same shapes.
+          Open a diagram for its notes, intervals and related chords.
         </p>
       </header>
 
@@ -93,7 +90,7 @@ export function ChordLibrary() {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="search · e.g. C, Em, Dsus4, Bm7"
+          placeholder="Search chords, e.g. Am or A minor"
           aria-label="Search chords"
           className="field"
         />

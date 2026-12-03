@@ -1,3 +1,4 @@
+import { CAPO_GUIDES, CAPO_PATH, capoGuidePath } from "@/lib/capo-guides";
 import { CATEGORY_LABELS, CATEGORY_ORDER, FINGERINGS } from "@/lib/chords/fingerings";
 import { CHORD_NAMES, chordPageData, relatedChords } from "@/lib/chords/pages";
 import { SCALES, SCALE_ORDER } from "@/lib/music/scales";
@@ -169,6 +170,27 @@ function guideSection(guide: ToolGuide): string {
     .trimEnd();
 }
 
+function capoLesson(guide: (typeof CAPO_GUIDES)[number]): string {
+  const { table } = guide;
+  return [
+    `### ${guide.title}`,
+    `URL: ${SITE_ORIGIN}${capoGuidePath(guide.slug)}`,
+    guide.intro,
+    `#### ${guide.setup.heading}`,
+    guide.setup.text,
+    table.caption,
+    [
+      table.columns,
+      table.columns.map(() => "---"),
+      ...table.rows,
+    ].map((row) => `| ${row.join(" | ")} |`).join("\n"),
+    `#### ${guide.play.heading}`,
+    guide.play.text,
+    `**${guide.exercise.question}** ${guide.exercise.answer}`,
+    guide.links.map((link) => `- [${link.label}](${SITE_ORIGIN}${link.path})`).join("\n"),
+  ].join("\n\n");
+}
+
 export function GET() {
   const chordsByCategory = CATEGORY_ORDER.map((category) => {
     const names = CHORD_NAMES.filter((name) => FINGERINGS[name].category === category);
@@ -177,7 +199,7 @@ export function GET() {
 
   const body = `# guitarchords.info: full reference text
 
-> guitarchords.info is a free guitar reference site published by Suede and built by Jason Colapietro. It has a chord chart with ${CHORD_NAMES.length} fingering diagrams, a scale trainer with ${SCALE_ORDER.length} scales and modes, a chromatic tuner and a metronome. All four run in the browser with no account, no paywall and no analytics.
+> guitarchords.info is a free guitar reference site published by Suede and built by Jason Colapietro. It has a chord chart with ${CHORD_NAMES.length} fingering diagrams, a capo calculator, a scale trainer with ${SCALE_ORDER.length} scales and modes, a chromatic tuner and a metronome. The tools run in the browser with no account, no paywall and no analytics.
 
 This file carries the full text of the site's reference pages. The shorter index is at ${SITE_ORIGIN}/llms.txt.
 
@@ -198,6 +220,7 @@ This file carries the full text of the site's reference pages. The shorter index
 - [Online metronome](${SITE_ORIGIN}/metronome): 30–280 BPM, tap tempo, 2, 3, 4 or 6 beats per bar, with a higher click on the downbeat.
 - [Chords in all 12 keys](${SITE_ORIGIN}/keys): the diatonic chords of the 12 major and 12 minor keys with roman numerals and a chord progression generator, plus one page per key.
 - [Easy guitar songs](${SITE_ORIGIN}${EASY_SONGS_PATH}): ${EASY_SONGS.length} well-known songs grouped by the exact chord set they need, with capo notes. Title, artist and chords only.
+- [Guitar capo calculator](${SITE_ORIGIN}${CAPO_PATH}): convert between chord shapes and sounding chords at a chosen fret. The accompanying capo lessons are included below.
 - [Notes](${SITE_ORIGIN}${NOTES_PATH}): articles by Jason Colapietro on open mic chords, scales for improvising, guitar practice in Palm Beach County and how this site is built.
 - One page per chord at ${SITE_ORIGIN}/chords/{slug}, one page per key at ${SITE_ORIGIN}/keys/{slug} and one page per scale at ${SITE_ORIGIN}/scales/{slug}, listed below.
 
@@ -222,6 +245,10 @@ ${ALL_KEYS.map(keySection).join("\n\n")}
 ${EASY_SONGS.length} songs grouped by the exact chords they need, in the standard open-position arrangement. Title, artist, chords and capo only. Page: ${SITE_ORIGIN}${EASY_SONGS_PATH}
 
 ${songsSection()}
+
+## Capo lessons
+
+${CAPO_GUIDES.map(capoLesson).join("\n\n")}
 
 ## Scales and modes
 

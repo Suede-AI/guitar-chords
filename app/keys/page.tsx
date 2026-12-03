@@ -209,7 +209,11 @@ export default function KeysPage() {
             <a className="link" href="https://sing.suedeai.ai" target="_blank" rel="noopener noreferrer">
               Suede Sing range test
             </a>
-            , then move your progression up or down with a capo. For progressions worked through as full
+            , then learn how to{" "}
+            <Link className="link" href="/capo/lower-a-song-for-a-singer">
+              lower a song with a capo
+            </Link>
+            . For progressions worked through as full
             lessons, read the{" "}
             <a className="link" href="https://strumly.suedeai.ai/guides" target="_blank" rel="noopener noreferrer">
               Strumly guides

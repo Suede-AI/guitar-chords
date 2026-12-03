@@ -1,6 +1,6 @@
 # guitarchords.info
 
-> guitarchords.info is a free, open guitar reference tool. No accounts, no tracking, no paywall. It provides chord diagrams, a scale trainer, a chromatic tuner, and a metronome, all in the browser.
+> guitarchords.info is a free guitar reference with chord diagrams, a capo calculator, a scale trainer, a chromatic tuner, and a metronome. The tools run in the browser without an account.
 
 - Publisher: Suede (https://suedeai.ai)
 - Suede was formerly known as Suede Labs AI and Suede AI.
@@ -14,12 +14,20 @@
 - **Chords by key**: the seven diatonic chords of all 12 major and 12 minor keys with roman numerals, common progressions, capo shapes, songwriting tips and a chord progression generator (https://guitarchords.info/keys), with one page per key, for example https://guitarchords.info/keys/g-major
 - **Easy guitar songs**: well-known songs grouped by the exact chord set they need (G C D, A D E, Em C G D and more), with capo notes and a diagram link for each chord (https://guitarchords.info/easy-songs). Title, artist and chords only; no lyrics or tabs
 - **Scale trainer**: 12 scales and modes in all 12 keys with fretboard visualization
+- **Capo calculator**: convert between guitar chord shapes and concert pitch at a chosen fret (https://guitarchords.info/capo).
 - **Online tuner**: Chromatic tuner that works in the browser with no installation (https://guitarchords.info/tuner)
 - **Metronome**: Tap-tempo metronome, 30–280 BPM (https://guitarchords.info/metronome)
 - **Chord pages**: One page per chord in the library with its fingering chart, easier versions, chord tones, intervals, the keys and easy songs that use it, a FAQ and related chords, for example https://guitarchords.info/chords/c-major
 - **Scale pages**: One page per scale in the trainer with its formula, notes in all 12 keys, fretboard positions and related scales, for example https://guitarchords.info/scales/major
 
 All tools run in the browser. No sign-up required.
+
+## Capo lessons
+
+- [Write a concert-pitch chart for your bassist](https://guitarchords.info/capo/concert-pitch-chord-chart)
+- [Lower a song for a singer](https://guitarchords.info/capo/lower-a-song-for-a-singer)
+- [Choose capo voicings for a second guitar](https://guitarchords.info/capo/second-guitar-capo-voicings)
+- [Read guitar tab with a capo](https://guitarchords.info/capo/read-tab-with-a-capo)
 
 ## Notes
 

@@ -243,7 +243,9 @@ export default function EasySongsPage() {
           </h2>
           <p style={MUTED}>
             A capo keeps the easy open shapes while the song sounds in the recorded key. Clamp it at the fret
-            shown, then play the chords as written.
+            shown, then play the shapes as written. Use the{" "}
+            <Link href="/capo#calculator" className="link">capo calculator</Link> to check the chord names
+            a bandmate playing without a capo would use.
           </p>
           <ul style={LIST}>
             {capoSongs.map((s) => {

@@ -71,12 +71,12 @@ test("the hub pages ship 50 to 60 character titles and 150 to 160 character desc
 });
 
 test("the page templates use the shared title helper as an absolute title", async () => {
-  for (const file of ["app/chords/[chord]/page.tsx", "app/keys/[key]/page.tsx", "app/scales/[scale]/page.tsx"]) {
+  for (const file of ["app/chords/[chord]/page.tsx", "app/keys/[key]/page.tsx", "app/scales/[scale]/page.tsx", "app/capo/[slug]/page.tsx"]) {
     const source = await readFile(new URL(file, repoRoot), "utf8");
     assert.match(source, /(pageTitle|chordTitle|keyTitle)\(/, file);
     assert.match(source, /title: \{ absolute: title \}/, file);
   }
-  for (const file of ["app/page.tsx", "app/chords/page.tsx", "app/scales/page.tsx", "app/tuner/page.tsx", "app/metronome/page.tsx", "app/keys/page.tsx", "app/easy-songs/page.tsx"]) {
+  for (const file of ["app/page.tsx", "app/chords/page.tsx", "app/scales/page.tsx", "app/tuner/page.tsx", "app/metronome/page.tsx", "app/keys/page.tsx", "app/easy-songs/page.tsx", "app/capo/page.tsx"]) {
     const source = await readFile(new URL(file, repoRoot), "utf8");
     assert.match(source, /title: \{ absolute: TITLE \}/, file);
     assert.match(source, /webPageJsonLd\(/, file);
@@ -91,6 +91,22 @@ test("llms.txt points at llms-full.txt, which is built from the page data", asyn
   assert.match(route, /from "@\/lib\/chords\/pages"/);
   assert.match(route, /from "@\/lib\/music\/scale-pages"/);
   assert.match(route, /from "@\/lib\/tool-guides"/);
+});
+
+test("the capo lesson indexes link the same guides readers can practice", async () => {
+  const { CAPO_GUIDES, CAPO_PATH, capoGuidePath } = await importTs("lib/capo-guides.ts");
+  const shortIndex = await readFile(new URL("public/llms.txt", repoRoot), "utf8");
+  const fullIndex = await (await importTs("app/llms-full.txt/route.ts")).GET().text();
+  for (const index of [shortIndex, fullIndex]) {
+    assert.ok(index.includes(`https://guitarchords.info${CAPO_PATH})`));
+    for (const guide of CAPO_GUIDES) {
+      assert.ok(index.includes(`https://guitarchords.info${capoGuidePath(guide.slug)}`), guide.slug);
+    }
+  }
+  for (const guide of CAPO_GUIDES) {
+    assert.ok(fullIndex.includes(guide.table.caption), guide.title);
+    assert.ok(fullIndex.includes(guide.exercise.answer), guide.title);
+  }
 });
 
 test("the IndexNow key file holds only the key", async () => {

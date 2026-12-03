@@ -75,15 +75,16 @@ export default function ScalesPage() {
             letterSpacing: "-0.01em",
           }}
         >
-          Scale reference pages
+          Free guitar scales in all 12 keys
         </h2>
         <p style={{ margin: 0, color: "var(--color-text-muted)", fontSize: "var(--text-sm)", maxWidth: "70ch" }}>
-          Formula, notes in all 12 keys, fretboard positions and related scales for each scale in the trainer.
+          Choose a scale below for its interval formula, note names in each key and fretboard positions in standard tuning.
         </p>
         <p className="max-w-prose text-[var(--color-text-muted)]">
           For a first pass, select A minor pentatonic. On the low E string play frets 5 and 8, then
           on the A string play frets 5 and 7. Say the notes as you play them: A, C, D, E.
-          Reverse those four notes without moving your hand up the neck. GuitarHub’s guide to{' '}
+          Reverse those four notes without moving your hand up the neck. Now select Blues with the same A root.
+          The chart adds fret 6 on the A string between D and E. Play frets 5, 6 and 7 in a row to hear that extra note resolve to E. GuitarHub’s guide to{' '}
           <a className="link" href="https://guitarhub.org/how-to-practice-guitar-scales">practicing guitar scales</a>
           {' '}shows how to turn the pattern into a phrase.
         </p>

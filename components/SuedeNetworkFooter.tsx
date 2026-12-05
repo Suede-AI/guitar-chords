@@ -19,6 +19,18 @@ const SIBLINGS = [
   { href: "https://optimize.suedeai.ai/", label: "Suede Scan" },
 ] as const;
 
+// Suede Agent Studio's four product clusters on suedeai.app/features, then the
+// Studio's course and clip sites (cross-site linking, 2026-12-05: every Suede
+// surface links the Studio and its clusters).
+const STUDIO_LINKS = [
+  { href: "https://suedeai.app/features#product-sites-find", label: "Find customers" },
+  { href: "https://suedeai.app/features#product-sites-answer", label: "Answer and book" },
+  { href: "https://suedeai.app/features#product-sites-sell", label: "Sell and get paid" },
+  { href: "https://suedeai.app/features#product-sites-grow", label: "Market and grow" },
+  { href: "https://courses.suedeai.app/", label: "Sell guitar lessons online" },
+  { href: "https://social.suedeai.app/", label: "Video clipping" },
+] as const;
+
 const ROW_STYLE = {
   display: "flex",
   flexWrap: "wrap",
@@ -79,6 +91,21 @@ export function SuedeNetworkFooter() {
       <ul style={ROW_STYLE} aria-label="More from Suede">
         <li>More from Suede:</li>
         {SIBLINGS.map((link) => (
+          <li key={link.href}>
+            <a className="link" href={link.href} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <ul style={ROW_STYLE} aria-label="Suede Agent Studio">
+        <li>
+          <a className="link" href="https://suedeai.app/" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
+            Suede Agent Studio
+          </a>
+          :
+        </li>
+        {STUDIO_LINKS.map((link) => (
           <li key={link.href}>
             <a className="link" href={link.href} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
               {link.label}

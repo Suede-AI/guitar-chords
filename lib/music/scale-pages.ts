@@ -5,6 +5,7 @@
 // in scales.ts, so a page can only describe what the scale trainer already
 // plays.
 
+import { fitDescription, fitTitle, titleCase } from "../seo";
 import { SCALES, SCALE_ORDER, normalizePitchClass } from "./scales";
 import {
   accidentalCost,
@@ -131,6 +132,26 @@ export function containsAll(set: ReadonlySet<number>, values: Iterable<number>):
 
 /** Example root used for the worked relations and the fretboard: A, as in the trainer. */
 export const EXAMPLE_ROOT = "A";
+
+export function scaleTitle(id: ScaleId): string {
+  const prefix = `${titleCase(SCALES[id].name)} Scale on Guitar`;
+  return fitTitle([
+    `${prefix}: Notes, Formula and Positions`,
+    `${prefix}: Notes, Formula & Positions`,
+  ]);
+}
+
+/** Give players the exact notes shown on the static fretboard before they open the page. */
+export function scaleDescription(id: ScaleId): string {
+  const pitches = spellScale(EXAMPLE_ROOT, id);
+  const notes = `${pitches.slice(0, -1).join(", ")} and ${pitches.at(-1)}`;
+  const example = `Play the ${EXAMPLE_ROOT} ${inlineScaleName(id)} scale on guitar using ${notes}.`;
+  const formula = scaleFormula(id).join(" ");
+  return fitDescription([
+    `${example} Use the fretboard diagram and the formula ${formula} to find the notes in all 12 keys.`,
+    `${example} Use the fretboard and the formula ${formula} to find the notes in all 12 keys.`,
+  ]);
+}
 const EXAMPLE_ROOT_PC = 9;
 
 export function relatedScales(id: ScaleId): ScaleRelation[] {

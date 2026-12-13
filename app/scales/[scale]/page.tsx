@@ -13,17 +13,19 @@ import {
   containsAll,
   inlineScaleName,
   relatedScales,
+  scaleDescription,
   scaleFormula,
   scaleIdForSlug,
   scaleInAllKeys,
   scalePath,
   scaleSteps,
+  scaleTitle,
   spellScale,
   type ScaleId,
 } from "@/lib/music/scale-pages";
 import { pitchClassOfName } from "@/lib/music/spelling";
 import { keywordsFor } from "@/lib/keywords";
-import { pageTitle, titleCase, webPageJsonLd } from "@/lib/seo";
+import { socialMetadata, webPageJsonLd } from "@/lib/seo";
 
 type Params = { scale: string };
 
@@ -34,23 +36,11 @@ export function generateStaticParams(): Params[] {
   return SCALE_SLUGS.map((scale) => ({ scale }));
 }
 
-// Google shows about 155 characters of a description before it cuts the line.
-const DESCRIPTION_MAX = 155;
-
 function pageCopy(id: ScaleId) {
   const def = SCALES[id];
   const formula = scaleFormula(id).join(" ");
-  const title = pageTitle(`${titleCase(def.name)} Scale on Guitar: Notes, Formula & Positions`);
-  // The longest wording that keeps the snippet inside 155 characters. Scale
-  // descriptions vary in length, so the shorter forms drop the step pattern
-  // and then the related-scales mention before they drop the scale's color.
-  const candidates = [
-    `${def.name} scale formula ${formula} (${scaleSteps(id).join(" ")}), its notes in all 12 keys, fretboard positions and related scales. ${def.description}`,
-    `${def.name} scale on guitar: formula ${formula}, notes in all 12 keys, fretboard positions and related scales. ${def.description}`,
-    `${def.name} scale on guitar: formula ${formula}, notes in all 12 keys and fretboard positions. ${def.description}`,
-  ];
-  const description =
-    candidates.find((text) => text.length <= DESCRIPTION_MAX) ?? candidates[candidates.length - 1];
+  const title = scaleTitle(id);
+  const description = scaleDescription(id);
   return { def, formula, title, description };
 }
 
@@ -62,33 +52,14 @@ export async function generateMetadata({
   const { scale } = await params;
   const id = scaleIdForSlug(scale);
   if (!id) return {};
-  const { def, title, description } = pageCopy(id);
+  const { title, description } = pageCopy(id);
   const url = crumbUrl(scalePath(id));
   return {
     title: { absolute: title },
     description,
     keywords: keywordsFor("/scales/[scale]"),
     alternates: { canonical: url },
-    openGraph: {
-      type: "website",
-      title,
-      description,
-      url,
-      images: [
-        {
-          url: "/opengraph-image",
-          width: 1200,
-          height: 630,
-          alt: `${def.name} scale on the guitar fretboard at guitarchords.info`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: ["/opengraph-image"],
-    },
+    ...socialMetadata({ title, description, url }),
   };
 }
 

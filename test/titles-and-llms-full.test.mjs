@@ -16,6 +16,7 @@ const chords = await importTs("lib/chords/pages.ts");
 const chordCopy = await importTs("lib/chords/copy.ts");
 const keys = await importTs("lib/music/keys.ts");
 const keyCopy = await importTs("lib/music/key-copy.ts");
+const { scaleTitle } = await importTs("lib/music/scale-pages.ts");
 const { SCALES, SCALE_ORDER } = await importTs("lib/music/scales.ts");
 
 test("pageTitle keeps the brand only when the title fits", () => {
@@ -27,16 +28,13 @@ test("pageTitle keeps the brand only when the title fits", () => {
   assert.equal(seo.titleCase("major pentatonic"), "Major Pentatonic");
 });
 
-test("chord and scale titles are unique, name-first and within 60 characters", () => {
+test("chord and scale titles are unique, name-first and 50 to 60 characters", () => {
   const titles = [
     ...chords.CHORD_NAMES.map((name) => [chords.chordPageData(name).displayName, chordCopy.chordTitle(name)]),
-    ...SCALE_ORDER.map((id) => [
-      SCALES[id].name,
-      seo.pageTitle(`${seo.titleCase(SCALES[id].name)} Scale on Guitar: Notes, Formula & Positions`),
-    ]),
+    ...SCALE_ORDER.map((id) => [SCALES[id].name, scaleTitle(id)]),
   ];
   for (const [name, title] of titles) {
-    assert.ok(title.length <= seo.TITLE_MAX, `${title} is ${title.length} characters`);
+    assert.ok(title.length >= seo.TITLE_MIN && title.length <= seo.TITLE_MAX, `${title} is ${title.length} characters`);
     assert.ok(title.toLowerCase().startsWith(name.toLowerCase()), `${title} does not lead with ${name}`);
   }
   assert.equal(new Set(titles.map(([, t]) => t)).size, titles.length, "titles must be unique");
@@ -73,7 +71,7 @@ test("the hub pages ship 50 to 60 character titles and 150 to 160 character desc
 test("the page templates use the shared title helper as an absolute title", async () => {
   for (const file of ["app/chords/[chord]/page.tsx", "app/keys/[key]/page.tsx", "app/scales/[scale]/page.tsx", "app/capo/[slug]/page.tsx", "app/sing-and-play/[slug]/page.tsx"]) {
     const source = await readFile(new URL(file, repoRoot), "utf8");
-    assert.match(source, /(pageTitle|chordTitle|keyTitle)\(/, file);
+    assert.match(source, /(pageTitle|chordTitle|keyTitle|scaleTitle)\(/, file);
     assert.match(source, /title: \{ absolute: title \}/, file);
   }
   for (const file of ["app/page.tsx", "app/chords/page.tsx", "app/scales/page.tsx", "app/tuner/page.tsx", "app/metronome/page.tsx", "app/keys/page.tsx", "app/easy-songs/page.tsx", "app/capo/page.tsx", "app/sing-and-play/page.tsx"]) {

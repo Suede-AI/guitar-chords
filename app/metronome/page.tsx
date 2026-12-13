@@ -4,38 +4,19 @@ import { Metronome } from "./Metronome";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { breadcrumbJsonLd, trailFor } from "@/lib/breadcrumbs";
 import { keywordsFor } from "@/lib/keywords";
-import { pageTitle, webPageJsonLd } from "@/lib/seo";
+import { pageTitle, socialMetadata, webPageJsonLd } from "@/lib/seo";
 import { METRONOME_GUIDE } from "@/lib/tool-guides";
 
-const TITLE = pageTitle("Free Online Metronome: Tap Tempo, BPM, Time Signatures");
+const TITLE = pageTitle("Free Online Metronome for Guitar with Tap Tempo and BPM");
 const DESCRIPTION =
-  "Free online metronome by Suede: set 30–280 BPM, tap a tempo and choose beats per bar. Includes a practical guitar rhythm exercise. No sign-up.";
+  "Tap the beat or set the tempo from 30 to 280 BPM. Pick 2, 3, 4 or 6 beats per bar. Use the accented downbeat to practice strumming and chord changes on guitar.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: keywordsFor("/metronome"),
   alternates: { canonical: "https://guitarchords.info/metronome" },
-  openGraph: {
-    type: "website",
-    title: TITLE,
-    description: DESCRIPTION,
-    url: "https://guitarchords.info/metronome",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "guitarchords.info: free online metronome with tap tempo and BPM control",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["/opengraph-image"],
-  },
+  ...socialMetadata({ title: TITLE, description: DESCRIPTION, url: "https://guitarchords.info/metronome" }),
 };
 
 const SOFTWARE_APP_JSON_LD = {

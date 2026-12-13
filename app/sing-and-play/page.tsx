@@ -3,21 +3,20 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { breadcrumbJsonLd, crumbUrl, trailFor } from "@/lib/breadcrumbs";
 import { keywordsFor } from "@/lib/keywords";
-import { webPageJsonLd } from "@/lib/seo";
+import { socialMetadata, webPageJsonLd } from "@/lib/seo";
 import { SING_GUIDES, SING_PATH, singGuidePath } from "@/lib/sing-and-play";
 import { RangeCalculator } from "./RangeCalculator";
 import styles from "./sing.module.css";
 
 const TITLE = "Sing and Play Guitar: Lessons and Vocal Range Calculator";
-const DESCRIPTION = "Find a key that fits your singing range. Practice starting on pitch, singing off the beat, changing chords under a vocal and adding a harmony part.";
+const DESCRIPTION = "Compare a melody with your vocal range to find a comfortable key. Practice singing on pitch, entering between beats and changing guitar chords under a vocal.";
 const URL = crumbUrl(SING_PATH);
 const TRAIL = trailFor("Sing and play", SING_PATH);
 
 export const metadata: Metadata = {
   title: { absolute: TITLE }, description: DESCRIPTION, keywords: keywordsFor("/sing-and-play"),
   alternates: { canonical: URL },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: URL, type: "website", images: ["/opengraph-image"] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/opengraph-image"] },
+  ...socialMetadata({ title: TITLE, description: DESCRIPTION, url: URL }),
 };
 
 export default function SingAndPlayPage() {

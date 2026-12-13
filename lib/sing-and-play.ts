@@ -18,8 +18,8 @@ export interface SingGuide {
 export const SING_GUIDES: SingGuide[] = [
   {
     slug: "sing-on-the-offbeat",
-    title: "Sing an offbeat entrance over a steady strum",
-    description: "Put a first syllable on the silent upstroke after beat two. Use a one-bar guitar pattern, then count back the recorded entry to check your timing.",
+    title: "Sing an offbeat entrance over a steady guitar strum",
+    description: "Place your first syllable on the silent upstroke after beat two. Use a one-bar guitar pattern, then count back the recorded entry to check your timing.",
     intro: "The first word of this phrase lands between two guitar attacks. Hold an Em shape and sing “let me in” on one comfortable note. The job is to land “let” on the and of two while your pick passes the strings in silence.",
     steps: [
       {
@@ -58,8 +58,8 @@ export const SING_GUIDES: SingGuide[] = [
   },
   {
     slug: "find-your-starting-note",
-    title: "Find your first vocal note inside a guitar chord",
-    description: "Pick an E out of an open C guitar chord, hear it before the first lyric, and check the note and octave for a three-note vocal entrance.",
+    title: "Find your first vocal note in an open C guitar chord",
+    description: "Match your voice to an E in an open C guitar chord. Choose between E3 and E4, hear the note before the first lyric and sing a three-note vocal entrance.",
     intro: "A C major chord contains C, E and G. If the melody opens on E, a full strum can leave you guessing which pitch to sing. Pick one string for a cue, then bring the whole chord back once you can hear that first note in your head.",
     steps: [
       {
@@ -138,7 +138,7 @@ export const SING_GUIDES: SingGuide[] = [
   {
     slug: "sing-a-harmony-over-chords",
     title: "Build a lower vocal harmony over four guitar chords",
-    description: "Find a lower harmony for a C, Am, F and G progression. Use chord tones, test a held common note, then compare the two vocal lines against the guitar.",
+    description: "Find a lower vocal harmony for a C, Am, F and G progression. Use chord tones, test a held common note, then compare the two vocal lines against the guitar.",
     intro: "Loop C, Am, F and G with one chord per bar. The lead part below sings G, E, F and D. A second singer can outline the same chords while taking a smoother route underneath. Use the guitar to check each pair of pitches before trying the whole phrase.",
     steps: [
       {

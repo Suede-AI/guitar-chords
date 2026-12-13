@@ -4,38 +4,19 @@ import { Tuner } from "./Tuner";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { breadcrumbJsonLd, trailFor } from "@/lib/breadcrumbs";
 import { keywordsFor } from "@/lib/keywords";
-import { pageTitle, webPageJsonLd } from "@/lib/seo";
+import { pageTitle, socialMetadata, webPageJsonLd } from "@/lib/seo";
 import { TUNER_GUIDE } from "@/lib/tool-guides";
 
-const TITLE = pageTitle("Free Online Guitar Tuner: Chromatic, No Download");
+const TITLE = pageTitle("Free Online Guitar Tuner with Microphone and Pitch Meter");
 const DESCRIPTION =
-  "Free online guitar tuner by Suede. Tune one string at a time, read sharp or flat cents, and follow the standard tuning guide. No download or sign-up.";
+  "Use your microphone to tune a guitar in your browser. See each note and how many cents sharp or flat it is. Follow the E A D G B E guide for standard tuning.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: keywordsFor("/tuner"),
   alternates: { canonical: "https://guitarchords.info/tuner" },
-  openGraph: {
-    type: "website",
-    title: TITLE,
-    description: DESCRIPTION,
-    url: "https://guitarchords.info/tuner",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "guitarchords.info: free chromatic guitar tuner, no download required",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["/opengraph-image"],
-  },
+  ...socialMetadata({ title: TITLE, description: DESCRIPTION, url: "https://guitarchords.info/tuner" }),
 };
 
 const SOFTWARE_APP_JSON_LD = {

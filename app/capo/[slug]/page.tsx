@@ -5,7 +5,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { breadcrumbJsonLd, crumbUrl, nestedTrailFor } from "@/lib/breadcrumbs";
 import { CAPO_GUIDES, CAPO_PATH, capoGuidePath } from "@/lib/capo-guides";
 import { keywordsFor } from "@/lib/keywords";
-import { pageTitle, webPageJsonLd } from "@/lib/seo";
+import { pageTitle, socialMetadata, webPageJsonLd } from "@/lib/seo";
 import { CapoTable } from "../CapoTable";
 import styles from "../capo.module.css";
 
@@ -30,8 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: guide.description,
     keywords: keywordsFor("/capo/[slug]"),
     alternates: { canonical: url },
-    openGraph: { type: "article", title, description: guide.description, url, images: ["/opengraph-image"] },
-    twitter: { card: "summary_large_image", title, description: guide.description, images: ["/opengraph-image"] },
+    ...socialMetadata({ title, description: guide.description, type: "article", url }),
   };
 }
 

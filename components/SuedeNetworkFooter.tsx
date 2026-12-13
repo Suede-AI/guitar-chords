@@ -16,7 +16,7 @@ const SIBLINGS = [
   { href: "https://guitar.services/", label: "guitar.services" },
   { href: "https://dna.suedeai.ai/", label: "Signal-chain archive" },
   { href: "https://signal.suedeai.ai/", label: "Suede Signal" },
-  { href: "https://optimize.suedeai.ai/", label: "Suede Scan" },
+  { href: "https://suedeai.agency/audit", label: "Free GEO audit from Suede" },
 ] as const;
 
 // Suede Agent Studio's four product clusters on suedeai.app/features, then the

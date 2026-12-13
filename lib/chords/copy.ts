@@ -20,67 +20,50 @@ function aliasOf(name: string): string {
 }
 
 export function chordTitle(name: string): string {
-  const d = titleCase(chordPageData(name).displayName);
-  const alias = aliasOf(name);
-  return fitTitle([
-    `${d} Guitar Chord${alias}: Easy Shapes, Notes & Keys`,
-    `${d} Guitar Chord${alias}: How to Play, Easy Shapes & Keys`,
-    `${d} Guitar Chord${alias}: Diagram, Easy Shapes, Notes & Keys`,
-    `${d} Guitar Chord${alias}: Diagram, Easier Shapes, Notes & Keys`,
-    `${d} Guitar Chord${alias}: Shapes, Notes & Keys`,
-  ]);
-}
-
-/**
- * Description from a lead and optional clauses: the largest set of clauses,
- * kept in order, that lands the sentence within DESCRIPTION_MIN to
- * DESCRIPTION_MAX characters.
- */
-function composeDescription(leads: readonly string[], clauses: readonly (readonly [string, boolean])[]): string {
-  const candidates: string[] = [];
-  for (const lead of leads) {
-    const subsets: string[][] = [];
-    for (let mask = (1 << clauses.length) - 1; mask > 0; mask -= 1) {
-      const picked = clauses.filter(([, required], i) => required || mask & (1 << i));
-      subsets.push(picked.map(([text]) => text));
-    }
-    subsets.sort((a, b) => b.length - a.length);
-    for (const parts of subsets) {
-      const tail = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
-      candidates.push(`${lead}, ${tail}.`);
-    }
+  const data = chordPageData(name);
+  const prefix = `${titleCase(data.displayName)} Guitar Chord${aliasOf(name)}`;
+  if (data.displayName === name) {
+    return fitTitle([`${prefix}: ${titleCase(data.longName)} Diagram, Notes & Keys`]);
   }
-  return fitDescription(candidates);
-}
-
-function easierClause(name: string): string {
-  if (!EASIER_VOICINGS[name]?.length) return "finger-by-finger steps";
-  return frettedCount(chordPageData(name).fingering.frets) > 4 ? "easier versions without the barre" : "easier one- and two-finger versions";
+  return fitTitle([
+    ...(EASIER_VOICINGS[name]?.length
+      ? [`${prefix}: Easy Shapes, Notes & Keys`, `${prefix}: How to Play, Easy Shapes & Keys`]
+      : []),
+    `${prefix}: Diagram, Notes & Keys`,
+    `${prefix}: Diagram, Frets, Notes & Keys`,
+    `${prefix}: Fingering Diagram, Notes & Keys`,
+  ]);
 }
 
 export function chordDescription(name: string): string {
   const data = chordPageData(name);
-  const notes = data.tones.map((t) => t.note).join(" ");
-  const d = data.displayName;
-  const sym = aliasOf(name);
-  // [clause, required]: the easier-version and key clauses always ship.
-  const clauses: [string, boolean][] = [
-    [easierClause(name), true],
-    [`chord tones ${notes}`, true],
-    [`formula ${data.formula}`, false],
-    ["the keys it belongs to", true],
-    ...(songsUsingChord(name).length ? [["easy songs that use it", false] as [string, boolean]] : []),
-    ["the smoothest chord changes", false],
-    ["related chords", false],
+  const label = `${data.displayName}${aliasOf(name)}`;
+  const notes = listText(data.tones.map((tone) => tone.note));
+  const omitted = data.tones.filter((tone) => !tone.inShape);
+  const lighter = EASIER_VOICINGS[name]?.find((shape) => shape.kind === "same");
+  const keys = keysContainingChord(name).slice(0, 2).map(({ key }) => key.name);
+
+  // A C7 diagram, for example, leaves out G. Describe the missing note separately.
+  const diagram = `Read the ${data.shape} diagram from low E to high E. The chord tones are ${notes}.`;
+  if (omitted.length) {
+    return `Play ${label} on guitar in standard tuning. ${diagram} This shape leaves out the note ${listText(omitted.map((tone) => tone.note))}.`;
+  }
+
+  const leads = [
+    `Play ${label} on guitar in standard tuning.`,
+    `Play the ${label} guitar chord in standard tuning.`,
+    `Play ${label} on guitar.`,
   ];
-  return composeDescription(
-    [
-      `How to play ${d}${sym} on guitar: the ${data.shape} diagram`,
-      `How to play the ${d}${sym} guitar chord in standard tuning: the ${data.shape} diagram`,
-      `${d}${sym} guitar chord in standard tuning (EADGBE): the ${data.shape} fingering diagram`,
-    ],
-    clauses,
-  );
+  const instructions = [
+    `Read ${data.shape} from low E to high E and find the notes ${notes}.`,
+    diagram,
+  ];
+  const tips = lighter
+    ? [`Try ${fretString(lighter.frets)} for a lighter fingering.`, `Compare it with the easier ${fretString(lighter.frets)} shape.`]
+    : [`See how ${name} fits in ${listText(keys)}.`, `Compare the role of ${name} in ${listText(keys)}.`];
+  return fitDescription(instructions.flatMap((text) =>
+    leads.flatMap((lead) => tips.map((tip) => `${lead} ${text} ${tip}`)),
+  ));
 }
 
 function listText(items: readonly string[]): string {

@@ -4,6 +4,7 @@ import "./globals.css";
 import Link from "next/link";
 import { GOOGLE_SITE_VERIFICATION_TOKENS } from "@/lib/google-site-verification";
 import { keywordsFor } from "@/lib/keywords";
+import { socialMetadata } from "@/lib/seo";
 import { SuedeNetworkFooter } from "@/components/SuedeNetworkFooter";
 
 export const metadata: Metadata = {
@@ -19,33 +20,13 @@ export const metadata: Metadata = {
   authors: [{ name: "Jason Colapietro", url: "https://suedeai.ai/founder" }],
   creator: "Jason Colapietro",
   publisher: "Suede",
-  alternates: { canonical: "https://guitarchords.info" },
+  alternates: { canonical: "https://guitarchords.info/" },
   verification: { google: GOOGLE_SITE_VERIFICATION_TOKENS },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
+  ...socialMetadata({
     title: "Guitar Chords: Free Chord Finder, Chart, Scales & Tuner",
-    description:
-      "Free chord chart, scale trainer, chromatic tuner, and metronome. No sign-up.",
-    siteName: "guitarchords.info",
-    url: "https://guitarchords.info",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "guitarchords.info: free chord library, scale trainer, tuner, and metronome",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Guitar Chords: Free Chord Finder, Chart, Scales & Tuner",
-    description:
-      "Free chord chart, scale trainer, chromatic tuner, and metronome. No sign-up.",
-    creator: "@johnnysuede",
-    images: ["/opengraph-image"],
-  },
+    description: "Free chord chart, scale trainer, chromatic tuner, and metronome. No sign-up.",
+    url: "https://guitarchords.info/",
+  }),
   robots: {
     index: true,
     follow: true,
@@ -85,7 +66,7 @@ const WEBSITE_JSON_LD = {
       "@type": "WebSite",
       "@id": "https://guitarchords.info/#website",
       name: "guitarchords.info",
-      url: "https://guitarchords.info",
+      url: "https://guitarchords.info/",
       inLanguage: "en",
       description: "Free guitar chord chart, scale trainer, chromatic tuner, and metronome.",
       creator: { "@id": JASON_PERSON_ID },
@@ -128,7 +109,7 @@ const WEBSITE_JSON_LD = {
       "@type": "WebApplication",
       "@id": "https://guitarchords.info/#app",
       name: "Guitar Chords",
-      url: "https://guitarchords.info",
+      url: "https://guitarchords.info/",
       applicationCategory: "MusicApplication",
       operatingSystem: "Web Browser",
       browserRequirements:
@@ -141,6 +122,9 @@ const WEBSITE_JSON_LD = {
         "Scale trainer across the full fretboard",
         "Chromatic tuner (Web Audio, YIN detector)",
         "Metronome with tap tempo",
+        "Chord progression generator for major and minor keys",
+        "Easy guitar songs grouped by chord set",
+        "Singing range and song key calculator",
       ],
       offers: {
         "@type": "Offer",

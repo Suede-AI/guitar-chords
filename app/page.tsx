@@ -8,9 +8,7 @@ import { EASY_SONGS } from "@/lib/songs/easy-songs";
 import { SuedeSocialBridge, socialAction } from "@/components/SuedeSocialBridge";
 import { BeginnerChordChart } from "@/components/BeginnerChordChart";
 import { keywordsFor } from "@/lib/keywords";
-import { webPageJsonLd } from "@/lib/seo";
-
-
+import { socialMetadata, webPageJsonLd } from "@/lib/seo";
 
 const TITLE = "Guitar Chords: Free Chord Finder, Chart, Scales & Tuner";
 const DESCRIPTION =
@@ -20,27 +18,8 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: keywordsFor("/"),
-  alternates: { canonical: "https://guitarchords.info" },
-  openGraph: {
-    type: "website",
-    title: TITLE,
-    description: DESCRIPTION,
-    url: "https://guitarchords.info",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "guitarchords.info: free chord library, scale trainer, tuner, and metronome",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["/opengraph-image"],
-  },
+  alternates: { canonical: "https://guitarchords.info/" },
+  ...socialMetadata({ title: TITLE, description: DESCRIPTION, url: "https://guitarchords.info/" }),
 };
 
 const TOOLS = [
@@ -49,7 +28,7 @@ const TOOLS = [
     code: "01",
     title: "Chord Library",
     sub: `${Object.keys(FINGERINGS).length} fingerings · standard tuning`,
-    body: "Open shapes, dominant and major sevenths, sus variants, power chords, barre chords in the flat and sharp keys, and diminished triads. Filterable. Searchable.",
+    body: "Search by chord name or symbol, such as B minor or Bm. Read the diagram from low E to high E, then check the note on each string.",
     accent: "red" as const,
   },
   {
@@ -65,23 +44,23 @@ const TOOLS = [
     code: "03",
     title: "Scale Trainer",
     sub: `${Object.keys(SCALES).length} scales · full fretboard`,
-    body: "Pick a root, pick a mode. The entire neck lights up: root in cyan, scale tones outlined. Modes from Ionian to Locrian, plus blues and pentatonics.",
+    body: "Switch from A minor pentatonic to A blues on the fretboard. Play frets 5, 6 and 7 on the A string to hear the extra note resolve to E.",
     accent: "cyan" as const,
   },
   {
     href: "/tuner",
     code: "04",
     title: "Chromatic Tuner",
-    sub: "Web Audio · YIN detector",
-    body: "In-browser. Audio stays on your device. Sub-cent precision via parabolic interpolation on the YIN cumulative-mean-normalized difference.",
+    sub: "Microphone · standard tuning",
+    body: "Allow microphone access and pluck one string. Check whether the note is sharp or flat, then adjust the tuning peg. Audio stays on your device.",
     accent: "cyan" as const,
   },
   {
     href: "/metronome",
     code: "05",
     title: "Metronome",
-    sub: "Sample-accurate · tap tempo",
-    body: "Lookahead scheduler running on the audio thread. Drag the BPM, tap the tempo, or pick a time signature. Downbeat rings higher.",
+    sub: "30–280 BPM · tap tempo",
+    body: "Tap along to a song to find its tempo. Slow the click down to practice a chord change, then listen for the higher click on beat one.",
     accent: "red" as const,
   },
   {
@@ -89,7 +68,7 @@ const TOOLS = [
     code: "06",
     title: "Chords by Key",
     sub: `${ALL_KEYS.length} keys · progression generator`,
-    body: "The seven chords of each major and minor key with roman numerals, the common progressions spelled out, capo shapes and a songwriting map.",
+    body: "Pick a major or minor key to see its seven chords. Try a progression, read the Roman numerals and find open chord shapes you can play with a capo.",
     accent: "cyan" as const,
   },
   {
@@ -97,7 +76,7 @@ const TOOLS = [
     code: "07",
     title: "Easy Songs by Chord",
     sub: `${EASY_SONGS.length} songs · chord-first lookup`,
-    body: "Well-known songs grouped by the exact chords they need. Know G C D and Em? See which songs you can play tonight, with capo notes.",
+    body: "Know G, C, D and Em? Find songs to practice with those shapes, check where to put the capo and open a diagram for a chord you need to review.",
     accent: "red" as const,
   },
   {

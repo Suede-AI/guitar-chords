@@ -248,7 +248,7 @@ ${CHORD_NAMES.length} shapes in standard tuning, grouped as the chord chart grou
 
 ${chordsByCategory}
 
-Each chord page gives the fingering chart, the note on each string, the chord tones with their intervals, easier versions for the harder shapes, the keys that use the chord with its roman numeral in each, easy songs that use it, a FAQ, and related chords (relative major or minor, the same root, and the chords of its home key).
+Each chord page gives a fingering chart, the note on each string, the chord tones and intervals, the keys that use the chord, and changes to related chords. Some pages also include lighter fingerings, named substitutes or songs from the practice list.
 
 ${CHORD_NAMES.map(chordSection).join("\n\n")}
 

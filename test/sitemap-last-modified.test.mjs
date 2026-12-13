@@ -21,17 +21,17 @@ test("sitemap dates include route and shared-layout changes", async () => {
     ),
   );
   assert.deepEqual(coreRoutes, {
-    "https://guitarchords.info/": "2026-12-02",
-    "https://guitarchords.info/chords": "2026-12-02",
-    "https://guitarchords.info/scales": "2026-12-02",
-    "https://guitarchords.info/tuner": "2026-12-02",
-    "https://guitarchords.info/metronome": "2026-12-02",
-    "https://guitarchords.info/keys": "2026-12-02",
-    "https://guitarchords.info/easy-songs": "2026-12-02",
-    "https://guitarchords.info/capo": "2026-12-02",
-    "https://guitarchords.info/sing-and-play": "2026-12-02",
-    "https://guitarchords.info/notes": "2026-12-02",
-    "https://guitarchords.info/ai-instructions": "2026-11-29",
+    "https://guitarchords.info/": "2026-12-13",
+    "https://guitarchords.info/chords": "2026-12-13",
+    "https://guitarchords.info/scales": "2026-12-13",
+    "https://guitarchords.info/tuner": "2026-12-13",
+    "https://guitarchords.info/metronome": "2026-12-13",
+    "https://guitarchords.info/keys": "2026-12-13",
+    "https://guitarchords.info/easy-songs": "2026-12-13",
+    "https://guitarchords.info/capo": "2026-12-13",
+    "https://guitarchords.info/sing-and-play": "2026-12-13",
+    "https://guitarchords.info/notes": "2026-12-13",
+    "https://guitarchords.info/ai-instructions": "2026-12-13",
   });
 
   const referencePages = Object.entries(datesByUrl).filter(([url]) =>
@@ -39,7 +39,7 @@ test("sitemap dates include route and shared-layout changes", async () => {
   );
   assert.ok(referencePages.length > 0, "chord, key and scale pages are in the sitemap");
   for (const [url, date] of referencePages) {
-    assert.equal(date, "2026-12-02", url);
+    assert.equal(date, "2026-12-13", url);
   }
 
   const notePages = Object.entries(datesByUrl).filter(([url]) =>
@@ -47,7 +47,7 @@ test("sitemap dates include route and shared-layout changes", async () => {
   );
   assert.equal(notePages.length, 5, "each notes article is in the sitemap");
   for (const [url, date] of notePages) {
-    assert.equal(date, "2026-12-02", url);
+    assert.equal(date, "2026-12-13", url);
   }
 
   const { CAPO_GUIDES, capoGuidePath } = await importTs("lib/capo-guides.ts");
@@ -61,6 +61,6 @@ test("sitemap dates include route and shared-layout changes", async () => {
       new Set(urls),
       new Set(guides.map((guide) => `https://guitarchords.info${guidePath(guide.slug)}`)),
     );
-    for (const url of urls) assert.equal(datesByUrl[url], "2026-12-02", url);
+    for (const url of urls) assert.equal(datesByUrl[url], "2026-12-13", url);
   }
 });

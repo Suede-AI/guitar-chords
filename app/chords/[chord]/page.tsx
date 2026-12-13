@@ -24,7 +24,7 @@ import { chordDescription, chordFaq, chordTitle } from "@/lib/chords/copy";
 import { EASIER_LEADS, EASIER_VOICINGS, fretString, frettedCount } from "@/lib/chords/easier";
 import { songHref, songsUsingChord, EASY_SONGS_PATH } from "@/lib/songs/easy-songs";
 import { keywordsFor } from "@/lib/keywords";
-import { faqJsonLd, webPageJsonLd } from "@/lib/seo";
+import { faqJsonLd, socialMetadata, webPageJsonLd } from "@/lib/seo";
 
 type Params = { chord: string };
 
@@ -57,26 +57,7 @@ export async function generateMetadata({
     description,
     keywords: keywordsFor("/chords/[chord]"),
     alternates: { canonical: url },
-    openGraph: {
-      type: "website",
-      title,
-      description,
-      url,
-      images: [
-        {
-          url: "/opengraph-image",
-          width: 1200,
-          height: 630,
-          alt: `${data.displayName} guitar chord fingering diagram on guitarchords.info`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: ["/opengraph-image"],
-    },
+    ...socialMetadata({ title, description, url }),
   };
 }
 

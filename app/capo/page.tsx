@@ -6,7 +6,7 @@ import { CAPO_GUIDES, CAPO_PATH, capoGuidePath } from "@/lib/capo-guides";
 import { keywordsFor } from "@/lib/keywords";
 import { pitchClassToNoteName } from "@/lib/music/scales";
 import { pitchClassOfName } from "@/lib/music/spelling";
-import { webPageJsonLd } from "@/lib/seo";
+import { socialMetadata, webPageJsonLd } from "@/lib/seo";
 import { CapoCalculator } from "./CapoCalculator";
 import { CapoTable } from "./CapoTable";
 import styles from "./capo.module.css";
@@ -21,8 +21,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: keywordsFor("/capo"),
   alternates: { canonical: URL },
-  openGraph: { type: "website", title: TITLE, description: DESCRIPTION, url: URL, images: ["/opengraph-image"] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/opengraph-image"] },
+  ...socialMetadata({ title: TITLE, description: DESCRIPTION, url: URL }),
 };
 
 const FRETS = [1, 2, 3, 4, 5];

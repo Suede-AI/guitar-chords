@@ -16,7 +16,7 @@ const TOOLS = [
   { href: "/metronome", label: "Metronome", note: "practice the change in time" },
 ] as const;
 
-export function PracticeLinks() {
+export function PracticeLinks({ currentPath }: { currentPath?: string }) {
   return (
     <nav
       aria-label="Keep practicing"
@@ -40,7 +40,7 @@ export function PracticeLinks() {
           color: "var(--color-text-muted)",
         }}
       >
-        {TOOLS.map((tool) => (
+        {TOOLS.filter((tool) => tool.href !== currentPath).map((tool) => (
           <li key={tool.href}>
             <Link href={tool.href} className="link">
               {tool.label}

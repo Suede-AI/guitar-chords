@@ -37,7 +37,7 @@ test("five unique articles with titles and descriptions in range", () => {
     assert.match(note.slug, /^[a-z0-9-]+$/);
     assert.ok(note.title.length >= 50 && note.title.length <= 60, `${note.slug} title ${note.title.length}`);
     assert.ok(
-      note.description.length >= 120 && note.description.length <= 160,
+      note.description.length >= 150 && note.description.length <= 160,
       `${note.slug} description ${note.description.length}`,
     );
     const words = notes.noteWordCount(note);
@@ -55,7 +55,6 @@ test("round-four articles meet the depth bar and link out to sibling articles", 
     "fretpulse.suedeai.ai",
     "agentix.suedeai.ai",
     "docs.suedeai.ai",
-    "optimize.suedeai.ai",
   ];
   const otherParagraphs = new Set(
     notes.NOTES.filter((n) => ROUND_ONE.includes(n.slug)).flatMap((n) =>
@@ -132,7 +131,7 @@ test("articles stay inside the verified claim list", () => {
     assert.match(raw, /https:\/\/clutch\.co\/profile\/suede-ai-seo/, note.slug);
     assert.match(raw, /https:\/\/clutch\.co\/consulting\/ai\/florida/, note.slug);
     assert.match(raw, /https:\/\/clutch\.co\/us\/consulting\/ai/, note.slug);
-    assert.equal(note.dateModified, "2026-11-29", note.slug);
+    assert.equal(note.dateModified, ROUND_ONE.includes(note.slug) ? "2026-12-13" : "2026-11-29", note.slug);
   }
 });
 

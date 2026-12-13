@@ -17,7 +17,8 @@ const BASE = "https://guitarchords.info";
 // 2026-11-15: the footer block gained the Clutch ranking line.
 // 2026-11-29: the header and footer gained the Keys and Easy Songs links.
 // 2026-12-02: the shared navigation gained the capo calculator.
-const SHARED_LAYOUT_LAST_MODIFIED = "2026-12-02";
+// 2026-12-13: the sitewide GEO audit link and social preview metadata changed.
+const SHARED_LAYOUT_LAST_MODIFIED = "2026-12-13";
 
 const ROUTE_LAST_MODIFIED = {
   "/": "2026-12-02",
@@ -29,7 +30,7 @@ const ROUTE_LAST_MODIFIED = {
   "/easy-songs": "2026-12-02",
   [CAPO_PATH]: "2026-12-02",
   [SING_PATH]: "2026-12-02",
-  "/ai-instructions": "2026-11-29",
+  "/ai-instructions": "2026-12-13",
 } as const;
 
 /**

@@ -41,14 +41,14 @@ export const EASIER_VOICINGS: Record<string, readonly EasierVoicing[]> = {
   ],
   Bm: [
     { label: "Four-string Bm", frets: ["x", "x", 4, 4, 3, 2], kind: "same", how: "Index on the 1st string at fret 2, middle on the 2nd at fret 3, ring and pinky on the 3rd and 4th at fret 4. No barre." },
-    { label: "Bm without the barre", frets: ["x", 2, 4, 4, 3, "x"], kind: "same", how: "Index on the 5th string at fret 2 for the B root, then the four-string shape above it. Let the index tip touch the 1st string to mute it." },
+    { label: "Bm without the barre", frets: ["x", 2, 4, 4, 3, "x"], kind: "same", how: "Place the index on the 5th string at fret 2, the ring and little fingers on the 4th and 3rd strings at fret 4, and the middle finger on the 2nd string at fret 3. Strum from the 5th string through the 2nd." },
     { label: "Bm7", frets: ["x", 2, 0, 2, 0, 2], kind: "substitute", substitute: "Bm7", how: "Three fingers at fret 2 on the 5th, 3rd and 1st strings, with the open D and B strings ringing between them. It adds the seventh, A, and works in place of Bm in most songs." },
   ],
   Bm7: [
     { label: "Open Bm7", frets: ["x", 2, 0, 2, 0, 2], kind: "same", how: "Three fingers at fret 2 on the 5th, 3rd and 1st strings, with the 4th and 2nd strings open. No barre." },
   ],
   B: [
-    { label: "B without the barre", frets: ["x", 2, 4, 4, 4, "x"], kind: "same", how: "Index on the 5th string at fret 2, ring finger flat across the 4th, 3rd and 2nd strings at fret 4. Mute the 1st string." },
+    { label: "Four-string B with a short barre", frets: ["x", 2, 4, 4, 4, "x"], kind: "same", how: "Index on the 5th string at fret 2, ring finger flat across the 4th, 3rd and 2nd strings at fret 4. Mute the 1st string." },
     { label: "B7", frets: ["x", 2, 1, 2, 0, 2], kind: "substitute", substitute: "B7", how: "The open B7 shape. It adds the seventh, A, and is the usual V chord in E major and E minor." },
   ],
   "F#m": [
@@ -63,7 +63,7 @@ export const EASIER_VOICINGS: Record<string, readonly EasierVoicing[]> = {
     { label: "Three-string Gm", frets: ["x", "x", "x", 3, 3, 3], kind: "same", how: "Index flat across the top three strings at fret 3: Bb, D, G." },
   ],
   Bb: [
-    { label: "Bb without the barre", frets: ["x", 1, 3, 3, 3, "x"], kind: "same", how: "Index on the 5th string at fret 1, ring finger flat across the 4th, 3rd and 2nd strings at fret 3. Mute the 1st string." },
+    { label: "Four-string Bb with a short barre", frets: ["x", 1, 3, 3, 3, "x"], kind: "same", how: "Index on the 5th string at fret 1, ring finger flat across the 4th, 3rd and 2nd strings at fret 3. Mute the 1st string." },
     { label: "Four-string Bb", frets: ["x", "x", 3, 3, 3, 1], kind: "same", how: "Index on the 1st string at fret 1, ring finger flat across the 4th, 3rd and 2nd strings at fret 3." },
   ],
   Eb: [
@@ -73,7 +73,7 @@ export const EASIER_VOICINGS: Record<string, readonly EasierVoicing[]> = {
     { label: "Four-string Ab", frets: ["x", "x", 6, 5, 4, 4], kind: "same", how: "Index flat across the 1st and 2nd strings at fret 4, middle on the 3rd at fret 5, ring on the 4th at fret 6." },
   ],
   Db: [
-    { label: "Db without the barre", frets: ["x", 4, 6, 6, 6, "x"], kind: "same", how: "Index on the 5th string at fret 4, ring finger flat across the 4th, 3rd and 2nd strings at fret 6. Mute the 1st string." },
+    { label: "Four-string Db with a short barre", frets: ["x", 4, 6, 6, 6, "x"], kind: "same", how: "Index on the 5th string at fret 4, ring finger flat across the 4th, 3rd and 2nd strings at fret 6. Mute the 1st string." },
   ],
   "F#": [
     { label: "Four-string F#", frets: ["x", "x", 4, 3, 2, 2], kind: "same", how: "Index flat across the 1st and 2nd strings at fret 2, middle on the 3rd at fret 3, ring on the 4th at fret 4." },

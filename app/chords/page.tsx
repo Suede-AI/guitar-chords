@@ -4,7 +4,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { ChordChartHelp } from "@/components/BeginnerChordChart";
 import { breadcrumbJsonLd, trailFor } from "@/lib/breadcrumbs";
 import { keywordsFor } from "@/lib/keywords";
-import { pageTitle, webPageJsonLd } from "@/lib/seo";
+import { pageTitle, socialMetadata, webPageJsonLd } from "@/lib/seo";
 
 const TITLE = pageTitle("Guitar Chord Chart & Library: Free Fingering Diagrams");
 const DESCRIPTION =
@@ -15,26 +15,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: keywordsFor("/chords"),
   alternates: { canonical: "https://guitarchords.info/chords" },
-  openGraph: {
-    type: "website",
-    title: TITLE,
-    description: DESCRIPTION,
-    url: "https://guitarchords.info/chords",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "guitarchords.info: free guitar chord chart with fingering diagrams",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["/opengraph-image"],
-  },
+  ...socialMetadata({ title: TITLE, description: DESCRIPTION, url: "https://guitarchords.info/chords" }),
 };
 
 const BREADCRUMB_TRAIL = trailFor("Guitar Chord Chart", "/chords");

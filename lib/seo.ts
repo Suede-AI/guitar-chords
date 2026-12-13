@@ -19,6 +19,40 @@ export const APP_ID = `${SITE_ORIGIN}/#app`;
 export const SUEDE_ORG_ID = "https://suedeai.ai/#organization";
 export const JASON_PERSON_ID = "https://suedeai.ai/founder#person";
 
+// Each page supplies its own title and URL. The image itself is the same site
+// card, so a chord page should not announce a diagram to a screen reader.
+export const SOCIAL_IMAGE_ALT =
+  "guitarchords.info: free chord library, scale trainer, tuner, and metronome";
+
+type SocialPage = {
+  title: string;
+  description: string;
+  url: string;
+} & (
+  | { type?: "website" }
+  | { type: "article"; publishedTime?: string; modifiedTime?: string; authors?: string[] }
+);
+
+export function socialMetadata(page: SocialPage) {
+  const images = [{ url: "/opengraph-image", width: 1200, height: 630, alt: SOCIAL_IMAGE_ALT }];
+  return {
+    openGraph: {
+      type: "website" as const,
+      siteName: "guitarchords.info",
+      locale: "en_US",
+      ...page,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title: page.title,
+      description: page.description,
+      creator: "@johnnysuede",
+      images,
+    },
+  };
+}
+
 /** The keyword-first title, with the brand appended when it fits. */
 export function pageTitle(primary: string): string {
   const branded = `${primary}${BRAND_SUFFIX}`;

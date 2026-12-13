@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { breadcrumbJsonLd, crumbUrl, nestedTrailFor } from "@/lib/breadcrumbs";
 import { keywordsFor } from "@/lib/keywords";
-import { pageTitle, webPageJsonLd } from "@/lib/seo";
+import { pageTitle, socialMetadata, webPageJsonLd } from "@/lib/seo";
 import { SING_GUIDES, SING_PATH, singGuidePath } from "@/lib/sing-and-play";
 import styles from "../sing.module.css";
 
@@ -26,8 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: { absolute: title }, description: guide.description, keywords: keywordsFor("/sing-and-play/[slug]"),
     alternates: { canonical: url },
-    openGraph: { title, description: guide.description, type: "article", url, images: ["/opengraph-image"] },
-    twitter: { card: "summary_large_image", title, description: guide.description, images: ["/opengraph-image"] },
+    ...socialMetadata({ title, description: guide.description, type: "article", url }),
   };
 }
 

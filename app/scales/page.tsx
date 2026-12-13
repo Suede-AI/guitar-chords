@@ -4,39 +4,20 @@ import { ScaleTrainer } from "./ScaleTrainer";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { breadcrumbJsonLd, trailFor } from "@/lib/breadcrumbs";
 import { keywordsFor } from "@/lib/keywords";
-import { pageTitle, webPageJsonLd } from "@/lib/seo";
+import { pageTitle, socialMetadata, webPageJsonLd } from "@/lib/seo";
 import { SCALES, SCALE_ORDER } from "@/lib/music/scales";
 import { scaleFormula, scalePath } from "@/lib/music/scale-pages";
 
 const TITLE = pageTitle("Guitar Scales Chart: All Keys & Modes");
 const DESCRIPTION =
-  "Interactive guitar scale chart for all 12 keys. Major, minor, pentatonics, blues, and all 7 modes. Full neck visualization. Free, no sign-up.";
+  "Choose a root and scale to see notes across the guitar fretboard. Compare major, minor, blues and pentatonic patterns. Explore the seven modes in all 12 keys.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: keywordsFor("/scales"),
   alternates: { canonical: "https://guitarchords.info/scales" },
-  openGraph: {
-    type: "website",
-    title: TITLE,
-    description: DESCRIPTION,
-    url: "https://guitarchords.info/scales",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "guitarchords.info: interactive guitar scale trainer for all 12 keys",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["/opengraph-image"],
-  },
+  ...socialMetadata({ title: TITLE, description: DESCRIPTION, url: "https://guitarchords.info/scales" }),
 };
 
 const BREADCRUMB_TRAIL = trailFor("Guitar Scales", "/scales");

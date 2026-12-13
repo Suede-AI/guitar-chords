@@ -19,7 +19,7 @@ import {
 } from "@/lib/music/keys";
 import { keyDescription, keyFaq, keyTitle, writingTips } from "@/lib/music/key-copy";
 import { scalePath } from "@/lib/music/scale-pages";
-import { faqJsonLd, webPageJsonLd } from "@/lib/seo";
+import { faqJsonLd, socialMetadata, webPageJsonLd } from "@/lib/seo";
 
 type Params = { key: string };
 
@@ -42,26 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     description,
     keywords: keywordsFor("/keys/[key]"),
     alternates: { canonical: url },
-    openGraph: {
-      type: "website",
-      title,
-      description,
-      url,
-      images: [
-        {
-          url: "/opengraph-image",
-          width: 1200,
-          height: 630,
-          alt: `Chords in the key of ${key.name} on guitarchords.info`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: ["/opengraph-image"],
-    },
+    ...socialMetadata({ title, description, url }),
   };
 }
 
@@ -281,9 +262,11 @@ export default async function KeyPage({ params }: { params: Promise<Params> }) {
                   <tr key={o.shapeKey.slug}>
                     <td style={{ ...CELL_STYLE, color: "var(--color-text)" }}>{o.capo === 0 ? "None" : `Fret ${o.capo}`}</td>
                     <td style={CELL_STYLE}>
-                      <Link href={o.shapeKey.path} className="link">
-                        {o.shapeKey.name}
-                      </Link>
+                      {o.shapeKey.path === key.path ? o.shapeKey.name : (
+                        <Link href={o.shapeKey.path} className="link">
+                          {o.shapeKey.name}
+                        </Link>
+                      )}
                       {o.allOpen ? " (all open chords)" : ""}
                     </td>
                     <td style={CELL_STYLE}>

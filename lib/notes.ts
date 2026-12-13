@@ -97,7 +97,7 @@ export const NOTES: Note[] = [
       "How Jason Colapietro built guitarchords.info like a technical SEO project: one data source, schema that matches the page, and a full-text file for AI search.",
     dek: "One data file per chord, schema built from the visible page, and a plain-text feed for AI crawlers. What a guitar chart teaches about search.",
     datePublished: NOTES_PUBLISHED,
-    dateModified: NOTES_MODIFIED,
+    dateModified: "2026-12-13",
     keywords: [
       "technical SEO West Palm Beach",
       "AI search optimization",
@@ -178,7 +178,7 @@ export const NOTES: Note[] = [
       },
       {
         kind: "p",
-        text: "The sister sites in the Suede network follow the same pattern, including [GuitarHub](https://guitarhub.org/), the [guitar.services directory](https://guitar.services/) and the [Suede Scan AI readiness checker](https://optimize.suedeai.ai/).",
+        text: "Compare this chart with [GuitarHub](https://guitarhub.org/) and the [guitar.services directory](https://guitar.services/). To check how a crawler sees your own pages, use [Suede’s free GEO audit](https://suedeai.agency/audit).",
       },
       { kind: "h2", text: "Next step" },
       {
@@ -192,10 +192,10 @@ export const NOTES: Note[] = [
     title: "Learn Guitar in Palm Beach County: A 4-Week Practice Plan",
     headline: "Learning guitar in Palm Beach County: a four-week practice plan using free chord and scale tools",
     description:
-      "A four-week guitar practice plan for players in West Palm Beach and Jupiter, built on the free chord, scale, tuner and metronome tools from Suede.",
+      "A four-week guitar practice plan for West Palm Beach and Jupiter players. Spend 20 minutes a day on open chords, rhythm, scales and your first improvised solo.",
     dek: "Twenty minutes a day, four weeks, four browser tools. A practice plan with a shape, from tuning up to your first improvised solo.",
     datePublished: NOTES_PUBLISHED,
-    dateModified: NOTES_MODIFIED,
+    dateModified: "2026-12-13",
     keywords: [
       "learn guitar West Palm Beach",
       "guitar practice plan",
@@ -295,7 +295,7 @@ export const NOTES: Note[] = [
       "What a guitar tool site teaches Palm Beach County businesses about web builds: static pages, measured WCAG contrast, build-breaking tests and AI search.",
     dek: "Static pages, contrast measured in numbers, and tests that break the build. The questions a West Palm Beach business should bring to any web project.",
     datePublished: NOTES_PUBLISHED,
-    dateModified: NOTES_MODIFIED,
+    dateModified: "2026-12-13",
     keywords: [
       "web development West Palm Beach",
       "web developer Jupiter FL",
@@ -343,7 +343,7 @@ export const NOTES: Note[] = [
       { kind: "h2", text: "Search and AI visibility built in from the start" },
       {
         kind: "p",
-        text: "Each page carries a canonical URL, Open Graph tags and JSON-LD that points at the canonical Suede organization and at Jason Colapietro's person entity by @id. A generated [llms-full.txt](/llms-full.txt) hands AI crawlers the full text. This is the entity-first approach behind [Suede's technical SEO](https://suedeai.agency/services/technical-seo) and [AI visibility](https://suedeai.agency/services/ai-visibility) services, and it is what [Suede Scan](https://optimize.suedeai.ai/) looks for when it grades a site's AI readiness. Developers can see how Suede documents its own platform in the [Suede developer docs](https://docs.suedeai.ai/), and how it grades AI agents at [Agentix](https://agentix.suedeai.ai/).",
+        text: "Each page has a canonical URL, Open Graph tags and JSON-LD that identifies Suede as publisher and Jason Colapietro as author. The [full reference](/llms-full.txt) brings the chord and scale charts together in plain text. Suede also covers these checks in its [technical SEO](https://suedeai.agency/services/technical-seo) and [AI visibility](https://suedeai.agency/services/ai-visibility) work. Use the [free GEO audit](https://suedeai.agency/audit) to check crawler access, metadata and structured data on a page of your own. Developers can also explore the [Suede API docs](https://docs.suedeai.ai/) and see how [Agentix](https://agentix.suedeai.ai/) tracks earnings from paid API calls.",
       },
       { kind: "h2", text: "The engineer behind the build" },
       {

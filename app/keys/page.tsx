@@ -5,7 +5,7 @@ import { PracticeLinks } from "@/components/PracticeLinks";
 import { breadcrumbJsonLd, crumbUrl, trailFor } from "@/lib/breadcrumbs";
 import { keywordsFor } from "@/lib/keywords";
 import { MAJOR_KEYS, MINOR_KEYS, progressionsFor, relativeKey, type MusicKey } from "@/lib/music/keys";
-import { fitTitle, webPageJsonLd } from "@/lib/seo";
+import { fitTitle, socialMetadata, webPageJsonLd } from "@/lib/seo";
 import { ProgressionPicker, type PickerKey } from "./ProgressionPicker";
 
 const TITLE = fitTitle(["Chords in All 12 Keys: Songwriting Chord & Progression Chart"]);
@@ -18,26 +18,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: keywordsFor("/keys"),
   alternates: { canonical: URL },
-  openGraph: {
-    type: "website",
-    title: TITLE,
-    description: DESCRIPTION,
-    url: URL,
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "guitarchords.info: chords in all 12 major and minor keys",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["/opengraph-image"],
-  },
+  ...socialMetadata({ title: TITLE, description: DESCRIPTION, url: URL }),
 };
 
 const BREADCRUMB_TRAIL = trailFor("Chords by Key", "/keys");
@@ -250,7 +231,7 @@ export default function KeysPage() {
           </p>
         </section>
 
-        <PracticeLinks />
+        <PracticeLinks currentPath="/keys" />
       </article>
     </>
   );

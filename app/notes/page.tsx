@@ -4,11 +4,11 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { breadcrumbJsonLd, trailFor } from "@/lib/breadcrumbs";
 import { keywordsFor } from "@/lib/keywords";
 import { NOTES, NOTES_PATH, notePath, noteUrl } from "@/lib/notes";
-import { JASON_PERSON_ID, SITE_ORIGIN, SUEDE_ORG_ID, webPageJsonLd } from "@/lib/seo";
+import { JASON_PERSON_ID, SITE_ORIGIN, SUEDE_ORG_ID, socialMetadata, webPageJsonLd } from "@/lib/seo";
 
-const TITLE = "Guitar Notes from Suede, West Palm Beach, Florida";
+const TITLE = "Guitar Practice Notes and Lessons for Palm Beach County";
 const DESCRIPTION =
-  "Jason Colapietro and Suede on open mic chords, scales for improvising, guitar practice in Palm Beach County, and building fast, accessible sites.";
+  "Read Jason Colapietro’s notes on guitar practice in Palm Beach County, chords for open mics, scales for improvising and how Suede built this reference site.";
 const NOTES_URL = `${SITE_ORIGIN}${NOTES_PATH}`;
 
 export const metadata: Metadata = {
@@ -16,19 +16,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: keywordsFor("/notes"),
   alternates: { canonical: NOTES_URL },
-  openGraph: {
-    type: "website",
-    title: TITLE,
-    description: DESCRIPTION,
-    url: NOTES_URL,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "guitarchords.info notes by Suede" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["/opengraph-image"],
-  },
+  ...socialMetadata({ title: TITLE, description: DESCRIPTION, url: NOTES_URL }),
 };
 
 const BREADCRUMB_TRAIL = trailFor("Notes", NOTES_PATH);

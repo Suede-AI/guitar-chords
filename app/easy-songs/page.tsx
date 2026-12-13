@@ -15,7 +15,7 @@ import {
   songsForPack,
   type EasySong,
 } from "@/lib/songs/easy-songs";
-import { fitTitle, webPageJsonLd } from "@/lib/seo";
+import { fitTitle, socialMetadata, webPageJsonLd } from "@/lib/seo";
 
 const TITLE = fitTitle(["Easy Guitar Songs by Chord Set, With Diagrams and Capo Notes"]);
 const DESCRIPTION =
@@ -28,26 +28,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: keywordsFor("/easy-songs"),
   alternates: { canonical: URL },
-  openGraph: {
-    type: "website",
-    title: TITLE,
-    description: DESCRIPTION,
-    url: URL,
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "guitarchords.info: easy guitar songs grouped by chord set",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["/opengraph-image"],
-  },
+  ...socialMetadata({ title: TITLE, description: DESCRIPTION, url: URL }),
 };
 
 const BREADCRUMB_TRAIL = trailFor("Easy Guitar Songs", EASY_SONGS_PATH);
@@ -342,7 +323,7 @@ export default function EasySongsPage() {
           </p>
         </section>
 
-        <PracticeLinks />
+        <PracticeLinks currentPath="/easy-songs" />
       </article>
     </>
   );

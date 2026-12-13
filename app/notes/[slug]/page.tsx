@@ -17,7 +17,7 @@ import {
   notePlaces,
   noteWordCount,
 } from "@/lib/notes";
-import { JASON_PERSON_ID, SITE_ORIGIN, SUEDE_ORG_ID, WEBSITE_ID } from "@/lib/seo";
+import { JASON_PERSON_ID, SITE_ORIGIN, SUEDE_ORG_ID, WEBSITE_ID, socialMetadata } from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     keywords: keywordsFor("/notes/[slug]"),
     alternates: { canonical: url },
     authors: [{ name: "Jason Colapietro", url: "https://suedeai.ai/founder" }],
-    openGraph: {
+    ...socialMetadata({
       type: "article",
       title: note.title,
       description: note.description,
@@ -47,15 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       publishedTime: note.datePublished,
       modifiedTime: note.dateModified,
       authors: ["https://suedeai.ai/founder"],
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: note.headline }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: note.title,
-      description: note.description,
-      creator: "@johnnysuede",
-      images: ["/opengraph-image"],
-    },
+    }),
   };
 }
 

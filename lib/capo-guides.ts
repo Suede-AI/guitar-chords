@@ -19,7 +19,7 @@ interface CapoGuide {
 export const CAPO_GUIDES: CapoGuide[] = [
   {
     slug: "concert-pitch-chord-chart",
-    title: "Write a concert-pitch chart for your bassist",
+    title: "Turn capo shapes into a concert-pitch chart for your bassist",
     description: "Turn capo shapes into the changes your band hears. Work through a four-bar chart in D, including the slash chord that gives the bass line its movement.",
     intro: "You call out “C” at rehearsal and the bass player comes in a whole step below you. Your hand is holding a C shape, but the capo at fret 2 makes it sound like D. Give the band the sounding chord names, also called concert pitch.",
     setup: {
@@ -74,7 +74,7 @@ export const CAPO_GUIDES: CapoGuide[] = [
   },
   {
     slug: "second-guitar-capo-voicings",
-    title: "Choose a capo position for a second guitar",
+    title: "Choose a capo position for a second guitar in D major",
     description: "Keep two guitars in D major while giving each part its own color. Compare C shapes at capo 2 with A shapes at capo 5 and hear how the top note changes.",
     intro: "Two guitarists can play the same harmony and still give the listener two parts to follow. Keep guitar one on open D shapes. For guitar two, compare two capo positions while the band loops D, A, Bm and G.",
     setup: {
@@ -102,7 +102,7 @@ export const CAPO_GUIDES: CapoGuide[] = [
   {
     slug: "read-tab-with-a-capo",
     title: "Read tab and chord charts with a capo",
-    description: "Tell relative fret numbers from physical frets when a tab says capo 3. Play a high-string phrase, check the sounding notes and read the chord chart.",
+    description: "Tell relative fret numbers from physical frets when a guitar tab says capo 3. Play a high-string phrase, check the sounding notes and read the chord chart.",
     intro: "A tab marked “Capo 3, frets relative to capo” treats the capo as fret zero. On the high E string, a written 0 means pluck the string without fretting it. With the capo at fret 3 you hear G.",
     setup: {
       heading: "Count up from the capo",

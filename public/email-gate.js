@@ -95,7 +95,7 @@
     var names = [];
     try {
       names = Object.keys(localStorage);
-    } catch (e) {
+    } catch {
       // Storage is blocked: cookies are still worth a look.
     }
     document.cookie.split(";").forEach(function (pair) {
@@ -111,7 +111,7 @@
     if (passed) return true;
     try {
       passed = !!localStorage.getItem(PASS_KEY);
-    } catch (e) {
+    } catch {
       // Storage is blocked: the pass lasts for this page only.
     }
     // Neither is remembered: signing out, or leaving the sign-in page, brings
@@ -123,12 +123,12 @@
     try {
       // The date, never the address: nothing personal is kept in the browser.
       localStorage.setItem(PASS_KEY, new Date().toISOString());
-    } catch (e) {
+    } catch {
       // Kept in memory above.
     }
     try {
       window.dispatchEvent(new CustomEvent("emailgate:pass", { detail: { site: SITE } }));
-    } catch (e) {
+    } catch {
       // CustomEvent missing: nothing depends on it here.
     }
   }
@@ -138,7 +138,7 @@
   function closest(el, sel) {
     try {
       return el.closest(sel);
-    } catch (e) {
+    } catch {
       return null; // a bad selector in an option must not break the page
     }
   }
@@ -294,7 +294,7 @@
     var message = "An email address opens " + what + " on this site.";
     try {
       return Promise.reject(new DOMException(message, "NotAllowedError"));
-    } catch (e) {
+    } catch {
       return Promise.reject(new Error(message));
     }
   }
@@ -419,7 +419,7 @@
       var sheet = new CSSStyleSheet();
       sheet.replaceSync(CSS);
       root.adoptedStyleSheets = [sheet];
-    } catch (e) {
+    } catch {
       root.appendChild(el("style", null, CSS));
     }
 
@@ -572,7 +572,7 @@
     var back = returnFocus;
     returnFocus = null;
     if (back && back.isConnected && back.focus) {
-      try { back.focus({ preventScroll: true }); } catch (e) { /* not focusable */ }
+      try { back.focus({ preventScroll: true }); } catch { /* not focusable */ }
     }
     var again = replayTarget;
     replayTarget = null;
@@ -588,7 +588,7 @@
     try {
       var h = new URL(document.referrer).hostname.toLowerCase();
       return h && h !== location.hostname ? h : null;
-    } catch (e) {
+    } catch {
       return null;
     }
   }

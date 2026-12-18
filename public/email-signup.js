@@ -13,6 +13,7 @@
  *   - 20 seconds after the visitor first works a control (they are using a tool), or
  *   - after 45 seconds on the site, or
  *   - once they are halfway down a long page.
+ * It waits for a pause in typing (on a phone, until the keyboard is put away).
  * It does not show to someone who has signed up, is signed in (data-pass-if),
  * closed it in the last 14 days, or is on a sign-in, account or checkout page.
  * It does nothing inside a store app shell or a browser driven by a test.
@@ -483,13 +484,22 @@
       return;
     }
     // Not while they are typing somewhere, and not into a tab nobody is looking at.
-    var active = document.activeElement;
-    var typing = active && active.matches && active.matches(TYPING);
-    if (typing || document.hidden) {
-      retry = setTimeout(offer, 4000);
+    if (typing() || document.hidden) {
+      retry = setTimeout(offer, 2000);
       return;
     }
     open(false);
+  }
+
+  var lastKey = 0;
+  /** In the middle of typing. A cursor left resting in a search box is not. */
+  function typing() {
+    var active = document.activeElement;
+    if (!active || !active.matches || !active.matches(TYPING)) return false;
+    // On a phone the keyboard is up for as long as the field has the cursor,
+    // and a sheet along the bottom edge would sit on top of it.
+    if (window.matchMedia && matchMedia("(pointer: coarse)").matches) return true;
+    return Date.now() - lastKey < 5000;
   }
 
   function onUse(e) {
@@ -532,6 +542,7 @@
   if (AUTO) {
     window.addEventListener("pointerdown", onUse, { capture: true, passive: true });
     window.addEventListener("keydown", onUse, { capture: true, passive: true });
+    window.addEventListener("keydown", function () { lastKey = Date.now(); }, { capture: true, passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     setTimeout(offer, AFTER_TIME);
   }

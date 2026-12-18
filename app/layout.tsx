@@ -165,6 +165,15 @@ export default function RootLayout({
       <nav aria-label="Site reference" style={{ padding: "1rem", textAlign: "center", fontSize: "0.875rem" }}><a href="/ai-instructions">AI Instructions</a></nav>
         {/* Light · Dark · AI agent view switch shared by every Suede site (suedeai.ai/agent-view.js). */}
         <Script src="https://suedeai.ai/agent-view.js" strategy="lazyOnload" />
+        {/* Email sign-up card (public/email-signup.js): a small card that invites a visitor to get updates by email. It never blocks the page and one press closes it. Its options are listed at the top of that file. */}
+        <script
+          src="/email-signup.js"
+          defer
+          data-site="guitarchords.info"
+          data-name="guitarchords.info"
+          data-privacy="https://suedeai.org/privacy/"
+          data-title="Get new guitar tools and charts by email"
+        />
       </body>
     </html>
   );

@@ -272,7 +272,7 @@ export default function HomePage() {
           >
             <ManifestoItem n="i" body="The tools run on your machine. The tuner and metronome use Web Audio; audio stays in the browser and is not uploaded." />
             <ManifestoItem n="ii" body="The chord and scale data are TypeScript files in this repository. Read them, fork them, port them." />
-            <ManifestoItem n="iii" body="No sign-up and no paywall. A reference works only if you can use it without trading anything. Email updates are there if you want them, never required." />
+            <ManifestoItem n="iii" body="No sign-up and no paywall. A reference works only if you can use it without trading anything. Email updates are optional." />
           </ul>
         </div>
       </section>

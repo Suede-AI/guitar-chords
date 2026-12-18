@@ -165,6 +165,14 @@ export default function RootLayout({
       <nav aria-label="Site reference" style={{ padding: "1rem", textAlign: "center", fontSize: "0.875rem" }}><a href="/ai-instructions">AI Instructions</a></nav>
         {/* Light · Dark · AI agent view switch shared by every Suede site (suedeai.ai/agent-view.js). */}
         <Script src="https://suedeai.ai/agent-view.js" strategy="lazyOnload" />
+        {/* Email gate (public/email-gate.js): every page stays readable, and the first use of a tool asks for an email address once. Its options are listed at the top of that file. */}
+        <script
+          src="/email-gate.js"
+          defer
+          data-site="guitarchords.info"
+          data-name="guitarchords.info"
+          data-privacy="https://suedeai.org/privacy/"
+        />
       </body>
     </html>
   );

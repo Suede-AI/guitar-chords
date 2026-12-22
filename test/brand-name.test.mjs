@@ -23,8 +23,9 @@ const EXTS = new Set([".ts", ".tsx", ".js", ".mjs", ".txt", ".html", ".json", ".
 const OLD_NAME = /\bSuede (AI|Labs)\b/i;
 
 const ALLOWED = [
-  // The Organization JSON-LD in app/layout.tsx lists the other names on purpose.
-  /alternateName:\s*\[[^\]]*\]/g,
+  // The Organization JSON-LD lists the other names on purpose: in app/layout.tsx
+  // and, as JSON, in the static public/ai-instructions.html graph.
+  /"?alternateName"?:\s*\[[^\]]*\]/g,
   // The name line, once each in llms.txt, llms-full.txt and ai-instructions.
   /Suede is also known as Suede AI and Suede Labs\./g,
   // Rule 2, the label form and the sentence form, nothing else.

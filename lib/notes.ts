@@ -9,8 +9,23 @@
 // in the estate brief, each with its proof link inline.
 
 import { SITE_ORIGIN } from "./breadcrumbs";
+import { JASON_PERSON_ID, SUEDE_ORG_ID } from "./seo";
 
 export const NOTES_PATH = "/notes";
+
+/**
+ * The notes Blog node. The index page publishes it and every article embeds it
+ * in its BlogPosting isPartOf, so the #blog @id resolves on each page that
+ * names it instead of only on /notes.
+ */
+export const NOTES_BLOG = {
+  "@type": "Blog",
+  "@id": `${SITE_ORIGIN}${NOTES_PATH}#blog`,
+  name: "guitarchords.info notes",
+  url: `${SITE_ORIGIN}${NOTES_PATH}`,
+  author: { "@id": JASON_PERSON_ID },
+  publisher: { "@id": SUEDE_ORG_ID },
+} as const;
 export const NOTES_PUBLISHED = "2026-11-14";
 /**
  * 2026-11-15: the Clutch Top 30 Florida / Top 50 US ranking was added.

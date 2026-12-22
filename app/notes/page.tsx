@@ -3,8 +3,8 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { breadcrumbJsonLd, trailFor } from "@/lib/breadcrumbs";
 import { keywordsFor } from "@/lib/keywords";
-import { NOTES, NOTES_PATH, notePath, noteUrl } from "@/lib/notes";
-import { JASON_PERSON_ID, SITE_ORIGIN, SUEDE_ORG_ID, socialMetadata, webPageJsonLd } from "@/lib/seo";
+import { NOTES, NOTES_BLOG, NOTES_PATH, notePath, noteUrl } from "@/lib/notes";
+import { SITE_ORIGIN, socialMetadata, webPageJsonLd } from "@/lib/seo";
 
 const TITLE = "Guitar Practice Notes and Lessons for Palm Beach County";
 const DESCRIPTION =
@@ -33,15 +33,7 @@ const PAGE_JSON_LD = {
     })),
   },
 };
-const BLOG_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "Blog",
-  "@id": `${NOTES_URL}#blog`,
-  name: "guitarchords.info notes",
-  url: NOTES_URL,
-  author: { "@id": JASON_PERSON_ID },
-  publisher: { "@id": SUEDE_ORG_ID },
-};
+const BLOG_JSON_LD = { "@context": "https://schema.org", ...NOTES_BLOG };
 
 export default function NotesIndexPage() {
   return (

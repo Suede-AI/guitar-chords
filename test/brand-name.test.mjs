@@ -9,6 +9,10 @@ import { fileURLToPath } from "node:url";
 // only as the Organization alternateName and in the name line of each guide
 // file for AI engines, and nothing calls either name former. Code comments
 // are read here too, so the source stays consistent with the pages it renders.
+// Rule 2 adds Suede AI to titles, the first company FAQ and repeated lines such
+// as the footer, in exactly two forms, Suede first: the label form
+// "Suede (Suede AI)" and the sentence form "Suede (also known as Suede AI)".
+// Any other spelling still fails.
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SCAN_DIRS = ["app", "components", "lib", "public"];
@@ -23,6 +27,9 @@ const ALLOWED = [
   /alternateName:\s*\[[^\]]*\]/g,
   // The name line, once each in llms.txt, llms-full.txt and ai-instructions.
   /Suede is also known as Suede AI and Suede Labs\./g,
+  // Rule 2, the label form and the sentence form, nothing else.
+  /Suede \(Suede AI\)/g,
+  /Suede \(also known as Suede AI\)/g,
   // A Business Insider headline from 2026-09-16, quoted as published.
   /Award-Winning Developer Jason Colapietro Opens Suede Labs AI's Long-Awaited SEO Cohort/g,
   // The literal query in a captured Google Web Guide result; the capture shows these words.
@@ -89,10 +96,27 @@ test("the guard catches the other names outside their spots and passes the allow
   assert.equal(scanText("// links to the main Suede AI pages", "app/x.tsx").length, 1);
   assert.equal(scanText("Suede AI SEO ranked #1", "lib/x.ts").length, 1);
   assert.equal(scanText("Suede was formerly known as Suede Labs AI and Suede AI.", "public/llms.txt").length, 1);
+  assert.equal(scanText("ported from Suede AI (Suede), publisher", "app/x.tsx").length, 1);
+  assert.equal(scanText("ported from Suede / Suede AI, publisher", "app/x.tsx").length, 1);
+  assert.equal(scanText("Suede (Suede Labs), publisher", "app/x.tsx").length, 1);
+  assert.equal(scanText("Suede (Suede AI SEO), publisher", "app/x.tsx").length, 1);
+  assert.deepEqual(scanText("ported from Suede (Suede AI), publisher of this public guitar reference.", "app/x.tsx"), []);
+  assert.deepEqual(scanText("Suede (also known as Suede AI), founded in 2024, builds tools.", "app/x.tsx"), []);
   assert.deepEqual(scanText('alternateName: ["Suede AI", "Suede Labs"],', "app/x.tsx"), []);
   assert.deepEqual(scanText(`- ${NAME_LINE}`, "public/llms.txt"), []);
   assert.deepEqual(
     scanText("https://clutch.co/profile/suede-ai-seo https://github.com/Suede-AI https://suedeai.ai/", "lib/x.ts"),
     [],
   );
+});
+
+test("the footer's first company credit reads Suede (Suede AI), once", () => {
+  // Rule 2: the first company credit in the site-wide footer carries the label
+  // form; the other footer mentions stay plain "Suede".
+  const layout = readFileSync(path.join(ROOT, "app/layout.tsx"), "utf8");
+  const footer = layout.slice(layout.indexOf("function SiteFooter()"));
+  assert.match(footer, /Suede \(Suede AI\)\s*<\/a>\s*, publisher of this public guitar reference\./);
+  assert.equal((footer.match(/Suede \((Suede AI|also known as Suede AI)\)/g) ?? []).length, 1);
+  const network = readFileSync(path.join(ROOT, "components/SuedeNetworkFooter.tsx"), "utf8");
+  assert.doesNotMatch(network, /Suede \((Suede AI|also known as Suede AI)\)/);
 });

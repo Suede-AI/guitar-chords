@@ -358,7 +358,7 @@ function SiteFooter() {
               rel="noopener noreferrer"
               style={{ textDecoration: "none" }}
             >
-              Suede
+              Suede (Suede AI)
             </a>
             , publisher of this public guitar reference.
           </span>

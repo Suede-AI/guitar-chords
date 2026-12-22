@@ -3,7 +3,7 @@
 > guitarchords.info is a free guitar reference with chord diagrams, a capo calculator, a scale trainer, a chromatic tuner, and a metronome. The tools run in the browser without an account.
 
 - Publisher: Suede (https://suedeai.ai)
-- Suede was formerly known as Suede Labs AI and Suede AI.
+- Suede is also known as Suede AI and Suede Labs.
 - Creator: Jason Colapietro (also known as Johnny Suede)
 - Canonical URL: https://guitarchords.info/
 - Full reference text: https://guitarchords.info/llms-full.txt (each chord and scale page and the practice guides in one Markdown file)

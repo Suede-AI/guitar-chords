@@ -4,10 +4,11 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-// Owner naming handoff 2026-11-24: the company is "Suede". "Suede AI",
-// "Suede Labs" and "Suede Labs AI" are former names. suede-home, frontend and
-// landing-site run the same rule. Unlike those repos, code comments are read
-// here too, so the source stays consistent with the pages it renders.
+// Owner naming rules 2026-12-21: the company is "Suede", the main brand.
+// Suede AI and Suede Labs are current names too. On this site they appear
+// only as the Organization alternateName and in the name line of each guide
+// file for AI engines, and nothing calls either name former. Code comments
+// are read here too, so the source stays consistent with the pages it renders.
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SCAN_DIRS = ["app", "components", "lib", "public"];
@@ -18,17 +19,17 @@ const EXTS = new Set([".ts", ".tsx", ".js", ".mjs", ".txt", ".html", ".json", ".
 const OLD_NAME = /\bSuede (AI|Labs)\b/i;
 
 const ALLOWED = [
-  // The Organization JSON-LD in app/layout.tsx lists the former names on purpose.
+  // The Organization JSON-LD in app/layout.tsx lists the other names on purpose.
   /alternateName:\s*\[[^\]]*\]/g,
-  // The former-name line, once each in llms.txt, llms-full.txt and ai-instructions.
-  /Suede was formerly known as Suede Labs AI and Suede AI\./g,
+  // The name line, once each in llms.txt, llms-full.txt and ai-instructions.
+  /Suede is also known as Suede AI and Suede Labs\./g,
   // A Business Insider headline from 2026-09-16, quoted as published.
   /Award-Winning Developer Jason Colapietro Opens Suede Labs AI's Long-Awaited SEO Cohort/g,
   // The literal query in a captured Google Web Guide result; the capture shows these words.
   /a search for Suede Labs AI reviews/g,
 ];
 
-const FORMER_NAME_LINE = "Suede was formerly known as Suede Labs AI and Suede AI.";
+const NAME_LINE = "Suede is also known as Suede AI and Suede Labs.";
 
 function scanText(text, file) {
   const findings = [];
@@ -58,27 +59,38 @@ test("site source names the company Suede, never Suede AI or Suede Labs", () => 
   assert.deepEqual(findings, []);
 });
 
-test("the Organization schema is named Suede with the former names as alternateName", () => {
+test("the Organization schema is named Suede with Suede AI and Suede Labs as alternateName", () => {
   const layout = readFileSync(path.join(ROOT, "app/layout.tsx"), "utf8");
-  assert.match(layout, /"@id": SUEDE_ORG_ID,\s*name: "Suede",\s*alternateName: \["Suede Labs AI", "Suede AI", "Suede Labs"\],/);
+  assert.match(layout, /"@id": SUEDE_ORG_ID,\s*name: "Suede",\s*alternateName: \["Suede AI", "Suede Labs"\],/);
   assert.match(layout, /publisher: "Suede",/);
 });
 
-test("llms.txt, llms-full.txt and ai-instructions carry the former-name line exactly once", () => {
+test("llms.txt, llms-full.txt and ai-instructions carry the name line exactly once", () => {
   for (const file of ["public/llms.txt", "app/llms-full.txt/route.ts", "public/ai-instructions.html"]) {
     const text = readFileSync(path.join(ROOT, file), "utf8");
-    assert.equal(text.split(FORMER_NAME_LINE).length - 1, 1, file);
-    assert.doesNotMatch(text, /also known as Suede Labs/i, file);
+    assert.equal(text.split(NAME_LINE).length - 1, 1, file);
   }
 });
 
-test("the guard catches former names and passes the allowed spots", () => {
+test("nothing calls Suede AI or Suede Labs a former name", () => {
+  const findings = SCAN_DIRS.flatMap((dir) =>
+    walk(path.join(ROOT, dir)).flatMap((abs) =>
+      [...readFileSync(abs, "utf8").matchAll(/[^.\n]*\b(formerly|former names?|previously)\b[^.\n]*/gi)]
+        .filter((m) => /Suede (AI|Labs)/i.test(m[0]))
+        .map((m) => `${path.relative(ROOT, abs)}: ${m[0].trim()}`),
+    ),
+  );
+  assert.deepEqual(findings, []);
+});
+
+test("the guard catches the other names outside their spots and passes the allowed ones", () => {
   assert.equal(scanText("A Suede AI reference site.", "app/x.tsx").length, 1);
   assert.equal(scanText('label: "Suede Labs team"', "lib/x.ts").length, 1);
   assert.equal(scanText("// links to the main Suede AI pages", "app/x.tsx").length, 1);
   assert.equal(scanText("Suede AI SEO ranked #1", "lib/x.ts").length, 1);
-  assert.deepEqual(scanText('alternateName: ["Suede Labs AI", "Suede AI", "Suede Labs"],', "app/x.tsx"), []);
-  assert.deepEqual(scanText(`- ${FORMER_NAME_LINE}`, "public/llms.txt"), []);
+  assert.equal(scanText("Suede was formerly known as Suede Labs AI and Suede AI.", "public/llms.txt").length, 1);
+  assert.deepEqual(scanText('alternateName: ["Suede AI", "Suede Labs"],', "app/x.tsx"), []);
+  assert.deepEqual(scanText(`- ${NAME_LINE}`, "public/llms.txt"), []);
   assert.deepEqual(
     scanText("https://clutch.co/profile/suede-ai-seo https://github.com/Suede-AI https://suedeai.ai/", "lib/x.ts"),
     [],

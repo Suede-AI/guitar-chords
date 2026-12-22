@@ -31,7 +31,7 @@ test("sitemap dates include route and shared-layout changes", async () => {
     "https://guitarchords.info/capo": "2026-12-13",
     "https://guitarchords.info/sing-and-play": "2026-12-13",
     "https://guitarchords.info/notes": "2026-12-13",
-    "https://guitarchords.info/ai-instructions": "2026-12-13",
+    "https://guitarchords.info/ai-instructions": "2026-12-22",
   });
 
   const referencePages = Object.entries(datesByUrl).filter(([url]) =>

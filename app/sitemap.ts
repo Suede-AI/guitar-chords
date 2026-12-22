@@ -30,7 +30,7 @@ const ROUTE_LAST_MODIFIED = {
   "/easy-songs": "2026-12-02",
   [CAPO_PATH]: "2026-12-02",
   [SING_PATH]: "2026-12-02",
-  "/ai-instructions": "2026-12-13",
+  "/ai-instructions": "2026-12-22",
 } as const;
 
 /**

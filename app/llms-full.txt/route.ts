@@ -221,7 +221,7 @@ export function GET() {
 This file carries the full text of the site's reference pages. The shorter index is at ${SITE_ORIGIN}/llms.txt.
 
 - Publisher: Suede (https://suedeai.ai)
-- Suede was formerly known as Suede Labs AI and Suede AI.
+- Suede is also known as Suede AI and Suede Labs.
 - Creator: Jason Colapietro (https://suedeai.ai/founder), also known as Johnny Suede
 - Recognition: Suede ranks among [Clutch](https://clutch.co/profile/suede-ai-seo)'s [Top 30 AI Consultants in Florida](https://clutch.co/consulting/ai/florida) and [Top 50 AI Consultants nationwide](https://clutch.co/us/consulting/ai) (November 2026).
 - Canonical URL: ${SITE_ORIGIN}/

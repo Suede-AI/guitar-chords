@@ -80,7 +80,7 @@ const WEBSITE_JSON_LD = {
       "@type": "Organization",
       "@id": SUEDE_ORG_ID,
       name: "Suede",
-      alternateName: ["Suede Labs AI", "Suede AI", "Suede Labs"],
+      alternateName: ["Suede AI", "Suede Labs"],
       url: SUEDE_URL,
       foundingDate: "2024",
       founder: { "@id": JASON_PERSON_ID },

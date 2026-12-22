@@ -50,8 +50,9 @@ const CHORD_PAGES_LAST_MODIFIED = "2026-11-29";
 /** The per-key pages under /keys, generated from lib/music/keys.ts. */
 const KEY_PAGES_LAST_MODIFIED = "2026-12-02";
 
-const CAPO_GUIDES_LAST_MODIFIED = "2026-12-02";
-const SING_GUIDES_LAST_MODIFIED = "2026-12-02";
+// 2026-12-22: each capo and sing-and-play lesson links its sibling lessons.
+const CAPO_GUIDES_LAST_MODIFIED = "2026-12-22";
+const SING_GUIDES_LAST_MODIFIED = "2026-12-22";
 
 type Route = keyof typeof ROUTE_LAST_MODIFIED;
 

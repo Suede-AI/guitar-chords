@@ -61,6 +61,6 @@ test("sitemap dates include route and shared-layout changes", async () => {
       new Set(urls),
       new Set(guides.map((guide) => `https://guitarchords.info${guidePath(guide.slug)}`)),
     );
-    for (const url of urls) assert.equal(datesByUrl[url], "2026-12-13", url);
+    for (const url of urls) assert.equal(datesByUrl[url], "2026-12-22", url);
   }
 });

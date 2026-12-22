@@ -73,6 +73,14 @@ export default async function CapoGuidePage({ params }: Props) {
           </details>
           <Link className="link" href={`${CAPO_PATH}#calculator`}>Open the capo calculator</Link>
         </section>
+        <section className={styles.section} aria-labelledby="more-capo-heading">
+          <h2 id="more-capo-heading">More capo lessons</h2>
+          <div className={styles.links}>
+            {CAPO_GUIDES.filter((other) => other.slug !== guide.slug).map((other) => (
+              <Link className="link" key={other.slug} href={capoGuidePath(other.slug)}>{other.title}</Link>
+            ))}
+          </div>
+        </section>
       </article>
     </>
   );

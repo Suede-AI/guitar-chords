@@ -76,6 +76,14 @@ export default async function SingingGuidePage({ params }: Props) {
           </ul>
           <Link className="link" href={SING_PATH}>Back to singing and guitar lessons</Link>
         </section>
+        <section className={styles.section} aria-labelledby="more-sing-heading">
+          <h2 id="more-sing-heading">More singing and guitar lessons</h2>
+          <div className={styles.links}>
+            {SING_GUIDES.filter((other) => other.slug !== guide.slug).map((other) => (
+              <Link className="link" key={other.slug} href={singGuidePath(other.slug)}>{other.title}</Link>
+            ))}
+          </div>
+        </section>
       </article>
     </>
   );

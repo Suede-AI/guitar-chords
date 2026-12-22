@@ -9,6 +9,7 @@ import { breadcrumbJsonLd, nestedTrailFor } from "@/lib/breadcrumbs";
 import { keywordsFor } from "@/lib/keywords";
 import {
   NOTES,
+  NOTES_BLOG,
   NOTES_PATH,
   NOTE_SLUGS,
   getNote,
@@ -83,7 +84,7 @@ export default async function NotePage({ params }: { params: Promise<Params> }) 
     image: `${SITE_ORIGIN}/opengraph-image`,
     author: { "@id": JASON_PERSON_ID },
     publisher: { "@id": SUEDE_ORG_ID },
-    isPartOf: [{ "@id": `${SITE_ORIGIN}${NOTES_PATH}#blog` }, { "@id": WEBSITE_ID }],
+    isPartOf: [NOTES_BLOG, { "@id": WEBSITE_ID }],
     about: [{ "@id": SUEDE_ORG_ID }, ...places],
     spatialCoverage: places,
   };
